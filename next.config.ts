@@ -13,6 +13,9 @@ const nextConfig: NextConfig = {
   ...(staticExport
     ? {
         output: "export" as const,
+        // GitHub Pages project site subpath par hai (username.github.io/bachatcard).
+        // Custom domain (bachatcard.pk) lagne par BASE_PATH khaali kar dein.
+        basePath: process.env.BASE_PATH ?? "/bachatcard",
         trailingSlash: true,
         images: { unoptimized: true },
       }

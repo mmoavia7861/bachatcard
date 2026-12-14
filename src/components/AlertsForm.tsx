@@ -197,7 +197,7 @@ export default function AlertsForm({ dark = false }: { dark?: boolean }) {
       <p className={`mt-3 text-[13px] leading-relaxed ${dark ? "text-cream/55" : "text-ink/50"}`}>
         Sachi baat: alerts bhejna abhi live nahi hai — abhi sirf aap ki subscription save
         hoti hai. Jab system chalu hoga, tab hi pehla message aayega. Kabhi bhi{" "}
-        <a href="/alerts#band-karein" className="font-bold underline">
+        <a href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/alerts#band-karein`} className="font-bold underline">
           alerts band
         </a>{" "}
         kar sakte hain.

@@ -21,5 +21,6 @@ if [ -d "$API_DIR" ]; then
   mv "$API_DIR" "$STASH"
 fi
 
+export NEXT_PUBLIC_BASE_PATH="${BASE_PATH:-/bachatcard}"
 STATIC_EXPORT=1 npx next build
 echo "Static export tayyar hai: out/"
