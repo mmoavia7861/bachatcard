@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# GitHub Pages ke liye static export.
+# API routes (alerts/orders/reports) static hosting par nahi chal saktein,
+# is liye build ke doran unhein kuch dair ke liye side par rakhte hain —
+# client code localStorage fallback + saaf demo message dikhata hai.
+# Paid hosting par aam `npm run build` se API routes waisay hi kaam karein gi.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+API_DIR="src/app/api"
+STASH="$(mktemp -d)/api"
+restore() {
+  if [ -d "$STASH" ]; then
+    rm -rf "$API_DIR"
+    mv "$STASH" "$API_DIR"
+  fi
+}
+trap restore EXIT
+
+if [ -d "$API_DIR" ]; then
+  mv "$API_DIR" "$STASH"
+fi
+
+STATIC_EXPORT=1 npx next build
+echo "Static export tayyar hai: out/"

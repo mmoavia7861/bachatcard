@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #fffbf2;
+  --color-paper: #fffdf7;
+  --color-ink: #14231a;
+  --color-pine: #063f27;
+  --color-emerald: #0b6b3a;
+  --color-leaf: #128a4c;
+  --color-mint: #e9f4e4;
+  --color-sage: #d9e4d2;
+  --color-gold: #f5b301;
+  --color-gold-deep: #b8860b;
+  --color-clay: #c4502b;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: #3a2a00;
+}
+
+.grain {
+  position: relative;
+}
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image: radial-gradient(rgba(20, 35, 26, 0.055) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.diamond-strip {
+  height: 14px;
+  background:
+    linear-gradient(45deg, transparent 42%, var(--color-gold) 42%, var(--color-gold) 58%, transparent 58%),
+    linear-gradient(-45deg, transparent 42%, var(--color-emerald) 42%, var(--color-emerald) 58%, transparent 58%);
+  background-size: 18px 18px;
+  background-position: 0 0, 9px 0;
+  opacity: 0.9;
+}
+
+.outline-word {
+  -webkit-text-stroke: 1.5px rgba(11, 107, 58, 0.2);
+  color: transparent;
+}
+
+.outline-word-light {
+  -webkit-text-stroke: 1.5px rgba(255, 251, 242, 0.16);
+  color: transparent;
+}
+
+/* deep emerald panel with subtle grid — reference feel, our colours */
+.panel-grid {
+  background-image:
+    linear-gradient(rgba(255, 251, 242, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 251, 242, 0.055) 1px, transparent 1px);
+  background-size: 54px 54px;
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.spin-slow {
+  animation: spin-slow 16s linear infinite;
+}
+
+@keyframes coin-float {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-14px) rotate(5deg); }
+}
+.coin {
+  animation: coin-float 5.5s ease-in-out infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0) rotate(var(--tilt, 0deg)); }
+  50% { transform: translateY(-10px) rotate(var(--tilt, 0deg)); }
+}
+.floaty {
+  animation: floaty 6s ease-in-out infinite;
+}
+
+.deal-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: box-shadow 0.35s ease;
+}
+.deal-card:hover {
+  box-shadow: 0 24px 44px -18px rgba(6, 63, 39, 0.35);
+}
+
+input[type="range"] {
+  accent-color: var(--color-gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee-track, .floaty, .spin-slow, .coin { animation: none; }
+  .deal-card { transition: none; }
+}
