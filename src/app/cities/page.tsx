@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import { PageHero, SiteFooter, SiteHeader } from "@/components/SiteChrome";
-import { cities, offersByCity } from "@/lib/data";
+import { cities, nationwideOffers, offersInCity } from "@/lib/data";
 
 export const metadata: Metadata = pageMetadata({
   title: "Card Discounts by City in Pakistan — 20 Cities | BachatCard.pk",
@@ -16,8 +16,9 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function CitiesPage() {
+  const nationwideCount = nationwideOffers().length;
   const withCounts = cities
-    .map((c) => ({ ...c, count: offersByCity(c.slug).length }))
+    .map((c) => ({ ...c, count: offersInCity(c.slug).length }))
     .sort((a, b) => b.count - a.count);
 
   return (
@@ -32,7 +33,7 @@ export default function CitiesPage() {
               Pura Pakistan, <em className="italic text-gold">sachay numbers</em>
             </>
           }
-          intro="20 cities cover hain. Choti city ke page par sirf usi city ki asal deals milti hain — Karachi wali ginati chotay sheher par nahi lagayi jati."
+          intro={`20 cities mein asal deals listed hain. Har sheher ki ginati sirf usi sheher ki jaghon ki hai — is ke ilawa ${nationwideCount} deals pure Pakistan mein milti hain, woh har sheher ke page par alag section mein hain, ginati mein mili hui nahi.`}
           crumbs={[{ label: "Home", href: "/" }, { label: "Cities" }]}
         />
         <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
@@ -50,7 +51,7 @@ export default function CitiesPage() {
                     <span className="ml-2 text-[13px] font-semibold text-ink/45">{c.province}</span>
                   </span>
                   <span className="flex shrink-0 items-center gap-2 text-sm font-semibold text-ink/55">
-                    {c.count} deals listed
+                    {c.count > 0 ? `${c.count} deals is sheher mein` : "sirf pura-Pakistan deals"}
                     <ArrowRight
                       size={16}
                       className="text-gold-deep transition group-hover:translate-x-1"
@@ -63,12 +64,14 @@ export default function CitiesPage() {
           </ul>
           <p className="mt-8 max-w-2xl text-ink/60">
             Ginati sirf un deals ki hai jo is waqt listed hain aur bank ki official website se
-            check ki gayi hain. Jaise jaise nayi deals add hongi, numbers khud barhte jayein ge —
-            hum pehle se barha kar nahi likhte.
+            check ki gayi hain. Pura Pakistan wali {nationwideCount} deals kisi aik sheher ki
+            ginati mein shamil nahi — har sheher ke page par woh alag section mein dikhti hain.
+            Jaise jaise nayi deals add hongi, numbers khud barhte jayein ge — hum pehle se barha
+            kar nahi likhte.
           </p>
         </section>
         <FaqSection faqs={[
-          { q: "Kin shehron mein card discounts listed hain?", a: "20 cities cover hain — Karachi, Lahore, Islamabad, Rawalpindi, Faisalabad, Multan aur baaki. Har city ke page par sirf usi city ki asal deals hain (pure Pakistan wali jaghein shamil), ginati barhaye baghair." },
+          { q: "Kin shehron mein card discounts listed hain?", a: "20 cities mein asal deals listed hain — Karachi, Lahore, Islamabad, Rawalpindi, Faisalabad, Multan aur baaki. Har city ki ginati sirf usi sheher ki jaghon ki hai; pura Pakistan wali deals har page par alag section mein hain, ginati mein mili hui nahi." },
         ]} />
       </main>
       <SiteFooter />

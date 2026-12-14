@@ -29,7 +29,7 @@ import {
   Sparkles,
   Trophy,
 } from "lucide-react";
-import type { OfferView } from "@/lib/data";
+import { allOffers, type OfferView } from "@/lib/data";
 import { usePrefs } from "@/lib/prefs";
 import type { CityOption } from "@/components/mere-cards/MereCardsClient";
 
@@ -130,11 +130,11 @@ function rankCards(
     );
 }
 
+const offers = allOffers();
+
 export default function KonsaCardQuiz({
-  offers,
   cityOptions,
 }: {
-  offers: OfferView[];
   cityOptions: CityOption[];
 }) {
   const { ready, myCards, toggleCard, city: savedCity } = usePrefs();
@@ -167,7 +167,7 @@ export default function KonsaCardQuiz({
       submitted
         ? rankCards(offers, submitted.category, submitted.city, submitted.cardType, submitted.bankType)
         : [],
-    [offers, submitted]
+    [submitted]
   );
   const topFive = results.slice(0, 5);
   const totalMatchingDeals = results.reduce((sum, r) => sum + r.dealCount, 0);
@@ -255,7 +255,7 @@ export default function KonsaCardQuiz({
             <option value="">Pura Pakistan / online — sheher ki qaid nahi</option>
             {cityOptions.map((c) => (
               <option key={c.slug} value={c.slug}>
-                {c.name} — {c.dealCount} deals listed
+                {c.name} — {c.dealCount} deals is sheher mein
               </option>
             ))}
           </select>
@@ -507,6 +507,13 @@ export default function KonsaCardQuiz({
                                   </>
                                 )}
                               </button>
+                              <Link
+                                href={`/cards/${rec.cardSlug}`}
+                                className="inline-flex items-center gap-1.5 rounded-full border border-sage px-4 py-2.5 text-sm font-bold text-emerald transition hover:border-emerald"
+                              >
+                                Is card ki saari deals{" "}
+                                <ArrowRight size={15} aria-hidden="true" />
+                              </Link>
                               <Link
                                 href={`/banks/${rec.bankSlug}`}
                                 className="inline-flex items-center gap-1.5 rounded-full border border-sage px-4 py-2.5 text-sm font-bold text-emerald transition hover:border-emerald"

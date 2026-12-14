@@ -21,6 +21,9 @@ if [ -d "$API_DIR" ]; then
   mv "$API_DIR" "$STASH"
 fi
 
+# Share preview ke liye og-image.png build par generate hoti hai (fail-soft).
+node scripts/generate-og-png.mjs
+
 export NEXT_PUBLIC_BASE_PATH="${BASE_PATH:-/bachatcard}"
 STATIC_EXPORT=1 npx next build
 echo "Static export tayyar hai: out/"

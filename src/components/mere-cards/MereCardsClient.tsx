@@ -22,7 +22,7 @@ import {
   Wallet,
 } from "lucide-react";
 import OfferGrid from "@/components/OfferGrid";
-import type { OfferView } from "@/lib/data";
+import { allOffers } from "@/lib/data";
 import { usePrefs } from "@/lib/prefs";
 import { nearestCitySlug } from "@/lib/city-geo";
 
@@ -46,14 +46,15 @@ export type CityOption = { slug: string; name: string; dealCount: number };
 
 const PAGE_SIZE = 24;
 
+// Offers client bundle se — server props mein bhejne se page bhari hota tha.
+const offers = allOffers();
+
 export default function MereCardsClient({
   bankGroups,
   cityOptions,
-  offers,
 }: {
   bankGroups: BankGroup[];
   cityOptions: CityOption[];
-  offers: OfferView[];
 }) {
   const {
     ready,
@@ -105,7 +106,7 @@ export default function MereCardsClient({
       offers
         .filter((o) => selectedSet.has(o.cardSlug))
         .sort((a, b) => b.discount - a.discount || (b.cap ?? 0) - (a.cap ?? 0)),
-    [offers, selectedSet]
+    [selectedSet]
   );
 
   const myOffers = useMemo(() => {
@@ -269,7 +270,7 @@ export default function MereCardsClient({
               <option value="">Sheher select nahi kiya</option>
               {cityOptions.map((c) => (
                 <option key={c.slug} value={c.slug}>
-                  {c.name} — {c.dealCount} deals listed
+                  {c.name} — {c.dealCount} deals is sheher mein
                 </option>
               ))}
             </select>
@@ -513,7 +514,9 @@ export default function MereCardsClient({
                     {card.bankName} • {card.type}
                   </p>
                   <p className="mt-1 font-display text-lg font-bold leading-snug text-ink">
-                    {card.name}
+                    <Link href={`/cards/${card.slug}`} className="transition hover:text-emerald hover:underline">
+                      {card.name}
+                    </Link>
                   </p>
                   <p className="mt-2 flex flex-wrap gap-2 text-[13px] font-bold">
                     {card.shownDeals > 0 ? (
@@ -563,7 +566,7 @@ export default function MereCardsClient({
                 </div>
               ) : (
                 <>
-                  <OfferGrid offers={myOffers.slice(0, visibleCount)} />
+                  <OfferGrid offerIds={myOffers.slice(0, visibleCount).map((o) => o.id)} initial={visibleCount} />
                   {visibleCount < myOffers.length && (
                     <div className="mt-6 text-center">
                       <button

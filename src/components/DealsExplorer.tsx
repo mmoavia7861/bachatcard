@@ -5,20 +5,25 @@ import { useSearchParams } from "next/navigation";
 import { LocateFixed, MapPin, Search, SlidersHorizontal } from "lucide-react";
 import DealCard from "@/components/DealCard";
 import {
+  allOffers,
   banks,
   categories,
   cities,
   cityBySlug,
   merchantCitiesLabel,
   offerToDeal,
-  type OfferView,
 } from "@/lib/data";
+
+// Data client bundle se aata hai — server se 797 offers props mein bhejne
+// se page bohat bhari ho jata tha.
+const offers = allOffers();
+const PAGE_SIZE = 24;
 import { usePrefs } from "@/lib/prefs";
 import { nearestCitySlug } from "@/lib/city-geo";
 
 type SortKey = "discount" | "cap" | "expiry";
 
-export default function DealsExplorer({ offers }: { offers: OfferView[] }) {
+export default function DealsExplorer() {
   const params = useSearchParams();
   const prefs = usePrefs();
   const [query, setQuery] = useState(params.get("q") ?? "");
@@ -93,7 +98,26 @@ export default function DealsExplorer({ offers }: { offers: OfferView[] }) {
       if (sort === "expiry") return (a.expiry ?? "9999").localeCompare(b.expiry ?? "9999");
       return b.discount - a.discount || (b.cap ?? 0) - (a.cap ?? 0);
     });
-  }, [offers, query, category, city, bank, sort]);
+  }, [query, category, city, bank, sort]);
+
+  // Pagination filter badalne par khud reset: visible sirf usi filter-set
+  // ke liye hai jis par "aur dikhayein" dabaya gaya tha.
+  const filterKey = [query, category, city, bank, sort].join("|");
+  const [page, setPage] = useState<{ key: string; count: number }>({
+    key: filterKey,
+    count: PAGE_SIZE,
+  });
+  const visible = page.key === filterKey ? page.count : PAGE_SIZE;
+  const showMore = () =>
+    setPage({ key: filterKey, count: visible + PAGE_SIZE });
+
+  const citySplit =
+    city !== "sab"
+      ? {
+          local: filtered.filter((o) => !o.merchant.cities.includes("*")).length,
+          nationwide: filtered.filter((o) => o.merchant.cities.includes("*")).length,
+        }
+      : null;
 
   const selectClass =
     "w-full rounded-xl border border-sage bg-paper px-3.5 py-3 text-sm font-semibold text-ink outline-none transition focus:border-emerald";
@@ -244,7 +268,9 @@ export default function DealsExplorer({ offers }: { offers: OfferView[] }) {
       </div>
 
       <p className="mt-6 text-sm font-semibold text-ink/55" role="status">
-        {filtered.length} deals mili
+        {citySplit
+          ? `${citySplit.local} deals ${cityBySlug(city)?.name} mein + ${citySplit.nationwide} pura Pakistan mein milne wali deals`
+          : `${filtered.length} deals mili`}{" "}
         {query && (
           <>
             {" "}— “<span className="text-emerald">{query}</span>” ke liye
@@ -254,11 +280,27 @@ export default function DealsExplorer({ offers }: { offers: OfferView[] }) {
       </p>
 
       {filtered.length ? (
-        <div className="mt-5 grid gap-5 lg:grid-cols-2">
-          {filtered.map((o) => (
-            <DealCard key={o.id} deal={offerToDeal(o)} />
-          ))}
-        </div>
+        <>
+          <div className="mt-5 grid gap-5 lg:grid-cols-2">
+            {filtered.slice(0, visible).map((o) => (
+              <DealCard key={o.id} deal={offerToDeal(o)} />
+            ))}
+          </div>
+          {visible < filtered.length && (
+            <div className="mt-8 text-center">
+              <button
+                type="button"
+                onClick={showMore}
+                className="inline-flex rounded-full border-2 border-pine px-7 py-3 font-bold text-pine transition hover:bg-pine hover:text-cream"
+              >
+                Aur deals dikhayein ({filtered.length - visible} baaki)
+              </button>
+              <p className="mt-2 text-sm font-semibold text-ink/50">
+                {Math.min(visible, filtered.length)} / {filtered.length} deals dikh rahi hain
+              </p>
+            </div>
+          )}
+        </>
       ) : (
         <div className="mt-5 rounded-3xl border border-dashed border-sage bg-paper px-6 py-14 text-center">
           <p className="font-display text-2xl font-bold text-ink">Koi deal nahi mili</p>

@@ -6,7 +6,6 @@ import { Suspense } from "react";
 import DealsExplorer from "@/components/DealsExplorer";
 import Reveal from "@/components/Reveal";
 import { PageHero, SiteFooter, SiteHeader } from "@/components/SiteChrome";
-import { allOffers } from "@/lib/data";
 
 export const metadata: Metadata = pageMetadata({
   title: "Bank Card Discounts in Pakistan (Dec 2026): 797 Verified Deals | BachatCard.pk",
@@ -17,7 +16,6 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function DealsPage() {
-  const offers = allOffers();
   return (
     <>
       <SiteHeader />
@@ -46,7 +44,7 @@ export default function DealsPage() {
               <p className="py-10 text-center font-semibold text-ink/55">Deals load ho rahi hain…</p>
             }
           >
-            <DealsExplorer offers={offers} />
+            <DealsExplorer />
           </Suspense>
         </section>
         <FaqSection faqs={[

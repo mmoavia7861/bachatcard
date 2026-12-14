@@ -38,7 +38,19 @@ Cheema ke steps:
 ## Custom domain bachatcard.pk (register honay ke baad)
 
 Domain abhi register nahi huwa (PKNIC par available check huwa tha,
-~Rs. 2,100/saal, kam az kam 2 saal). Register karne ke baad:
+~Rs. 2,100/saal, kam az kam 2 saal). Ye Cheema ka apna qadam hai —
+registration ke liye CNIC aur payment chahiye hoti hai.
+
+Registration ke steps:
+
+1. PKNIC ki official website (pknic.net.pk) par account banayein, ya kisi
+   PKNIC-accredited registrar se `bachatcard.pk` register karein
+   (kam az kam 2 saal ke liye). Domain apne naam par rakhein.
+2. Registrar ke DNS panel tak rasai confirm karein (A/CNAME records lagane
+   ke liye chahiye hogi).
+3. Neeche walay DNS + GitHub Pages steps karein.
+
+Register karne ke baad:
 
 1. Repo **Settings → Pages → Custom domain** mein `bachatcard.pk` likh kar save
    karein (GitHub khud `CNAME` file bana dega — is liye repo mein pehle se CNAME
@@ -48,8 +60,25 @@ Domain abhi register nahi huwa (PKNIC par available check huwa tha,
      `185.199.110.153`, `185.199.111.153`
    - `CNAME` record: `www` → `<username>.github.io`
 3. DNS phailne ke baad Pages settings mein **Enforce HTTPS** on kar dein.
-4. Phir Google Search Console mein domain verify kar ke
+4. `scripts/build-static.sh` mein `BASE_PATH` khaali kar dein
+   (`BASE_PATH= npm run build:static` wala default hata kar) — custom
+   domain par site root `/` se chalegi, `/bachatcard` subpath nahi hoga.
+   Ye change push karte hi naya deploy ho jayega.
+5. Google Search Console mein domain verify kar ke
    `https://bachatcard.pk/sitemap.xml` submit karein.
+
+### support@bachatcard.pk email
+
+Domain register honay tak ye email kaam nahi karti (contact page par
+likha hai, lekin mailbox maujood nahi — email bounce hogi). Domain ke
+baad:
+
+1. Kisi email hosting par `support@bachatcard.pk` mailbox banayein
+   (registrar ki email service, Google Workspace, ya Zoho Mail free tier).
+2. DNS mein provider ke diye huway **MX records** lagayein, saath mein
+   **SPF** (TXT) aur **DKIM** records bhi — warna email spam mein jayegi.
+3. Apne personal email se test email bhej kar confirm karein ke
+   support@ par aati hai aur wahan se jawab bhi jata hai.
 
 ## Paid hosting par jana (baad mein)
 

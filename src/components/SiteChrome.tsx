@@ -88,6 +88,7 @@ export function SiteFooter() {
             <li><Link href="/konsa-card" className="transition hover:text-gold">Konsa card loon?</Link></li>
             <li><Link href="/alerts" className="transition hover:text-gold">Deal alerts</Link></li>
             <li><Link href="/banks" className="transition hover:text-gold">Bank ke hisaab se</Link></li>
+            <li><Link href="/cards" className="transition hover:text-gold">Card ke hisaab se</Link></li>
             <li><Link href="/cities" className="transition hover:text-gold">City ke hisaab se</Link></li>
             <li><Link href="/categories/khana" className="transition hover:text-gold">Khana deals</Link></li>
             <li><Link href="/#calculator" className="transition hover:text-gold">Bachat Ginain</Link></li>

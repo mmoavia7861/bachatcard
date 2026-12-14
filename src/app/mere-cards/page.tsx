@@ -7,7 +7,7 @@ import MereCardsClient, {
   type BankGroup,
   type CityOption,
 } from "@/components/mere-cards/MereCardsClient";
-import { allOffers, banks, cards, cities, offersByCity } from "@/lib/data";
+import { allOffers, banks, cards, cities, offersInCity } from "@/lib/data";
 
 export const metadata: Metadata = pageMetadata({
   title: "Mere Cards — Apne Cards Ki Deals | BachatCard.pk",
@@ -60,7 +60,7 @@ export default function MereCardsPage() {
     .map((city) => ({
       slug: city.slug,
       name: city.name,
-      dealCount: offersByCity(city.slug).length,
+      dealCount: offersInCity(city.slug).length,
     }))
     .sort((a, b) => b.dealCount - a.dealCount || a.name.localeCompare(b.name));
 
@@ -80,7 +80,7 @@ export default function MereCardsPage() {
           crumbs={[{ label: "Home", href: "/" }, { label: "Mere Cards" }]}
         />
         <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-          <MereCardsClient bankGroups={bankGroups} cityOptions={cityOptions} offers={offers} />
+          <MereCardsClient bankGroups={bankGroups} cityOptions={cityOptions} />
         </section>
         <FaqSection faqs={[
           { q: "Kya mujhe card number dena hoga?", a: "Bilkul nahi. Sirf card ka naam select karein (masalan HBL Visa Debit). Card number, CVV ya password kabhi nahi manga jata. Selection sirf aap ke browser mein save hoti hai." },

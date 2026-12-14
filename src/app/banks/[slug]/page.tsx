@@ -91,18 +91,26 @@ export default async function BankPage({
               {bank.short} ke cards jin par deals hain
             </h2>
             <ul className="mt-5 flex flex-wrap gap-3">
-              {bankCards.map((c) => (
-                <li
-                  key={c.slug}
-                  className="flex items-center gap-2.5 rounded-2xl border border-sage bg-paper px-4 py-3 font-semibold text-ink"
-                >
-                  <CreditCard size={18} className="text-emerald" aria-hidden="true" />
-                  {bank.short} {c.name}
-                  <span className="rounded-full bg-mint px-2 py-0.5 text-[11px] font-black uppercase tracking-wide text-emerald">
-                    {c.type}
-                  </span>
-                </li>
-              ))}
+              {bankCards.map((c) => {
+                const count = list.filter((o) => o.cardSlug === c.slug).length;
+                return (
+                  <li key={c.slug}>
+                    <Link
+                      href={`/cards/${c.slug}`}
+                      className="flex items-center gap-2.5 rounded-2xl border border-sage bg-paper px-4 py-3 font-semibold text-ink transition hover:border-emerald hover:text-emerald"
+                    >
+                      <CreditCard size={18} className="text-emerald" aria-hidden="true" />
+                      {bank.short} {c.name}
+                      <span className="rounded-full bg-mint px-2 py-0.5 text-[11px] font-black uppercase tracking-wide text-emerald">
+                        {c.type}
+                      </span>
+                      <span className="text-[13px] font-bold text-ink/50">
+                        {count} {count === 1 ? "deal" : "deals"}
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </div>
 
@@ -122,7 +130,7 @@ export default async function BankPage({
                   Saari {category.name} deals →
                 </Link>
               </div>
-              <OfferGrid offers={offers} />
+              <OfferGrid offerIds={offers.map((o) => o.id)} initial={8} />
             </div>
           ))}
 

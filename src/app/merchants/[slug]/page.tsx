@@ -214,7 +214,7 @@ export default async function MerchantPage({
               — {list.length} {list.length === 1 ? "offer" : "offers"}, best pehle
             </span>
           </h2>
-          <OfferGrid offers={list} />
+          <OfferGrid offerIds={list.map((o) => o.id)} />
 
           <div data-reveal className="mt-14 grid gap-4 sm:grid-cols-2">
             <div className="rounded-3xl border border-sage bg-paper p-7">

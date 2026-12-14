@@ -8,7 +8,7 @@
 
 import { useState } from "react";
 import { BellRing, CheckCircle2, Mail, MessageCircle } from "lucide-react";
-import { banks, categories, cities, offersByBank, offersByCity } from "@/lib/data";
+import { banks, categories, cities, offersByBank, offersInCity } from "@/lib/data";
 import { DEMO_NOTE, postWithFallback } from "@/lib/client-store";
 
 type Status = "idle" | "sending" | "done" | "error";
@@ -90,7 +90,7 @@ export default function AlertsForm({ dark = false }: { dark?: boolean }) {
 
   const topBanks = banks.filter((b) => offersByBank(b.slug).length > 0);
   const topCities = cities
-    .map((c) => ({ ...c, count: offersByCity(c.slug).length }))
+    .map((c) => ({ ...c, count: offersInCity(c.slug).length }))
     .filter((c) => c.count > 0)
     .sort((a, b) => b.count - a.count)
     .slice(0, 12);

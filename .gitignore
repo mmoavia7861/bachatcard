@@ -42,3 +42,6 @@ next-env.d.ts
 
 # BachatCard local data (alerts/orders/reports — personal data, kabhi commit nahi)
 /data/
+
+# og-image.png build par generate hoti hai (scripts/generate-og-png.mjs)
+/public/og-image.png

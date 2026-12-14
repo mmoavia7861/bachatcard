@@ -20,6 +20,7 @@ const banks = slugsBetween(data, "export const banks", "export const cities");
 const cities = slugsBetween(data, "export const cities", "export const categories");
 const categories = slugsBetween(data, "export const categories", "export const merchants");
 const merchants = slugsBetween(data, "export const merchants", "export const cards");
+const cards = slugsBetween(data, "export const cards", "const offerTuples");
 const guides = [...guidesSrc.matchAll(/^\s+slug:\s*"([^"]+)"/gm)].map((m) => m[1]);
 const menusBlock = menusSrc.slice(menusSrc.indexOf("export const menus"));
 const menuSlugs = [...menusBlock.matchAll(/^\s{2}"?([a-z0-9-]+)"?:\s*\[/gm)].map((m) => m[1]);
@@ -31,11 +32,13 @@ const urls = [
   ["/konsa-card/", "0.9", "weekly"],
   ["/alerts/", "0.7", "monthly"],
   ["/banks/", "0.9", "weekly"],
+  ["/cards/", "0.9", "weekly"],
   ["/cities/", "0.9", "weekly"],
   ["/guides/", "0.8", "weekly"],
   ...banks.map((s) => [`/banks/${s}/`, "0.85", "weekly"]),
   ...cities.map((s) => [`/cities/${s}/`, "0.8", "weekly"]),
   ...merchants.map((s) => [`/merchants/${s}/`, "0.85", "weekly"]),
+  ...cards.map((s) => [`/cards/${s}/`, "0.85", "weekly"]),
   ...menuSlugs.map((s) => [`/order/${s}/`, "0.8", "weekly"]),
   ...categories.map((s) => [`/categories/${s}/`, "0.8", "weekly"]),
   ...guides.map((s) => [`/guides/${s}/`, "0.75", "monthly"]),
@@ -62,5 +65,5 @@ writeFileSync(
   `User-agent: *\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`
 );
 console.log(
-  `sitemap.xml: ${urls.length} URLs (banks ${banks.length}, cities ${cities.length}, categories ${categories.length}, merchants ${merchants.length}, menus ${menuSlugs.length}, guides ${guides.length})`
+  `sitemap.xml: ${urls.length} URLs (banks ${banks.length}, cities ${cities.length}, categories ${categories.length}, merchants ${merchants.length}, cards ${cards.length}, menus ${menuSlugs.length}, guides ${guides.length})`
 );

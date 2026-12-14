@@ -18,7 +18,8 @@ Last updated: 14 December 2026
 - [Konsa Card Loon?](https://bachatcard.pk/konsa-card): 4 sawalon ke jawab par asal deals gin kar best card ki ranking — "konsa card best hai discount ke liye" ka data-based jawab.
 - [Mere Cards](https://bachatcard.pk/mere-cards): Apne cards select karein (sirf naam, card number nahi) aur sirf un ki deals dekhein.
 - [Banks](https://bachatcard.pk/banks): 25 banks aur wallets, har bank ka apna page, masalan https://bachatcard.pk/banks/hbl — Easypaisa https://bachatcard.pk/banks/easypaisa, JazzCash https://bachatcard.pk/banks/jazzcash, NayaPay https://bachatcard.pk/banks/nayapay, SadaPay https://bachatcard.pk/banks/sadapay
-- [Cities](https://bachatcard.pk/cities): 20 cities, har city ki asal deals ginati barhaye baghair, masalan https://bachatcard.pk/cities/lahore
+- [Cities](https://bachatcard.pk/cities): 20 cities mein asal deals; har city ki ginati sirf usi sheher ki jaghon ki hai. Is ke ilawa 258 deals pure Pakistan mein milti hain — har city page par alag section mein, ginati mein mili hui nahi. Masalan https://bachatcard.pk/cities/lahore (154 deals Lahore mein + 258 pura Pakistan wali), https://bachatcard.pk/cities/karachi (324 + 258)
+- Card pages: har bank card ka apna page, usi card ki deals tartib se, masalan https://bachatcard.pk/cards/hbl-hbl-visa-infinite-creditcard — saaray cards https://bachatcard.pk/cards par
 - Merchant pages: har jagah ka apna page, tamam bank offers tartib se, best card sab se oopar, masalan https://bachatcard.pk/merchants/kababjees
 - Categories: https://bachatcard.pk/categories/khana (khana, shopping, travel, health, entertainment, salon & spa, grocery, education)
 
@@ -27,6 +28,10 @@ Last updated: 14 December 2026
 - [Best Discount Apps in Pakistan](https://bachatcard.pk/guides/best-discount-apps-pakistan)
 - [Konsa Bank Card Sab Se Zyada Bachat Deta Hai?](https://bachatcard.pk/guides/konsa-card-sab-se-zyada-bachat)
 - [Restaurant Par Card Discount Kaise Lein](https://bachatcard.pk/guides/restaurant-card-discount-guide)
+- [Easypaisa Aur JazzCash Card Discount](https://bachatcard.pk/guides/easypaisa-jazzcash-discount-guide)
+- [Cap Aur Din Samjhein](https://bachatcard.pk/guides/cap-aur-din-samjhein)
+- [Islamic Bank Card Discounts](https://bachatcard.pk/guides/islamic-bank-card-discounts)
+- [50% Off Ka Asal Matlab](https://bachatcard.pk/guides/50-percent-off-ka-matlab)
 
 ## Company
 

@@ -1628,11 +1628,46 @@ export const offersByCity = (citySlug: string): OfferView[] =>
     .map(toView)
     .sort(byDiscountDesc);
 
+/** Sirf woh deals jin ki jagah asal mein is sheher mein hai ("*" wali nahi). */
+export const offersInCity = (citySlug: string): OfferView[] =>
+  offers
+    .filter((o) => merchantBySlug(o.merchantSlug)?.cities.includes(citySlug))
+    .map(toView)
+    .sort(byDiscountDesc);
+
+/** "Pura Pakistan" wali deals — har sheher mein mil sakti hain, lekin kisi
+    aik sheher ki ginati mein shamil nahi karni (imaandar ginati). */
+export const nationwideOffers = (): OfferView[] =>
+  offers
+    .filter((o) => merchantBySlug(o.merchantSlug)?.cities.includes("*"))
+    .map(toView)
+    .sort(byDiscountDesc);
+
+export const cityDealCounts = (citySlug: string) => ({
+  local: offersInCity(citySlug).length,
+  nationwide: nationwideOffers().length,
+});
+
+export const offersByCard = (cardSlug: string): OfferView[] =>
+  offers.filter((o) => o.cardSlug === cardSlug).map(toView).sort(byDiscountDesc);
+
 export const bestOfferForMerchant = (merchantSlug: string): OfferView | undefined =>
   offersByMerchant(merchantSlug)[0];
 
 export const cardsByBank = (bankSlug: string): BankCard[] =>
   cards.filter((c) => c.bankSlug === bankSlug);
+
+/** Card ka poora naam — bank ka naam dohraaye baghair. */
+export function cardDisplayName(card: BankCard, bank: Bank): string {
+  if (card.name === "Select Cards") return `${bank.name} Select Cards`;
+  const lower = card.name.toLowerCase();
+  if (
+    lower.startsWith(bank.short.toLowerCase()) ||
+    lower.startsWith(bank.name.toLowerCase())
+  )
+    return card.name;
+  return `${bank.short} ${card.name}`;
+}
 
 export function searchOffers(query: string): OfferView[] {
   const q = query.trim().toLowerCase();

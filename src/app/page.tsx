@@ -6,7 +6,7 @@ import DealCard from "@/components/DealCard";
 import Calculator from "@/components/Calculator";
 import AlertsForm from "@/components/AlertsForm";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
-import { banks, categories, cities, deals, offersByBank, offersByCity } from "@/lib/data";
+import { banks, categories, cities, deals, offersByBank, offersInCity } from "@/lib/data";
 import { JsonLd } from "@/components/Seo";
 import { faqLd } from "@/lib/seo";
 
@@ -402,7 +402,7 @@ export default function Home() {
                       {c.name}
                     </span>
                     <span className="flex items-center gap-2 text-sm font-semibold text-ink/55">
-                      {offersByCity(c.slug).length} deals listed
+                      {offersInCity(c.slug).length} deals is sheher mein
                       <ArrowRight size={16} className="text-gold-deep transition group-hover:translate-x-1" aria-hidden="true" />
                     </span>
                   </Link>

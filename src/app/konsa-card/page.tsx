@@ -6,7 +6,7 @@ import Reveal from "@/components/Reveal";
 import { PageHero, SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import KonsaCardQuiz from "@/components/konsa-card/KonsaCardQuiz";
 import type { CityOption } from "@/components/mere-cards/MereCardsClient";
-import { allOffers, cities, offersByCity } from "@/lib/data";
+import { allOffers, cities, offersInCity } from "@/lib/data";
 
 export const metadata: Metadata = pageMetadata({
   title: "Konsa Card Best Hai Discount Ke Liye? — Which Card Is Best in Pakistan | BachatCard.pk",
@@ -28,7 +28,7 @@ export default function KonsaCardPage() {
     .map((city) => ({
       slug: city.slug,
       name: city.name,
-      dealCount: offersByCity(city.slug).length,
+      dealCount: offersInCity(city.slug).length,
     }))
     .sort((a, b) => b.dealCount - a.dealCount || a.name.localeCompare(b.name));
 
@@ -93,7 +93,7 @@ export default function KonsaCardPage() {
           4 sawalon ka jawab dein — ranking <strong>797 asal listed deals</strong> gin kar banti hai, andazay se nahi.
         </AnswerBlock>
         <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-          <KonsaCardQuiz offers={offers} cityOptions={cityOptions} />
+          <KonsaCardQuiz cityOptions={cityOptions} />
 
           {/* ---------- data table (server-rendered) ---------- */}
           <section data-reveal aria-labelledby="top-cards" className="mt-16">
@@ -132,7 +132,7 @@ export default function KonsaCardPage() {
                       <td className="px-5 py-4 font-display text-lg font-black text-gold-deep">
                         {index + 1}
                       </td>
-                      <td className="px-5 py-4 font-bold leading-snug text-ink">{row.cardName}</td>
+                      <td className="px-5 py-4 font-bold leading-snug text-ink"><Link href={`/cards/${row.cardSlug}`} className="transition hover:text-emerald hover:underline">{row.cardName}</Link></td>
                       <td className="px-5 py-4">
                         <Link
                           href={`/banks/${row.bankSlug}`}

@@ -101,7 +101,7 @@ export default async function CategoryPage({
             ))}
           </div>
 
-          <OfferGrid offers={list} />
+          <OfferGrid offerIds={list.map((o) => o.id)} />
 
           <h2 data-reveal className="mb-5 mt-16 font-display text-3xl font-black tracking-tight text-ink">
             {category.name} ki jaghein
