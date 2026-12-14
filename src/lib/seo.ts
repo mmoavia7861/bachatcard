@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SITE_STATS } from "@/lib/data";
 
 export const SITE_URL = "https://bachatcard.pk";
-export const OG_IMAGE = "/og-image.jpg";
+export const OG_IMAGE = "/og-image.svg";
 
 /** Keyword-led metadata with canonical + OpenGraph + Twitter, har page ke liye aik jaisa. */
 export function pageMetadata(opts: {
@@ -40,7 +40,7 @@ export const organizationLd = {
   "@type": "Organization",
   name: "BachatCard.pk",
   url: SITE_URL,
-  logo: `${SITE_URL}/og-image.jpg`,
+  logo: `${SITE_URL}/og-image.svg`,
   description: `Pakistan ke ${SITE_STATS.banks} banks aur wallets ke card discounts aik hi jagah — ${SITE_STATS.offers} verified deals, ${SITE_STATS.places} jaghein, ${SITE_STATS.cities} cities (${SITE_STATS.updated} tak). 100% free, koi card number nahi manga jata. BachatCard kisi bank se affiliated nahi hai.`,
   areaServed: "PK",
   knowsLanguage: ["en", "ur"],

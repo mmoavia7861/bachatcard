@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#063F27"/>
+<rect x="0" y="560" width="1200" height="70" fill="#F5B301"/>
+<rect x="80" y="90" width="110" height="110" rx="24" fill="#0B6B3A"/>
+<text x="135" y="168" font-family="Georgia, serif" font-size="72" font-weight="bold" fill="#F5B301" text-anchor="middle">B</text>
+<text x="220" y="150" font-family="Georgia, serif" font-size="64" font-weight="bold" fill="#FFFBF2">BachatCard<tspan fill="#F5B301">.pk</tspan></text>
+<text x="80" y="300" font-family="Georgia, serif" font-size="76" font-weight="bold" fill="#FFFBF2">Har card par <tspan fill="#F5B301" font-style="italic">bachat</tspan>,</text>
+<text x="80" y="390" font-family="Georgia, serif" font-size="76" font-weight="bold" fill="#FFFBF2">aik hi jagah.</text>
+<text x="80" y="470" font-family="Arial, sans-serif" font-size="34" fill="#D8E8DC">797 verified deals · 25 banks aur wallets · 474 jaghein · 20 cities</text>
+<text x="80" y="610" font-family="Arial, sans-serif" font-size="30" font-weight="bold" fill="#063F27">100% FREE · KOI CARD NUMBER NAHI · CAP AUR EXPIRY SAAF</text>
+</svg>
