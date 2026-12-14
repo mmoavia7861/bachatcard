@@ -93,3 +93,52 @@ database lagana hoga.
   raw files `~/workspace/bachatcard/data-raw/` mein source URLs ke saath).
 - Numbers hamesha asal listed ginati — `SITE_STATS` mein, site-wide aik jaisay.
 - Jo maloomat bank ne nahi di (cap/expiry), wo invent nahi hoti.
+
+## Security
+
+Poori tafseel: `~/workspace/bachatcard/security-report-2026-12-15.md`.
+Mukhtasar: site static hai (GitHub Pages) — server/database hi nahi jisay
+hack kiya jaye, ye sab se bari hifazat hai. Code mein: CSP meta tag,
+JSON-LD escaping, React ki default XSS hifazat (koi unsafe HTML nahi),
+admin password PBKDF2 hash + login lockout + session timeout, API routes
+par validation/rate-limit/body-size cap (paid hosting ke liye), koi
+secret/personal data repo mein nahi (`data/` + `.env*` gitignored).
+
+### Domain ke saath Cloudflare (free) — baaki headers + DDoS hifazat
+
+GitHub Pages custom HTTP headers nahi deta. `bachatcard.pk` register
+honay ke baad domain Cloudflare (free plan) ke peechay lagayein:
+
+1. Cloudflare par site add karein, PKNIC/registrar par nameservers
+   Cloudflare ke diye huway laga dein.
+2. DNS: `A` records `185.199.108.153`, `185.199.109.153`,
+   `185.199.110.153`, `185.199.111.153` (proxied/orange cloud ON),
+   `CNAME www` → `mmoavia7861.github.io` (proxied).
+3. SSL/TLS mode: **Full (strict)**; "Always Use HTTPS" ON;
+   HSTS: max-age 12 months, includeSubDomains ON (preload baad mein,
+   soch kar — wapas lena mushkil hota hai).
+4. Rules → Transform Rules → Modify Response Header — ye headers lagayein:
+   - `Strict-Transport-Security: max-age=63072000; includeSubDomains`
+   - `X-Frame-Options: DENY`
+   - `X-Content-Type-Options: nosniff`
+   - `Referrer-Policy: strict-origin-when-cross-origin`
+   - `Permissions-Policy: camera=(), microphone=(), payment=(), usb=(), geolocation=(self)`
+   - `Cross-Origin-Opener-Policy: same-origin`
+   (CSP meta tag pehle se site mein hai; chahein to yehi policy header
+   mein bhi laga dein, `frame-ancestors 'none'` jor kar.)
+5. Security → Bots: "Bot Fight Mode" ON. Security → Settings:
+   Security Level Medium. Rate limiting rule (free mein 1 rule):
+   `/api/*` par 20 requests/minute per IP — paid hosting par API ke liye.
+6. Email ke liye MX/SPF/DKIM/DMARC records (support@ ke liye) — DMARC
+   TXT: `v=DMARC1; p=quarantine; rua=mailto:support@bachatcard.pk`.
+
+### Paid hosting par
+
+`next.config.ts` ke `headers()` se saaray security headers khud lag
+jayein ge. Us waqt lazmi: asal server-side admin auth (password server
+par hashed, session cookie HttpOnly/Secure/SameSite), database, API rate
+limit Cloudflare/Redis se, aur AdSense lagay to CSP mein Google ads ke
+domains jorne hon ge (`pagead2.googlesyndication.com` waghera) warna ads
+block hon ge. Dependencies har mahinay update karein
+(`npm outdated` / GitHub Dependabot alerts ON rakhein) — Next.js ki
+security releases waqt par lagana sab se ahem hai.

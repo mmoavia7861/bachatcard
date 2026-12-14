@@ -26,6 +26,8 @@ export async function postWithFallback<T extends { ok?: boolean; error?: string 
       const raw = localStorage.getItem(storageKey);
       const list: unknown[] = raw ? (JSON.parse(raw) as unknown[]) : [];
       list.push({ ...(payload as object), savedAt: new Date().toISOString(), mode: "local-demo" });
+      // Browser storage bhar na jaye — sirf aakhri 200 records rakhein.
+      while (list.length > 200) list.shift();
       localStorage.setItem(storageKey, JSON.stringify(list));
     } catch {
       /* localStorage band ho to bhi UI demo message dikhaye gi */

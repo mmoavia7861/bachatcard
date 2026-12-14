@@ -2,11 +2,16 @@ import Link from "next/link";
 import { faqLd } from "@/lib/seo";
 
 export function JsonLd({ data }: { data: object }) {
+  // JSON-LD injection se hifazat: <, > aur & ko unicode escape kar dein
+  // taake koi string </script> band kar ke bahar na nikal sakay.
+  const json = JSON.stringify(data)
+    .replace(/</g, "\\u003c")
+    .replace(/>/g, "\\u003e")
+    .replace(/&/g, "\\u0026")
+    .replace(/\u2028/g, "\\u2028")
+    .replace(/\u2029/g, "\\u2029");
   return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
-    />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json }} />
   );
 }
 

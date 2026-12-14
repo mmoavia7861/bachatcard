@@ -52,11 +52,37 @@ export const metadata: Metadata = {
     images: [OG_IMAGE],
   },
   robots: { index: true, follow: true },
+  referrer: "strict-origin-when-cross-origin",
 };
+
+/**
+ * Content-Security-Policy (meta tag) — GitHub Pages custom headers nahi
+ * deta, is liye jo hifazat meta se ho sakti hai wo yahan hai. Server
+ * hosting par yehi policy next.config.ts ke headers() se bhi aati hai,
+ * wahan frame-ancestors/HSTS waghera bhi shamil hain (meta mein ye
+ * directives kaam nahi kartein — README ke Security hisay mein tafseel).
+ * 'unsafe-inline' script/style ke liye zaroori hai (Next.js ke inline
+ * hydration scripts aur GSAP ke inline styles); is ke bawajood CSP
+ * bahar ke scripts, objects aur form-hijacking ko rokta hai.
+ */
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self' data:",
+  "connect-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join("; ");
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${fraunces.variable} ${inter.variable} h-full antialiased`}>
+      <head>
+        <meta httpEquiv="Content-Security-Policy" content={CSP} />
+      </head>
       <body className="min-h-full flex flex-col bg-cream text-ink">
         <JsonLd data={organizationLd} />
         <JsonLd data={websiteLd} />

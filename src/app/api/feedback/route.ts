@@ -1,16 +1,16 @@
 import { appendRecord } from "@/lib/store";
+import { badRequest, cleanText, rateLimit, readJsonBody, tooManyRequests } from "@/lib/api-guard";
 
 /** User feedback / review — popup se aata hai, admin panel mein nazar aata hai. */
 
 const CHIPS = new Set(["deals-achi", "website-tez", "deal-na-mili", "kuch-ghalat"]);
 
+const PHONE_RE = /^(\+92|0)?3\d{2}-?\d{7}$/;
+
 export async function POST(request: Request) {
-  let body: Record<string, unknown>;
-  try {
-    body = (await request.json()) as Record<string, unknown>;
-  } catch {
-    return Response.json({ ok: false, error: "Ghalat request." }, { status: 400 });
-  }
+  if (!rateLimit(request, "feedback", 20)) return tooManyRequests();
+  const body = await readJsonBody(request);
+  if (!body) return badRequest();
 
   const rating =
     typeof body.rating === "number" && body.rating >= 1 && body.rating <= 5
@@ -19,10 +19,13 @@ export async function POST(request: Request) {
   const chips = Array.isArray(body.chips)
     ? body.chips.filter((c): c is string => typeof c === "string" && CHIPS.has(c))
     : [];
-  const text = typeof body.text === "string" ? body.text.trim().slice(0, 1000) : "";
-  const name = typeof body.name === "string" ? body.name.trim().slice(0, 80) : "";
-  const phone = typeof body.phone === "string" ? body.phone.trim().slice(0, 30) : "";
-  const page = typeof body.page === "string" ? body.page.slice(0, 300) : "";
+  const text = cleanText(body.text, 1000);
+  const name = cleanText(body.name, 80);
+  const phoneRaw = cleanText(body.phone, 30).replace(/[\s()]/g, "");
+  // Phone optional hai; diya jaye to sahi format ka ho, warna save nahi hota.
+  const phone = phoneRaw && PHONE_RE.test(phoneRaw) ? phoneRaw : "";
+  const pageRaw = cleanText(body.page, 300);
+  const page = pageRaw.startsWith("/") ? pageRaw : "";
 
   if (rating === null && chips.length === 0 && !text) {
     return Response.json(

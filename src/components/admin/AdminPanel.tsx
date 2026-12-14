@@ -11,7 +11,7 @@
  * No fake "published" messages.
  */
 
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import {
   banks as baseBanks,
   cards as baseCards,
@@ -29,6 +29,9 @@ import {
 
 const PW_KEY = "bachatcard:admin-password-hash";
 const SESSION_KEY = "bachatcard:admin-session";
+const ATTEMPTS_KEY = "bachatcard:admin-login-attempts";
+const SESSION_MAX_MS = 2 * 60 * 60 * 1000; // 2 ghantay baad dobara login
+const MAX_ATTEMPTS = 5;
 const DRAFT_KEY = "bachatcard:admin-draft";
 const STATUS_KEY = "bachatcard:admin-inbox-status";
 
@@ -46,9 +49,89 @@ const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v)) as T;
 const slugify = (s: string) =>
   s.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 
-async function sha256(text: string): Promise<string> {
-  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+const toHex = (buf: ArrayBuffer | Uint8Array) =>
+  [...new Uint8Array(buf as ArrayBuffer)]
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+const fromHex = (hex: string) =>
+  new Uint8Array(hex.match(/.{2}/g)?.map((h) => parseInt(h, 16)) ?? []);
+
+/**
+ * Password hashing: PBKDF2 (WebCrypto) salt + 210,000 iterations ke saath.
+ * Purana format (seedha SHA-256 hex) bhi pehchana jata hai aur sahi login
+ * par khud-ba-khud naye format mein badal jata hai (migration).
+ */
+const PBKDF2_ITERATIONS = 210_000;
+
+async function pbkdf2(password: string, salt: Uint8Array, iterations: number) {
+  const key = await crypto.subtle.importKey(
+    "raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]
+  );
+  const bits = await crypto.subtle.deriveBits(
+    { name: "PBKDF2", hash: "SHA-256", salt: salt as BufferSource, iterations },
+    key, 256
+  );
+  return toHex(bits);
+}
+
+async function hashPassword(password: string): Promise<string> {
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const hash = await pbkdf2(password, salt, PBKDF2_ITERATIONS);
+  return `pbkdf2$${PBKDF2_ITERATIONS}$${toHex(salt)}$${hash}`;
+}
+
+/** Constant-time muqabla — timing se hash ka andaza na lag sakay. */
+function safeEqual(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
+async function verifyPassword(password: string): Promise<boolean> {
+  const stored = localStorage.getItem(PW_KEY) ?? "";
+  if (stored.startsWith("pbkdf2$")) {
+    const [, iter, saltHex, hash] = stored.split("$");
+    const candidate = await pbkdf2(password, fromHex(saltHex), Number(iter) || PBKDF2_ITERATIONS);
+    return safeEqual(candidate, hash);
+  }
+  // Purana SHA-256 format — sahi ho to naye PBKDF2 format mein migrate kar dein.
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(password));
+  if (!safeEqual(toHex(buf), stored)) return false;
+  localStorage.setItem(PW_KEY, await hashPassword(password));
+  return true;
+}
+
+/* Login throttling: 5 ghalat koshishon par lock, har lock pehle se lamba. */
+type Attempts = { fails: number; lockedUntil: number };
+function loadAttempts(): Attempts {
+  try {
+    const raw = JSON.parse(localStorage.getItem(ATTEMPTS_KEY) ?? "null") as Attempts | null;
+    if (raw && typeof raw.fails === "number") return raw;
+  } catch { /* ignore */ }
+  return { fails: 0, lockedUntil: 0 };
+}
+function recordFail(): Attempts {
+  const a = loadAttempts();
+  a.fails += 1;
+  if (a.fails >= MAX_ATTEMPTS) {
+    const lockMinutes = Math.min(60, 5 * 2 ** Math.floor(a.fails / MAX_ATTEMPTS - 1));
+    a.lockedUntil = Date.now() + lockMinutes * 60 * 1000;
+  }
+  localStorage.setItem(ATTEMPTS_KEY, JSON.stringify(a));
+  return a;
+}
+function clearAttempts() { localStorage.removeItem(ATTEMPTS_KEY); }
+
+function sessionValid(): boolean {
+  const raw = sessionStorage.getItem(SESSION_KEY);
+  if (!raw) return false;
+  const started = Number(raw);
+  if (!Number.isFinite(started) || Date.now() - started > SESSION_MAX_MS) {
+    sessionStorage.removeItem(SESSION_KEY);
+    return false;
+  }
+  return true;
 }
 
 function diffCount<T extends { slug?: string; id?: string }>(base: T[], draft: T[]): number {
@@ -101,7 +184,7 @@ export default function AdminPanel() {
     () => typeof window !== "undefined" && !!localStorage.getItem(PW_KEY)
   );
   const [authed, setAuthed] = useState(
-    () => typeof window !== "undefined" && sessionStorage.getItem(SESSION_KEY) === "1"
+    () => typeof window !== "undefined" && sessionValid()
   );
   const [tab, setTab] = useState<Tab>("dashboard");
   const [draft, setDraft] = useState<Draft | null>(() => {
@@ -112,6 +195,15 @@ export default function AdminPanel() {
     } catch { return null; }
   });
   const [notice, setNotice] = useState("");
+
+  // Session timeout: 2 ghantay baad khud logout (tab khula reh jaye tab bhi).
+  useEffect(() => {
+    if (!authed) return;
+    const t = setInterval(() => {
+      if (!sessionValid()) setAuthed(false);
+    }, 60_000);
+    return () => clearInterval(t);
+  }, [authed]);
 
   const data: Draft = draft ?? {
     offers: baseOffers, merchants: baseMerchants, banks: baseBanks, cards: baseCards,
@@ -237,13 +329,28 @@ function LoginGate({ hasPassword, onDone }: { hasPassword: boolean; onDone: () =
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (!hasPassword) {
-      if (pw.length < 6) return setErr("Password must be at least 6 characters.");
+      if (pw.length < 8) return setErr("Password must be at least 8 characters.");
       if (pw !== pw2) return setErr("Passwords do not match.");
-      localStorage.setItem(PW_KEY, await sha256(pw));
-    } else if ((await sha256(pw)) !== localStorage.getItem(PW_KEY)) {
-      return setErr("Incorrect password.");
+      localStorage.setItem(PW_KEY, await hashPassword(pw));
+    } else {
+      const attempts = loadAttempts();
+      if (Date.now() < attempts.lockedUntil) {
+        const mins = Math.ceil((attempts.lockedUntil - Date.now()) / 60000);
+        return setErr(`Too many wrong attempts — try again in ${mins} minute(s).`);
+      }
+      if (!(await verifyPassword(pw))) {
+        const a = recordFail();
+        if (Date.now() < a.lockedUntil) {
+          const mins = Math.ceil((a.lockedUntil - Date.now()) / 60000);
+          return setErr(`Too many wrong attempts — locked for ${mins} minute(s).`);
+        }
+        return setErr(
+          `Incorrect password. ${Math.max(0, MAX_ATTEMPTS - a.fails)} attempt(s) left before lock.`
+        );
+      }
+      clearAttempts();
     }
-    sessionStorage.setItem(SESSION_KEY, "1");
+    sessionStorage.setItem(SESSION_KEY, String(Date.now()));
     onDone();
   }
 
@@ -919,7 +1026,13 @@ function Inbox({ notify }: { notify: (s: string) => void }) {
   function exportCsv() {
     if (!items.length) return notify("Nothing to export.");
     const keys = [...new Set(items.flatMap((i) => Object.keys(i)))];
-    const esc = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    // CSV injection se hifazat: =,+,-,@ se shuru honay wali value ko
+    // spreadsheet formula na samjhay, is liye aagay apostrophe lagayein.
+    const esc = (v: unknown) => {
+      let text = String(v ?? "");
+      if (/^[=+\-@\t\r]/.test(text)) text = `'${text}`;
+      return `"${text.replace(/"/g, '""')}"`;
+    };
     const csv = [keys.join(","), ...items.map((i) =>
       keys.map((k) => esc(typeof i[k] === "object" ? JSON.stringify(i[k]) : i[k])).join(",")
     )].join("\n");
@@ -1093,13 +1206,17 @@ function Publish({
 
   async function importJson(file: File) {
     try {
+      if (file.size > 5 * 1024 * 1024) throw new Error("too-large");
       const parsed = JSON.parse(await file.text()) as Partial<Draft>;
-      if (!Array.isArray(parsed.offers) || !Array.isArray(parsed.merchants) ||
-          !Array.isArray(parsed.banks) || !Array.isArray(parsed.cards))
+      const isRecordArray = (v: unknown, max: number) =>
+        Array.isArray(v) && v.length <= max &&
+        v.every((x) => typeof x === "object" && x !== null && !Array.isArray(x));
+      if (!isRecordArray(parsed.offers, 20000) || !isRecordArray(parsed.merchants, 10000) ||
+          !isRecordArray(parsed.banks, 500) || !isRecordArray(parsed.cards, 2000))
         throw new Error("bad");
       onImport({
-        offers: parsed.offers, merchants: parsed.merchants,
-        banks: parsed.banks, cards: parsed.cards,
+        offers: parsed.offers as Offer[], merchants: parsed.merchants as Merchant[],
+        banks: parsed.banks as Bank[], cards: parsed.cards as BankCard[],
       });
       setErr("");
     } catch {
@@ -1159,10 +1276,10 @@ function PasswordSettings({ notify }: { notify: (s: string) => void }) {
       className="max-w-md space-y-4 rounded-2xl border border-sage bg-paper p-6"
       onSubmit={async (e) => {
         e.preventDefault();
-        if ((await sha256(current)) !== localStorage.getItem(PW_KEY))
+        if (!(await verifyPassword(current)))
           return setErr("Current password is incorrect.");
-        if (next.length < 6) return setErr("New password must be at least 6 characters.");
-        localStorage.setItem(PW_KEY, await sha256(next));
+        if (next.length < 8) return setErr("New password must be at least 8 characters.");
+        localStorage.setItem(PW_KEY, await hashPassword(next));
         setCurrent(""); setNext(""); setErr("");
         notify("Password changed.");
       }}

@@ -1,4 +1,5 @@
 import { appendRecord, updateRecords } from "@/lib/store";
+import { badRequest, cleanText, rateLimit, readJsonBody, tooManyRequests } from "@/lib/api-guard";
 import { banks, categories, cities } from "@/lib/data";
 
 /**
@@ -23,26 +24,19 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_RE = /^(\+92|0)?3\d{2}-?\d{7}$/;
 
 function cleanSlugs(value: unknown, allowed: Set<string>): string[] {
-  if (!Array.isArray(value)) return [];
+  if (!Array.isArray(value) || value.length > 200) return [];
   return [...new Set(value.filter((v): v is string => typeof v === "string" && allowed.has(v)))];
 }
 
 export async function POST(request: Request) {
-  let body: Record<string, unknown>;
-  try {
-    body = (await request.json()) as Record<string, unknown>;
-  } catch {
-    return Response.json({ ok: false, error: "Ghalat request." }, { status: 400 });
-  }
+  if (!rateLimit(request, "alerts", 20)) return tooManyRequests();
+  const body = await readJsonBody(request);
+  if (!body) return badRequest();
 
-  const email =
-    typeof body.email === "string" && body.email.trim()
-      ? body.email.trim().toLowerCase()
-      : null;
-  const whatsappRaw =
-    typeof body.whatsapp === "string" && body.whatsapp.trim()
-      ? body.whatsapp.trim().replace(/[\s()]/g, "")
-      : null;
+  const emailRaw = cleanText(body.email, 254);
+  const email = emailRaw ? emailRaw.toLowerCase() : null;
+  const whatsappClean = cleanText(body.whatsapp, 30).replace(/[\s()]/g, "");
+  const whatsappRaw = whatsappClean || null;
 
   if (!email && !whatsappRaw) {
     return Response.json(
@@ -84,20 +78,13 @@ export async function POST(request: Request) {
 
 /** Unsubscribe: email ya WhatsApp number se subscription band karein. */
 export async function DELETE(request: Request) {
-  let body: Record<string, unknown>;
-  try {
-    body = (await request.json()) as Record<string, unknown>;
-  } catch {
-    return Response.json({ ok: false, error: "Ghalat request." }, { status: 400 });
-  }
-  const email =
-    typeof body.email === "string" && body.email.trim()
-      ? body.email.trim().toLowerCase()
-      : null;
-  const whatsapp =
-    typeof body.whatsapp === "string" && body.whatsapp.trim()
-      ? body.whatsapp.trim().replace(/[\s()]/g, "")
-      : null;
+  if (!rateLimit(request, "alerts-delete", 10)) return tooManyRequests();
+  const body = await readJsonBody(request);
+  if (!body) return badRequest();
+  const emailRaw = cleanText(body.email, 254);
+  const email = emailRaw ? emailRaw.toLowerCase() : null;
+  const whatsappClean = cleanText(body.whatsapp, 30).replace(/[\s()]/g, "");
+  const whatsapp = whatsappClean || null;
   if (!email && !whatsapp) {
     return Response.json(
       { ok: false, error: "Email ya WhatsApp number dein." },

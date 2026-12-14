@@ -54,7 +54,7 @@ const sections: [string, string[]][] = [
   [
     "Cookies aur ads",
     [
-      "Website par Google AdSense ke ads chalte hain. Google aur us ke partners cookies istemal kar ke aap ki dilchaspi ke mutabiq ads dikha sakte hain. Aap apne browser ki settings se cookies band kar sakte hain, lekin phir kuch sahulatain kaam nahi karein gi.",
+      "Website par Google AdSense ke ads lagaye ja sakte hain. Jab ads live hon ge to Google aur us ke partners cookies istemal kar ke aap ki dilchaspi ke mutabiq ads dikha sakte hain. Aap apne browser ki settings se cookies band kar sakte hain, lekin phir kuch sahulatain kaam nahi karein gi.",
       "Hum website ke istemal ko samajhne ke liye aam analytics bhi istemal kar sakte hain — masalan konsay pages zyada dekhe jate hain. Ye maloomat majmoi (aggregate) hoti hai, kisi aik shakhs ki pehchan is se nahi hoti.",
     ],
   ],

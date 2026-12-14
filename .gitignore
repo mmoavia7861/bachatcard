@@ -45,3 +45,10 @@ next-env.d.ts
 
 # og-image.png build par generate hoti hai (scripts/generate-og-png.mjs)
 /public/og-image.png
+
+# security: keys/certificates kabhi commit nahi
+*.key
+*.p12
+*.pfx
+id_rsa*
+credentials*.json

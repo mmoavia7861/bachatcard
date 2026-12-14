@@ -26,7 +26,7 @@ type SortKey = "discount" | "cap" | "expiry";
 export default function DealsExplorer() {
   const params = useSearchParams();
   const prefs = usePrefs();
-  const [query, setQuery] = useState(params.get("q") ?? "");
+  const [query, setQuery] = useState((params.get("q") ?? "").slice(0, 100));
   const [category, setCategory] = useState(params.get("category") ?? "sab");
   const [bank, setBank] = useState(params.get("bank") ?? "sab");
   const [sort, setSort] = useState<SortKey>("discount");

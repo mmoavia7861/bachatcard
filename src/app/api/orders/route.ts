@@ -1,5 +1,6 @@
 import { appendRecord, countRecords } from "@/lib/store";
-import { merchantBySlug } from "@/lib/data";
+import { cards, merchantBySlug } from "@/lib/data";
+import { badRequest, cleanText, rateLimit, readJsonBody, tooManyRequests } from "@/lib/api-guard";
 
 /**
  * Order request save karna.
@@ -31,14 +32,11 @@ function isItem(v: unknown): v is OrderItem {
 }
 
 export async function POST(request: Request) {
-  let body: Record<string, unknown>;
-  try {
-    body = (await request.json()) as Record<string, unknown>;
-  } catch {
-    return Response.json({ ok: false, error: "Ghalat request." }, { status: 400 });
-  }
+  if (!rateLimit(request, "orders", 10)) return tooManyRequests();
+  const body = await readJsonBody(request);
+  if (!body) return badRequest();
 
-  const merchantSlug = typeof body.merchantSlug === "string" ? body.merchantSlug : "";
+  const merchantSlug = cleanText(body.merchantSlug, 120);
   const merchant = merchantBySlug(merchantSlug);
   if (!merchant) {
     return Response.json({ ok: false, error: "Restaurant nahi mila." }, { status: 400 });
@@ -56,10 +54,9 @@ export async function POST(request: Request) {
     typeof body.customer === "object" && body.customer !== null
       ? (body.customer as Record<string, unknown>)
       : {};
-  const name = typeof customer.name === "string" ? customer.name.trim() : "";
-  const phone =
-    typeof customer.phone === "string" ? customer.phone.trim().replace(/[\s()]/g, "") : "";
-  const address = typeof customer.address === "string" ? customer.address.trim() : "";
+  const name = cleanText(customer.name, 80);
+  const phone = cleanText(customer.phone, 30).replace(/[\s()]/g, "");
+  const address = cleanText(customer.address, 300);
 
   if (name.length < 2 || name.length > 80) {
     return Response.json({ ok: false, error: "Apna naam likhein." }, { status: 400 });
@@ -87,7 +84,10 @@ export async function POST(request: Request) {
       ? body.discountPercent
       : 0;
   const cap =
-    typeof body.cap === "number" && Number.isFinite(body.cap) && body.cap > 0
+    typeof body.cap === "number" &&
+    Number.isFinite(body.cap) &&
+    body.cap > 0 &&
+    body.cap <= 1000000
       ? body.cap
       : null;
   const discountAmount = Math.min(
@@ -109,9 +109,12 @@ export async function POST(request: Request) {
     cap,
     discountAmount,
     total,
-    cardSlug: typeof body.cardSlug === "string" ? body.cardSlug : null,
-    cardLabel:
-      typeof body.cardLabel === "string" ? body.cardLabel.slice(0, 160) : null,
+    cardSlug:
+      typeof body.cardSlug === "string" &&
+      cards.some((c) => c.slug === body.cardSlug)
+        ? body.cardSlug
+        : null,
+    cardLabel: cleanText(body.cardLabel, 160) || null,
     customer: { name, phone, address },
     payment: "COD",
     status: "request-received",
