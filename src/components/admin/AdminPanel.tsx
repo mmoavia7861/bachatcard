@@ -3,12 +3,12 @@
 /**
  * BachatCard.pk Admin Panel — /admin
  *
- * Sachai wala note: static hosting (GitHub Pages) par ye panel sirf
- * isi browser mein kaam karta hai. Password ka hash localStorage mein
- * save hota hai (local lock), edits draft overlay mein rehti hain, aur
- * publish export JSON se hota hai jo Muse/developer data.ts mein
- * merge kar ke push karta hai. Asal server auth + live publish paid
- * hosting par aayega. Koi jhoota "live ho gaya" message nahi.
+ * Honest note: on static hosting (GitHub Pages) this panel works only
+ * in this browser. The password hash is saved in localStorage (local
+ * lock), edits stay in a draft overlay, and publishing happens via an
+ * exported JSON that Muse/developer merges into data.ts and pushes.
+ * Real server auth + live publishing will come with paid hosting.
+ * No fake "published" messages.
  */
 
 import { useMemo, useState, useSyncExternalStore } from "react";
@@ -133,7 +133,7 @@ export default function AdminPanel() {
       banks: data.banks, cards: data.cards, ...patch,
     });
 
-  if (!ready) return <main className="mx-auto max-w-3xl px-4 py-20 text-center">Load ho raha hai…</main>;
+  if (!ready) return <main className="mx-auto max-w-3xl px-4 py-20 text-center">Loading…</main>;
 
   if (!authed)
     return (
@@ -146,7 +146,7 @@ export default function AdminPanel() {
   const tabs: { id: Tab; label: string }[] = [
     { id: "dashboard", label: "Dashboard" },
     { id: "deals", label: "Deals" },
-    { id: "merchants", label: "Jaghein" },
+    { id: "merchants", label: "Merchants" },
     { id: "banks", label: "Banks & Cards" },
     { id: "inbox", label: "Orders / Alerts / Reports" },
     { id: "publish", label: `Publish${changes ? ` (${changes})` : ""}` },
@@ -161,8 +161,8 @@ export default function AdminPanel() {
           <h1 className="font-display text-4xl font-bold">Admin Panel</h1>
           <p className="mt-1 text-sm text-ink/70">
             {changes > 0
-              ? `Draft mein ${changes} tabdeeliyan hain — publish ke liye export karein.`
-              : "Koi draft tabdeeli nahi — data live wala hi hai."}
+              ? `Draft has ${changes} change(s) — export to publish.`
+              : "No draft changes — showing live data."}
           </p>
         </div>
         <button
@@ -208,11 +208,11 @@ export default function AdminPanel() {
             data={data}
             changes={changes}
             hasDraft={!!draft}
-            onImport={(d) => { saveDraft(d); setNotice("JSON import ho gaya — draft update kar diya hai."); }}
+            onImport={(d) => { saveDraft(d); setNotice("JSON imported — draft updated."); }}
             onDiscard={() => {
               localStorage.removeItem(DRAFT_KEY);
               setDraft(null);
-              setNotice("Draft discard kar diya — wapas live data par hain.");
+              setNotice("Draft discarded — back to live data.");
             }}
           />
         )}
@@ -230,11 +230,11 @@ function LoginGate({ hasPassword, onDone }: { hasPassword: boolean; onDone: () =
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (!hasPassword) {
-      if (pw.length < 6) return setErr("Password kam az kam 6 haroof ka rakhein.");
-      if (pw !== pw2) return setErr("Dono password aik jaisay nahi hain.");
+      if (pw.length < 6) return setErr("Password must be at least 6 characters.");
+      if (pw !== pw2) return setErr("Passwords do not match.");
       localStorage.setItem(PW_KEY, await sha256(pw));
     } else if ((await sha256(pw)) !== localStorage.getItem(PW_KEY)) {
-      return setErr("Password ghalat hai.");
+      return setErr("Incorrect password.");
     }
     sessionStorage.setItem(SESSION_KEY, "1");
     onDone();
@@ -247,8 +247,8 @@ function LoginGate({ hasPassword, onDone }: { hasPassword: boolean; onDone: () =
         <h1 className="mt-1 font-display text-3xl font-bold">Admin Panel</h1>
         <p className="mt-2 text-sm text-ink/70">
           {hasPassword
-            ? "Password likh kar andar jayein."
-            : "Pehli dafa hai — apna admin password set karein. Ye isi browser mein mehfooz (hashed) save hoga."}
+            ? "Enter your password to continue."
+            : "First time here — set your admin password. It will be saved hashed in this browser."}
         </p>
         <form onSubmit={submit} className="mt-6 space-y-4">
           <div>
@@ -258,20 +258,20 @@ function LoginGate({ hasPassword, onDone }: { hasPassword: boolean; onDone: () =
           </div>
           {!hasPassword && (
             <div>
-              <label className={labelCls} htmlFor="admin-pw2">Password dobara likhein</label>
+              <label className={labelCls} htmlFor="admin-pw2">Confirm password</label>
               <input id="admin-pw2" type="password" autoComplete="new-password"
                 className={inputCls} value={pw2} onChange={(e) => setPw2(e.target.value)} required />
             </div>
           )}
           {err && <p className="text-sm font-semibold text-clay" role="alert">{err}</p>}
           <button className={`${btnGold} w-full`} type="submit">
-            {hasPassword ? "Login karein" : "Password set kar ke shuru karein"}
+            {hasPassword ? "Log in" : "Set password and start"}
           </button>
         </form>
         <p className="mt-5 rounded-xl bg-mint px-3 py-2 text-xs leading-relaxed text-ink/75">
-          Saaf baat: static hosting par ye sirf isi browser ka local lock hai — asal server
-          security paid hosting ke saath aayegi. Password bhool jayein to browser data clear
-          kar ke naya set ho sakta hai (draft bhi clear ho jayega).
+          Please note: on static hosting this is only a local lock in this browser — real
+          server security will come with paid hosting. If you forget the password, clear
+          browser data to set a new one (the draft will also be cleared).
         </p>
       </div>
     </main>
@@ -297,7 +297,7 @@ function Dashboard({ data, go }: { data: Draft; go: (t: Tab) => void }) {
   const bankName = (slug: string) => data.banks.find((b) => b.slug === slug)?.short ?? slug;
 
   const byCategory = categories.map((c) => ({
-    name: c.urdu,
+    name: c.name,
     n: data.offers.filter(
       (o) => data.merchants.find((m) => m.slug === o.merchantSlug)?.categorySlug === c.slug
     ).length,
@@ -312,10 +312,10 @@ function Dashboard({ data, go }: { data: Draft; go: (t: Tab) => void }) {
 
   const stats = [
     { label: "Verified deals", value: data.offers.length },
-    { label: "Jaghein", value: data.merchants.length },
+    { label: "Merchants", value: data.merchants.length },
     { label: "Banks / wallets", value: data.banks.length },
     { label: "Cards", value: data.cards.length },
-    { label: "Cities (deals wali)", value: cityCount },
+    { label: "Cities with deals", value: cityCount },
   ];
 
   return (
@@ -330,22 +330,22 @@ function Dashboard({ data, go }: { data: Draft; go: (t: Tab) => void }) {
       </section>
 
       <section className="grid gap-6 lg:grid-cols-2">
-        <Bars title="Category ke hisaab se deals" rows={byCategory} />
-        <Bars title="Bank ke hisaab se deals (top 10)" rows={byBank} />
+        <Bars title="Deals by category" rows={byCategory} />
+        <Bars title="Deals by bank (top 10)" rows={byBank} />
       </section>
 
       <section className="grid gap-6 lg:grid-cols-2">
         <div className="rounded-2xl border border-sage bg-paper p-5">
           <h2 className="font-display text-xl font-bold">
-            Jald khatam honay wali deals ({expiring.length})
+            Deals expiring soon ({expiring.length})
           </h2>
           {expired.length > 0 && (
             <p className="mt-1 text-sm font-semibold text-clay">
-              {expired.length} deals ki expiry guzar chuki hai — Deals tab mein check karein.
+              {expired.length} deal(s) have already expired — check them in the Deals tab.
             </p>
           )}
           {expiring.length === 0 ? (
-            <p className="mt-2 text-sm text-ink/70">Agly 30 din mein koi deal khatam nahi ho rahi.</p>
+            <p className="mt-2 text-sm text-ink/70">No deals expire in the next 30 days.</p>
           ) : (
             <ul className="mt-3 space-y-2 text-sm">
               {expiring.slice(0, 10).map((o) => (
@@ -358,7 +358,7 @@ function Dashboard({ data, go }: { data: Draft; go: (t: Tab) => void }) {
           )}
         </div>
         <div className="rounded-2xl border border-sage bg-paper p-5">
-          <h2 className="font-display text-xl font-bold">Haal hi mein check ki gayi</h2>
+          <h2 className="font-display text-xl font-bold">Recently checked</h2>
           <ul className="mt-3 space-y-2 text-sm">
             {recent.map((o) => (
               <li key={o.id} className="flex justify-between gap-3 border-b border-sage/60 pb-2">
@@ -371,12 +371,12 @@ function Dashboard({ data, go }: { data: Draft; go: (t: Tab) => void }) {
       </section>
 
       <section className="rounded-2xl border border-sage bg-paper p-5">
-        <h2 className="font-display text-xl font-bold">Pending cheezein (isi browser ki demo data)</h2>
+        <h2 className="font-display text-xl font-bold">Pending items (demo data in this browser)</h2>
         <p className="mt-1 text-sm text-ink/70">
-          Orders: <b>{inboxCounts[0]}</b> · Alerts: <b>{inboxCounts[1]}</b> · Ghalti reports:{" "}
+          Orders: <b>{inboxCounts[0]}</b> · Alerts: <b>{inboxCounts[1]}</b> · Error reports:{" "}
           <b>{inboxCounts[2]}</b>
         </p>
-        <button className={`${btnGreen} mt-3`} onClick={() => go("inbox")}>Inbox kholein</button>
+        <button className={`${btnGreen} mt-3`} onClick={() => go("inbox")}>Open inbox</button>
       </section>
     </div>
   );
@@ -447,18 +447,18 @@ function DealsManager({
     if (!form) return;
     const discount = Number(form.discount);
     if (!form.merchantSlug || !form.bankSlug || !form.cardSlug)
-      return setErr("Jagah, bank aur card teeno select karein.");
+      return setErr("Select a merchant, bank and card.");
     if (!Number.isFinite(discount) || discount < 1 || discount > 90)
-      return setErr("Discount 1 se 90 ke darmiyan hona chahiye.");
+      return setErr("Discount must be between 1 and 90.");
     const cap = form.cap.trim() === "" ? null : Number(form.cap);
     if (cap !== null && (!Number.isFinite(cap) || cap <= 0))
-      return setErr("Cap ya to khaali chhodein (bank se confirm karein) ya sahi rakam likhein.");
+      return setErr("Leave the cap empty (confirm with bank) or enter a valid amount.");
     const dup = data.offers.find(
       (o) => o.id !== form.id && o.merchantSlug === form.merchantSlug &&
         o.bankSlug === form.bankSlug && o.cardSlug === form.cardSlug &&
         o.discount === discount
     );
-    if (dup && !window.confirm("Aisi deal pehle se maujood hai (duplicate lagti hai). Phir bhi save karein?"))
+    if (dup && !window.confirm("A similar deal already exists (looks like a duplicate). Save anyway?"))
       return;
     const offer: Offer = {
       id: form.id || `offer-admin-${Date.now()}`,
@@ -474,7 +474,7 @@ function DealsManager({
         : [offer, ...data.offers],
     });
     setForm(null); setErr("");
-    notify(form.id ? "Deal update ho gayi (draft mein)." : "Nayi deal draft mein add ho gayi.");
+    notify(form.id ? "Deal updated (in draft)." : "New deal added to draft.");
   }
 
   const bankCards = form ? data.cards.filter((c) => c.bankSlug === form.bankSlug) : [];
@@ -482,36 +482,36 @@ function DealsManager({
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center gap-2">
-        <input className={`${inputCls} max-w-xs`} placeholder="Jagah, bank ya card dhoondein…"
+        <input className={`${inputCls} max-w-xs`} placeholder="Search merchant, bank or card…"
           value={q} onChange={(e) => { setQ(e.target.value); setShown(50); }} aria-label="Deals search" />
         <select className="rounded-xl border border-sage bg-paper px-3 py-2 text-sm" value={bank}
           onChange={(e) => setBank(e.target.value)} aria-label="Bank filter">
-          <option value="">Sab banks</option>
+          <option value="">All banks</option>
           {data.banks.map((b) => <option key={b.slug} value={b.slug}>{b.name}</option>)}
         </select>
         <select className="rounded-xl border border-sage bg-paper px-3 py-2 text-sm" value={cat}
           onChange={(e) => setCat(e.target.value)} aria-label="Category filter">
-          <option value="">Sab categories</option>
-          {categories.map((c) => <option key={c.slug} value={c.slug}>{c.urdu}</option>)}
+          <option value="">All categories</option>
+          {categories.map((c) => <option key={c.slug} value={c.slug}>{c.name}</option>)}
         </select>
         <select className="rounded-xl border border-sage bg-paper px-3 py-2 text-sm" value={city}
           onChange={(e) => setCity(e.target.value)} aria-label="City filter">
-          <option value="">Sab cities</option>
+          <option value="">All cities</option>
           {cities.map((c) => <option key={c.slug} value={c.slug}>{c.name}</option>)}
         </select>
         <button className={`${btnGold} ml-auto`} onClick={() => { setForm(emptyOffer(data)); setErr(""); }}>
-          + Nayi deal
+          + New deal
         </button>
       </div>
-      <p className="text-sm text-ink/70">{filtered.length} deals miliं.</p>
+      <p className="text-sm text-ink/70">{filtered.length} deals found.</p>
 
       {form && (
         <form onSubmit={save} className="grid gap-4 rounded-2xl border-2 border-gold bg-paper p-5 sm:grid-cols-2 lg:grid-cols-3">
           <h2 className="font-display text-xl font-bold sm:col-span-2 lg:col-span-3">
-            {form.id ? "Deal edit karein" : "Nayi deal add karein"}
+            {form.id ? "Edit deal" : "Add new deal"}
           </h2>
           <div>
-            <label className={labelCls}>Jagah (merchant)</label>
+            <label className={labelCls}>Merchant</label>
             <select className={inputCls} value={form.merchantSlug}
               onChange={(e) => setForm({ ...form, merchantSlug: e.target.value })}>
               {[...data.merchants].sort((a, b) => a.name.localeCompare(b.name))
@@ -529,7 +529,7 @@ function DealsManager({
             <label className={labelCls}>Card</label>
             <select className={inputCls} value={form.cardSlug} required
               onChange={(e) => setForm({ ...form, cardSlug: e.target.value })}>
-              <option value="">Card select karein</option>
+              <option value="">Select a card</option>
               {bankCards.map((c) => <option key={c.slug} value={c.slug}>{c.name} ({c.type})</option>)}
             </select>
           </div>
@@ -539,28 +539,28 @@ function DealsManager({
               onChange={(e) => setForm({ ...form, discount: e.target.value })} />
           </div>
           <div>
-            <label className={labelCls}>Cap Rs. (khaali = bank se confirm karein)</label>
+            <label className={labelCls}>Cap Rs. (empty = confirm with bank)</label>
             <input className={inputCls} type="number" min={1} value={form.cap}
               onChange={(e) => setForm({ ...form, cap: e.target.value })} />
           </div>
           <div>
-            <label className={labelCls}>Din</label>
+            <label className={labelCls}>Days</label>
             <input className={inputCls} value={form.days}
               onChange={(e) => setForm({ ...form, days: e.target.value })} />
           </div>
           <div>
-            <label className={labelCls}>Expiry (khaali = bank se confirm karein)</label>
+            <label className={labelCls}>Expiry (empty = confirm with bank)</label>
             <input className={inputCls} type="date" value={form.expiry}
               onChange={(e) => setForm({ ...form, expiry: e.target.value })} />
           </div>
           <div className="sm:col-span-2">
-            <label className={labelCls}>Note / source (bank ki website ka hawala)</label>
-            <input className={inputCls} value={form.note} placeholder="Bank ki official website se check ki gayi…"
+            <label className={labelCls}>Note / source (bank website reference)</label>
+            <input className={inputCls} value={form.note} placeholder="Checked on the bank's official website…"
               onChange={(e) => setForm({ ...form, note: e.target.value })} />
           </div>
           {err && <p className="text-sm font-semibold text-clay sm:col-span-2 lg:col-span-3" role="alert">{err}</p>}
           <div className="flex gap-2 sm:col-span-2 lg:col-span-3">
-            <button className={btnGreen} type="submit">Draft mein save karein</button>
+            <button className={btnGreen} type="submit">Save to draft</button>
             <button className={btnGhost} type="button" onClick={() => setForm(null)}>Cancel</button>
           </div>
         </form>
@@ -570,10 +570,10 @@ function DealsManager({
         <table className="w-full min-w-[760px] text-left text-sm">
           <thead className="bg-mint text-xs uppercase tracking-wide">
             <tr>
-              <th className="px-4 py-3">Jagah</th><th className="px-4 py-3">Bank / Card</th>
+              <th className="px-4 py-3">Merchant</th><th className="px-4 py-3">Bank / Card</th>
               <th className="px-4 py-3">Off</th><th className="px-4 py-3">Cap</th>
-              <th className="px-4 py-3">Din</th><th className="px-4 py-3">Expiry</th>
-              <th className="px-4 py-3">Amal</th>
+              <th className="px-4 py-3">Days</th><th className="px-4 py-3">Expiry</th>
+              <th className="px-4 py-3">Actions</th>
             </tr>
           </thead>
           <tbody>
@@ -585,9 +585,9 @@ function DealsManager({
                   {data.cards.find((c) => c.slug === o.cardSlug)?.name}
                 </td>
                 <td className="px-4 py-2.5 font-bold text-emerald">{o.discount}%</td>
-                <td className="px-4 py-2.5">{o.cap ? formatRs(o.cap) : "Confirm karein"}</td>
+                <td className="px-4 py-2.5">{o.cap ? formatRs(o.cap) : "Confirm with bank"}</td>
                 <td className="px-4 py-2.5">{o.days}</td>
-                <td className="px-4 py-2.5">{o.expiry ? formatDate(o.expiry) : "Confirm karein"}</td>
+                <td className="px-4 py-2.5">{o.expiry ? formatDate(o.expiry) : "Confirm with bank"}</td>
                 <td className="px-4 py-2.5">
                   <div className="flex gap-1.5">
                     <button className={btnGhost} onClick={() => setForm({
@@ -597,9 +597,9 @@ function DealsManager({
                       expiry: o.expiry ?? "", note: o.note,
                     })}>Edit</button>
                     <button className={btnGhost} onClick={() => {
-                      if (window.confirm("Ye deal draft se delete kar dein?")) {
+                      if (window.confirm("Delete this deal from the draft?")) {
                         update({ offers: data.offers.filter((x) => x.id !== o.id) });
-                        notify("Deal delete ho gayi (draft mein).");
+                        notify("Deal deleted (in draft).");
                       }
                     }}>Delete</button>
                   </div>
@@ -611,7 +611,7 @@ function DealsManager({
       </div>
       {shown < filtered.length && (
         <button className={btnGreen} onClick={() => setShown(shown + 50)}>
-          Aur dikhayein ({filtered.length - shown} baaki)
+          Show more ({filtered.length - shown} remaining)
         </button>
       )}
     </div>
@@ -638,7 +638,7 @@ function MerchantsManager({
     if (!form || !form.name.trim()) return;
     const slug = form.slug || slugify(form.name);
     if (!form.slug && data.merchants.some((m) => m.slug === slug)) {
-      notify("Is naam ki jagah pehle se maujood hai.");
+      notify("A merchant with this name already exists.");
       return;
     }
     const merchant = { ...form, slug };
@@ -648,28 +648,28 @@ function MerchantsManager({
         : [merchant, ...data.merchants],
     });
     setForm(null);
-    notify("Jagah draft mein save ho gayi.");
+    notify("Merchant saved to draft.");
   }
 
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap gap-2">
-        <input className={`${inputCls} max-w-xs`} placeholder="Jagah dhoondein…" value={q}
+        <input className={`${inputCls} max-w-xs`} placeholder="Search merchants…" value={q}
           onChange={(e) => { setQ(e.target.value); setShown(50); }} aria-label="Merchants search" />
         <button className={`${btnGold} ml-auto`}
           onClick={() => setForm({ slug: "", name: "", categorySlug: categories[0].slug, blurb: "", cities: ["*"] })}>
-          + Nayi jagah
+          + New merchant
         </button>
       </div>
-      <p className="text-sm text-ink/70">{list.length} jaghein miliं.</p>
+      <p className="text-sm text-ink/70">{list.length} merchants found.</p>
 
       {form && (
         <form onSubmit={save} className="grid gap-4 rounded-2xl border-2 border-gold bg-paper p-5 sm:grid-cols-2">
           <h2 className="font-display text-xl font-bold sm:col-span-2">
-            {form.slug ? "Jagah edit karein" : "Nayi jagah add karein"}
+            {form.slug ? "Edit merchant" : "Add new merchant"}
           </h2>
           <div>
-            <label className={labelCls}>Naam</label>
+            <label className={labelCls}>Name</label>
             <input className={inputCls} required value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })} />
           </div>
@@ -677,25 +677,25 @@ function MerchantsManager({
             <label className={labelCls}>Category</label>
             <select className={inputCls} value={form.categorySlug}
               onChange={(e) => setForm({ ...form, categorySlug: e.target.value })}>
-              {categories.map((c) => <option key={c.slug} value={c.slug}>{c.urdu}</option>)}
+              {categories.map((c) => <option key={c.slug} value={c.slug}>{c.name}</option>)}
             </select>
           </div>
           <div className="sm:col-span-2">
-            <label className={labelCls}>Cities (Ctrl/Cmd daba kar kai select karein; “Pura Pakistan” alag hai)</label>
+            <label className={labelCls}>Cities (Ctrl/Cmd-click to select several; “All Pakistan” is separate)</label>
             <select className={inputCls} multiple size={6}
               value={form.cities}
               onChange={(e) => setForm({ ...form, cities: [...e.target.selectedOptions].map((o) => o.value) })}>
-              <option value="*">Pura Pakistan</option>
+              <option value="*">All Pakistan</option>
               {cities.map((c) => <option key={c.slug} value={c.slug}>{c.name}</option>)}
             </select>
           </div>
           <div className="sm:col-span-2">
-            <label className={labelCls}>Chhoti si tafseel (blurb)</label>
+            <label className={labelCls}>Short description (blurb)</label>
             <input className={inputCls} value={form.blurb}
               onChange={(e) => setForm({ ...form, blurb: e.target.value })} />
           </div>
           <div className="flex gap-2 sm:col-span-2">
-            <button className={btnGreen} type="submit">Draft mein save karein</button>
+            <button className={btnGreen} type="submit">Save to draft</button>
             <button className={btnGhost} type="button" onClick={() => setForm(null)}>Cancel</button>
           </div>
         </form>
@@ -704,17 +704,17 @@ function MerchantsManager({
       <div className="overflow-x-auto rounded-2xl border border-sage bg-paper">
         <table className="w-full min-w-[640px] text-left text-sm">
           <thead className="bg-mint text-xs uppercase tracking-wide">
-            <tr><th className="px-4 py-3">Jagah</th><th className="px-4 py-3">Category</th>
+            <tr><th className="px-4 py-3">Merchant</th><th className="px-4 py-3">Category</th>
               <th className="px-4 py-3">Cities</th><th className="px-4 py-3">Deals</th>
-              <th className="px-4 py-3">Amal</th></tr>
+              <th className="px-4 py-3">Actions</th></tr>
           </thead>
           <tbody>
             {list.slice(0, shown).map((m) => (
               <tr key={m.slug} className="border-t border-sage/60">
                 <td className="px-4 py-2.5 font-semibold">{m.name}</td>
-                <td className="px-4 py-2.5">{categories.find((c) => c.slug === m.categorySlug)?.urdu}</td>
+                <td className="px-4 py-2.5">{categories.find((c) => c.slug === m.categorySlug)?.name}</td>
                 <td className="px-4 py-2.5">
-                  {m.cities.includes("*") ? "Pura Pakistan" : m.cities.length + " cities"}
+                  {m.cities.includes("*") ? "All Pakistan" : m.cities.length + " cities"}
                 </td>
                 <td className="px-4 py-2.5 font-bold">{offerCount(m.slug)}</td>
                 <td className="px-4 py-2.5">
@@ -722,10 +722,10 @@ function MerchantsManager({
                     <button className={btnGhost} onClick={() => setForm(clone(m))}>Edit</button>
                     <button className={btnGhost} onClick={() => {
                       const n = offerCount(m.slug);
-                      if (n > 0) return notify(`Delete nahi ho sakti — is jagah ki ${n} deals hain. Pehle deals delete ya shift karein.`);
-                      if (window.confirm("Ye jagah draft se delete kar dein?")) {
+                      if (n > 0) return notify(`Cannot delete — this merchant has ${n} deal(s). Delete or move those deals first.`);
+                      if (window.confirm("Delete this merchant from the draft?")) {
                         update({ merchants: data.merchants.filter((x) => x.slug !== m.slug) });
-                        notify("Jagah delete ho gayi (draft mein).");
+                        notify("Merchant deleted (in draft).");
                       }
                     }}>Delete</button>
                   </div>
@@ -736,7 +736,7 @@ function MerchantsManager({
         </table>
       </div>
       {shown < list.length && (
-        <button className={btnGreen} onClick={() => setShown(shown + 50)}>Aur dikhayein</button>
+        <button className={btnGreen} onClick={() => setShown(shown + 50)}>Show more</button>
       )}
     </div>
   );
@@ -761,7 +761,7 @@ function BanksManager({
           <h2 className="font-display text-2xl font-bold">Banks / wallets ({data.banks.length})</h2>
           <button className={btnGold}
             onClick={() => setBankForm({ slug: "", name: "", short: "", type: "Conventional", blurb: "" })}>
-            + Naya bank
+            + New bank
           </button>
         </div>
         {bankForm && (
@@ -770,31 +770,31 @@ function BanksManager({
               e.preventDefault();
               const slug = bankForm.slug || slugify(bankForm.name);
               if (!bankForm.slug && data.banks.some((b) => b.slug === slug))
-                return notify("Ye bank pehle se maujood hai.");
+                return notify("This bank already exists.");
               const bank = { ...bankForm, slug, short: bankForm.short || bankForm.name };
               update({
                 banks: bankForm.slug
                   ? data.banks.map((b) => (b.slug === slug ? bank : b))
                   : [...data.banks, bank],
               });
-              setBankForm(null); notify("Bank draft mein save ho gaya.");
+              setBankForm(null); notify("Bank saved to draft.");
             }}>
-            <div><label className={labelCls}>Poora naam</label>
+            <div><label className={labelCls}>Full name</label>
               <input className={inputCls} required value={bankForm.name}
                 onChange={(e) => setBankForm({ ...bankForm, name: e.target.value })} /></div>
-            <div><label className={labelCls}>Chhota naam</label>
+            <div><label className={labelCls}>Short name</label>
               <input className={inputCls} value={bankForm.short}
                 onChange={(e) => setBankForm({ ...bankForm, short: e.target.value })} /></div>
-            <div><label className={labelCls}>Qisam</label>
+            <div><label className={labelCls}>Type</label>
               <select className={inputCls} value={bankForm.type}
                 onChange={(e) => setBankForm({ ...bankForm, type: e.target.value as Bank["type"] })}>
                 <option>Conventional</option><option>Islamic</option><option>Wallet</option>
               </select></div>
-            <div><label className={labelCls}>Tafseel</label>
+            <div><label className={labelCls}>Description</label>
               <input className={inputCls} value={bankForm.blurb}
                 onChange={(e) => setBankForm({ ...bankForm, blurb: e.target.value })} /></div>
             <div className="flex gap-2 sm:col-span-2">
-              <button className={btnGreen} type="submit">Save karein</button>
+              <button className={btnGreen} type="submit">Save</button>
               <button className={btnGhost} type="button" onClick={() => setBankForm(null)}>Cancel</button>
             </div>
           </form>
@@ -818,7 +818,7 @@ function BanksManager({
           <h2 className="font-display text-2xl font-bold">Cards ({data.cards.length})</h2>
           <button className={btnGold}
             onClick={() => setCardForm({ slug: "", bankSlug: data.banks[0]?.slug ?? "", name: "", type: "Debit" })}>
-            + Naya card
+            + New card
           </button>
         </div>
         {cardForm && (
@@ -827,30 +827,30 @@ function BanksManager({
               e.preventDefault();
               const slug = cardForm.slug || `${cardForm.bankSlug}-${slugify(cardForm.name)}`;
               if (!cardForm.slug && data.cards.some((c) => c.slug === slug))
-                return notify("Ye card pehle se maujood hai.");
+                return notify("This card already exists.");
               const card = { ...cardForm, slug };
               update({
                 cards: cardForm.slug
                   ? data.cards.map((c) => (c.slug === slug ? card : c))
                   : [...data.cards, card],
               });
-              setCardForm(null); notify("Card draft mein save ho gaya.");
+              setCardForm(null); notify("Card saved to draft.");
             }}>
             <div><label className={labelCls}>Bank</label>
               <select className={inputCls} value={cardForm.bankSlug}
                 onChange={(e) => setCardForm({ ...cardForm, bankSlug: e.target.value })}>
                 {data.banks.map((b) => <option key={b.slug} value={b.slug}>{b.name}</option>)}
               </select></div>
-            <div><label className={labelCls}>Card ka naam</label>
+            <div><label className={labelCls}>Card name</label>
               <input className={inputCls} required value={cardForm.name}
                 onChange={(e) => setCardForm({ ...cardForm, name: e.target.value })} /></div>
-            <div><label className={labelCls}>Qisam</label>
+            <div><label className={labelCls}>Type</label>
               <select className={inputCls} value={cardForm.type}
                 onChange={(e) => setCardForm({ ...cardForm, type: e.target.value as BankCard["type"] })}>
                 <option>Debit</option><option>Credit</option>
               </select></div>
             <div className="flex gap-2 sm:col-span-3">
-              <button className={btnGreen} type="submit">Save karein</button>
+              <button className={btnGreen} type="submit">Save</button>
               <button className={btnGhost} type="button" onClick={() => setCardForm(null)}>Cancel</button>
             </div>
           </form>
@@ -859,8 +859,8 @@ function BanksManager({
           <table className="w-full min-w-[560px] text-left text-sm">
             <thead className="bg-mint text-xs uppercase tracking-wide">
               <tr><th className="px-4 py-3">Card</th><th className="px-4 py-3">Bank</th>
-                <th className="px-4 py-3">Qisam</th><th className="px-4 py-3">Deals</th>
-                <th className="px-4 py-3">Amal</th></tr>
+                <th className="px-4 py-3">Type</th><th className="px-4 py-3">Deals</th>
+                <th className="px-4 py-3">Actions</th></tr>
             </thead>
             <tbody>
               {data.cards.map((c) => (
@@ -894,7 +894,7 @@ function Inbox({ notify }: { notify: (s: string) => void }) {
   });
 
   const labels: Record<InboxKind, string> = {
-    orders: "Orders", alerts: "Deal alerts", reports: "Ghalti reports",
+    orders: "Orders", alerts: "Deal alerts", reports: "Error reports",
   };
 
   function switchKind(k: InboxKind) { setKind(k); setItems(loadInbox(k)); }
@@ -904,21 +904,21 @@ function Inbox({ notify }: { notify: (s: string) => void }) {
     setStatus(next);
   }
   function exportCsv() {
-    if (!items.length) return notify("Export ke liye kuch nahi hai.");
+    if (!items.length) return notify("Nothing to export.");
     const keys = [...new Set(items.flatMap((i) => Object.keys(i)))];
     const esc = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
     const csv = [keys.join(","), ...items.map((i) =>
       keys.map((k) => esc(typeof i[k] === "object" ? JSON.stringify(i[k]) : i[k])).join(",")
     )].join("\n");
     download(new Blob([csv], { type: "text/csv" }), `bachatcard-${kind}.csv`);
-    notify("CSV download ho gayi.");
+    notify("CSV downloaded.");
   }
 
   return (
     <div className="space-y-5">
       <p className="rounded-xl bg-mint px-4 py-3 text-sm text-ink/80">
-        Static hosting par orders/alerts/reports sirf isi browser mein save hotay hain
-        (demo data). Paid hosting par ye server se aayein ge.
+        On static hosting, orders/alerts/reports are saved only in this browser
+        (demo data). With paid hosting they will come from the server.
       </p>
       <div className="flex flex-wrap gap-2">
         {(Object.keys(labels) as InboxKind[]).map((k) => (
@@ -933,7 +933,7 @@ function Inbox({ notify }: { notify: (s: string) => void }) {
 
       {items.length === 0 ? (
         <p className="rounded-2xl border border-sage bg-paper p-6 text-sm text-ink/70">
-          Abhi koi {labels[kind].toLowerCase()} nahi aayi (isi browser mein).
+          No {labels[kind].toLowerCase()} yet (in this browser).
         </p>
       ) : (
         <div className="space-y-3">
@@ -944,11 +944,11 @@ function Inbox({ notify }: { notify: (s: string) => void }) {
               <article key={id} className={`rounded-2xl border bg-paper p-4 ${done ? "border-sage opacity-60" : "border-gold"}`}>
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <p className="text-xs font-bold uppercase tracking-wide text-ink/55">
-                    {item.savedAt ? new Date(String(item.savedAt)).toLocaleString("en-GB") : "Tareekh nahi"}
-                    {" · "}{done ? "Ho gaya" : "Naya"}
+                    {item.savedAt ? new Date(String(item.savedAt)).toLocaleString("en-GB") : "No date"}
+                    {" · "}{done ? "Done" : "New"}
                   </p>
                   <button className={btnGhost} onClick={() => mark(id, done ? "new" : "done")}>
-                    {done ? "Wapas naya karein" : "Ho gaya mark karein"}
+                    {done ? "Mark as new" : "Mark as done"}
                   </button>
                 </div>
                 <dl className="mt-2 grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
@@ -1020,32 +1020,32 @@ function Publish({
       });
       setErr("");
     } catch {
-      setErr("Ye file sahi export JSON nahi lagti — offers/merchants/banks/cards honay chahiyein.");
+      setErr("This does not look like a valid export JSON — it must contain offers/merchants/banks/cards.");
     }
   }
 
   return (
     <div className="space-y-6">
       <section className="rounded-2xl border border-sage bg-paper p-6">
-        <h2 className="font-display text-2xl font-bold">Publish kaise hoga?</h2>
+        <h2 className="font-display text-2xl font-bold">How publishing works</h2>
         <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed">
-          <li>Yahan tabdeeliyan <b>draft</b> mein save hoti hain — live website abhi nahi badalti.</li>
-          <li>Neeche se <b>export JSON</b> download karein.</li>
-          <li>Wo file Muse ko bhej dein — Muse data merge kar ke GitHub par push karega,
-            phir website khud update ho jayegi.</li>
-          <li>Paid hosting par yehi kaam aik click mein live hoga.</li>
+          <li>Changes here are saved as a <b>draft</b> — the live website does not change yet.</li>
+          <li>Download the <b>export JSON</b> below.</li>
+          <li>Send that file to Muse — Muse merges the data and pushes to GitHub,
+            then the website updates automatically.</li>
+          <li>With paid hosting, this will publish live in one click.</li>
         </ol>
         <p className="mt-4 text-sm">
-          Draft tabdeeliyan: <b>{changes}</b> · Deals: <b>{data.offers.length}</b> · Jaghein:{" "}
+          Draft changes: <b>{changes}</b> · Deals: <b>{data.offers.length}</b> · Merchants:{" "}
           <b>{data.merchants.length}</b> · Banks: <b>{data.banks.length}</b> · Cards:{" "}
           <b>{data.cards.length}</b>
         </p>
         <div className="mt-5 flex flex-wrap gap-2">
-          <button className={btnGold} onClick={exportJson}>Publish ke liye export karein (JSON)</button>
+          <button className={btnGold} onClick={exportJson}>Export for publishing (JSON)</button>
           {hasDraft && (
             <button className={btnGhost}
-              onClick={() => window.confirm("Saari draft tabdeeliyan khatam kar dein?") && onDiscard()}>
-              Draft discard karein
+              onClick={() => window.confirm("Discard all draft changes?") && onDiscard()}>
+              Discard draft
             </button>
           )}
         </div>
@@ -1054,9 +1054,9 @@ function Publish({
       <section className="rounded-2xl border border-sage bg-paper p-6">
         <h2 className="font-display text-2xl font-bold">JSON import (restore)</h2>
         <p className="mt-2 text-sm text-ink/70">
-          Pehle export ki gayi file yahan select karein — draft usi se badal jayega.
+          Select a previously exported file here — the draft will be replaced with it.
         </p>
-        <input type="file" accept="application/json" className="mt-4 text-sm" aria-label="JSON file select karein"
+        <input type="file" accept="application/json" className="mt-4 text-sm" aria-label="Select JSON file"
           onChange={(e) => e.target.files?.[0] && importJson(e.target.files[0])} />
         {err && <p className="mt-2 text-sm font-semibold text-clay" role="alert">{err}</p>}
       </section>
@@ -1077,26 +1077,26 @@ function PasswordSettings({ notify }: { notify: (s: string) => void }) {
       onSubmit={async (e) => {
         e.preventDefault();
         if ((await sha256(current)) !== localStorage.getItem(PW_KEY))
-          return setErr("Maujooda password ghalat hai.");
-        if (next.length < 6) return setErr("Naya password kam az kam 6 haroof ka rakhein.");
+          return setErr("Current password is incorrect.");
+        if (next.length < 6) return setErr("New password must be at least 6 characters.");
         localStorage.setItem(PW_KEY, await sha256(next));
         setCurrent(""); setNext(""); setErr("");
-        notify("Password badal gaya.");
+        notify("Password changed.");
       }}
     >
-      <h2 className="font-display text-2xl font-bold">Password badlein</h2>
+      <h2 className="font-display text-2xl font-bold">Change password</h2>
       <div>
-        <label className={labelCls}>Maujooda password</label>
+        <label className={labelCls}>Current password</label>
         <input type="password" className={inputCls} value={current} required
           onChange={(e) => setCurrent(e.target.value)} autoComplete="current-password" />
       </div>
       <div>
-        <label className={labelCls}>Naya password</label>
+        <label className={labelCls}>New password</label>
         <input type="password" className={inputCls} value={next} required
           onChange={(e) => setNext(e.target.value)} autoComplete="new-password" />
       </div>
       {err && <p className="text-sm font-semibold text-clay" role="alert">{err}</p>}
-      <button className={btnGreen} type="submit">Password badal dein</button>
+      <button className={btnGreen} type="submit">Change password</button>
     </form>
   );
 }
