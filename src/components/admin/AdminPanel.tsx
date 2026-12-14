@@ -72,15 +72,22 @@ const btnGhost =
   "rounded-full border border-sage bg-paper px-3 py-1.5 text-xs font-bold transition hover:border-emerald";
 
 type InboxItem = Record<string, unknown> & { savedAt?: string };
-type InboxKind = "orders" | "alerts" | "reports";
+type InboxKind = "orders" | "alerts" | "reports" | "feedback";
 const INBOX_KEYS: Record<InboxKind, string> = {
   orders: "bachatcard:orders",
   alerts: "bachatcard:alerts",
   reports: "bachatcard:reports",
+  feedback: "bachatcard:feedback",
 };
 
-function loadInbox(kind: InboxKind): InboxItem[] {
-  try {
+const FEEDBACK_CHIP_LABELS: Record<string, string> = {
+  "deals-achi": "Deals achi hain",
+  "website-tez": "Website tez hai",
+  "deal-na-mili": "Deal nahi mili",
+  "kuch-ghalat": "Kuch ghalat hai",
+};
+
+function loadInbox(kind: InboxKind): InboxItem[] {  try {
     const raw = localStorage.getItem(INBOX_KEYS[kind]);
     return raw ? (JSON.parse(raw) as InboxItem[]) : [];
   } catch {
@@ -148,7 +155,7 @@ export default function AdminPanel() {
     { id: "deals", label: "Deals" },
     { id: "merchants", label: "Merchants" },
     { id: "banks", label: "Banks & Cards" },
-    { id: "inbox", label: "Orders / Alerts / Reports" },
+    { id: "inbox", label: "Orders / Alerts / Reports / Feedback" },
     { id: "publish", label: `Publish${changes ? ` (${changes})` : ""}` },
     { id: "settings", label: "Password" },
   ];
@@ -306,7 +313,7 @@ function Dashboard({ data, go }: { data: Draft; go: (t: Tab) => void }) {
     .map((b) => ({ name: b.short, n: data.offers.filter((o) => o.bankSlug === b.slug).length }))
     .sort((a, b) => b.n - a.n)
     .slice(0, 10);
-  const inboxCounts = (["orders", "alerts", "reports"] as InboxKind[]).map(
+  const inboxCounts = (["orders", "alerts", "reports", "feedback"] as InboxKind[]).map(
     (k) => loadInbox(k).length
   );
 
@@ -374,7 +381,7 @@ function Dashboard({ data, go }: { data: Draft; go: (t: Tab) => void }) {
         <h2 className="font-display text-xl font-bold">Pending items (demo data in this browser)</h2>
         <p className="mt-1 text-sm text-ink/70">
           Orders: <b>{inboxCounts[0]}</b> · Alerts: <b>{inboxCounts[1]}</b> · Error reports:{" "}
-          <b>{inboxCounts[2]}</b>
+          <b>{inboxCounts[2]}</b> · Feedback: <b>{inboxCounts[3]}</b>
         </p>
         <button className={`${btnGreen} mt-3`} onClick={() => go("inbox")}>Open inbox</button>
       </section>
@@ -894,10 +901,16 @@ function Inbox({ notify }: { notify: (s: string) => void }) {
   });
 
   const labels: Record<InboxKind, string> = {
-    orders: "Orders", alerts: "Deal alerts", reports: "Error reports",
+    orders: "Orders", alerts: "Deal alerts", reports: "Error reports", feedback: "Feedback",
   };
 
   function switchKind(k: InboxKind) { setKind(k); setItems(loadInbox(k)); }
+  function removeItem(originalIndex: number) {
+    const next = items.filter((_, i) => i !== originalIndex);
+    localStorage.setItem(INBOX_KEYS[kind], JSON.stringify(next));
+    setItems(next);
+    notify("Deleted.");
+  }
   function mark(id: string, value: string) {
     const next = { ...status, [id]: value };
     localStorage.setItem(STATUS_KEY, JSON.stringify(next));
@@ -917,7 +930,7 @@ function Inbox({ notify }: { notify: (s: string) => void }) {
   return (
     <div className="space-y-5">
       <p className="rounded-xl bg-mint px-4 py-3 text-sm text-ink/80">
-        On static hosting, orders/alerts/reports are saved only in this browser
+        On static hosting, orders/alerts/reports/feedback are saved only in this browser
         (demo data). With paid hosting they will come from the server.
       </p>
       <div className="flex flex-wrap gap-2">
@@ -931,13 +944,39 @@ function Inbox({ notify }: { notify: (s: string) => void }) {
         <button className={`${btnGold} ml-auto`} onClick={exportCsv}>CSV export</button>
       </div>
 
+      {kind === "feedback" && items.length > 0 && (() => {
+        const rated = items.filter((i) => typeof i.rating === "number");
+        const avg = rated.length
+          ? (rated.reduce((s, i) => s + Number(i.rating), 0) / rated.length).toFixed(1)
+          : null;
+        return (
+          <section className="flex flex-wrap items-center gap-x-8 gap-y-2 rounded-2xl border border-sage bg-paper p-5">
+            <div>
+              <p className="font-display text-3xl font-bold text-pine">
+                {avg ? `${avg} ★` : "—"}
+              </p>
+              <p className="text-xs font-bold uppercase tracking-wide text-ink/60">
+                Average rating ({rated.length} rated)
+              </p>
+            </div>
+            <div>
+              <p className="font-display text-3xl font-bold text-pine">{items.length}</p>
+              <p className="text-xs font-bold uppercase tracking-wide text-ink/60">
+                Total feedback
+              </p>
+            </div>
+          </section>
+        );
+      })()}
+
       {items.length === 0 ? (
         <p className="rounded-2xl border border-sage bg-paper p-6 text-sm text-ink/70">
           No {labels[kind].toLowerCase()} yet (in this browser).
         </p>
       ) : (
         <div className="space-y-3">
-          {[...items].reverse().map((item, i) => {
+          {items.map((item, originalIndex) => ({ item, originalIndex })).reverse().map(({ item, originalIndex }) => {
+            const i = originalIndex;
             const id = `${kind}-${item.savedAt ?? i}`;
             const done = status[id] === "done";
             return (
@@ -947,10 +986,53 @@ function Inbox({ notify }: { notify: (s: string) => void }) {
                     {item.savedAt ? new Date(String(item.savedAt)).toLocaleString("en-GB") : "No date"}
                     {" · "}{done ? "Done" : "New"}
                   </p>
-                  <button className={btnGhost} onClick={() => mark(id, done ? "new" : "done")}>
-                    {done ? "Mark as new" : "Mark as done"}
-                  </button>
+                  <div className="flex gap-1.5">
+                    <button className={btnGhost} onClick={() => mark(id, done ? "new" : "done")}>
+                      {done ? "Mark as new" : "Mark as done"}
+                    </button>
+                    {kind === "feedback" && (
+                      <button
+                        className={btnGhost}
+                        onClick={() => {
+                          if (window.confirm("Delete this feedback?")) removeItem(originalIndex);
+                        }}
+                      >
+                        Delete
+                      </button>
+                    )}
+                  </div>
                 </div>
+                {kind === "feedback" ? (
+                  <div className="mt-2 space-y-2 text-sm">
+                    <p className="text-lg leading-none" aria-label={`Rating ${item.rating ?? "none"} of 5`}>
+                      {[1, 2, 3, 4, 5].map((n) => (
+                        <span key={n} className={Number(item.rating) >= n ? "text-gold-deep" : "text-sage"}>
+                          ★
+                        </span>
+                      ))}
+                      {typeof item.rating === "number" && (
+                        <span className="ml-2 text-sm font-bold text-pine">{String(item.rating)}/5</span>
+                      )}
+                    </p>
+                    {Array.isArray(item.chips) && item.chips.length > 0 && (
+                      <p className="flex flex-wrap gap-1.5">
+                        {(item.chips as string[]).map((c) => (
+                          <span key={c} className="rounded-full bg-mint px-2.5 py-0.5 text-xs font-semibold">
+                            {FEEDBACK_CHIP_LABELS[c] ?? c}
+                          </span>
+                        ))}
+                      </p>
+                    )}
+                    {typeof item.text === "string" && item.text && (
+                      <p className="whitespace-pre-wrap">{item.text}</p>
+                    )}
+                    <p className="text-xs text-ink/60">
+                      {typeof item.name === "string" && item.name ? `${item.name} · ` : ""}
+                      {typeof item.phone === "string" && item.phone ? `${item.phone} · ` : ""}
+                      Page: {typeof item.page === "string" && item.page ? item.page : "—"}
+                    </p>
+                  </div>
+                ) : (
                 <dl className="mt-2 grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
                   {Object.entries(item)
                     .filter(([k]) => k !== "savedAt" && k !== "mode")
@@ -963,6 +1045,7 @@ function Inbox({ notify }: { notify: (s: string) => void }) {
                       </div>
                     ))}
                 </dl>
+                )}
               </article>
             );
           })}

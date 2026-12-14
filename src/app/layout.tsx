@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Fraunces, Inter } from "next/font/google";
 import { PrefsProvider } from "@/lib/prefs";
+import FeedbackPopup from "@/components/FeedbackPopup";
 import { JsonLd } from "@/components/Seo";
 import { OG_IMAGE, organizationLd, websiteLd } from "@/lib/seo";
 import "./globals.css";
@@ -59,7 +60,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col bg-cream text-ink">
         <JsonLd data={organizationLd} />
         <JsonLd data={websiteLd} />
-        <PrefsProvider>{children}</PrefsProvider>
+        <PrefsProvider>
+          {children}
+          <FeedbackPopup />
+        </PrefsProvider>
       </body>
     </html>
   );

@@ -45,6 +45,13 @@ const sections: [string, string[]][] = [
     ],
   ],
   [
+    "Feedback / review",
+    [
+      "Kabhi kabhi website istemal karne ke baad hum aap se raaye (feedback) maangte hain — star rating, chuni hui wajah aur jo kuch aap likhein. Naam aur phone bilkul optional hain, na dein to feedback gum-naam rehta hai. Ye maloomat sirf website behtar banane ke liye istemal hoti hai.",
+      "Ye popup aik browser mein 30 din mein sirf aik dafa aata hai; 'Baad mein' dabane par dobara tang nahi karta.",
+    ],
+  ],
+  [
     "Cookies aur ads",
     [
       "Website par Google AdSense ke ads chalte hain. Google aur us ke partners cookies istemal kar ke aap ki dilchaspi ke mutabiq ads dikha sakte hain. Aap apne browser ki settings se cookies band kar sakte hain, lekin phir kuch sahulatain kaam nahi karein gi.",
@@ -89,7 +96,7 @@ export default function PrivacyPage() {
         />
         <article className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:py-16">
           <p data-reveal className="text-sm font-semibold text-ink/55">
-            Aakhri update: 14 Dec 2026
+            Aakhri update: 15 Dec 2026
           </p>
           {sections.map(([heading, paras]) => (
             <section key={heading} data-reveal className="mt-10">

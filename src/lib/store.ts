@@ -12,7 +12,7 @@ import path from "node:path";
 
 const DATA_DIR = path.join(process.cwd(), "data");
 
-export type StoreName = "alerts" | "orders" | "reports";
+export type StoreName = "alerts" | "orders" | "reports" | "feedback";
 
 async function readAll<T>(name: StoreName): Promise<T[]> {
   try {
