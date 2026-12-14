@@ -133,7 +133,7 @@ export default function Home() {
           />
           <form
             data-reveal
-            action="/deals"
+            action={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/deals/`}
             role="search"
             className="mb-6 flex max-w-2xl items-center gap-2 rounded-2xl border-2 border-sage bg-paper p-2 shadow-[0_18px_40px_-20px_rgba(6,63,39,0.35)] focus-within:border-emerald"
           >

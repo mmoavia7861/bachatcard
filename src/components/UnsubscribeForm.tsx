@@ -23,7 +23,7 @@ export default function UnsubscribeForm() {
     try {
       const isEmail = value.includes("@");
       const { mode, data } = await postWithFallback<{ ok: boolean; removed?: number; error?: string }>(
-        "/api/alerts",
+        `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/api/alerts`,
         isEmail ? { email: value } : { whatsapp: value },
         "bachatcard:alerts-unsubscribe",
         "DELETE"

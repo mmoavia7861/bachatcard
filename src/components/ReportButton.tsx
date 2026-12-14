@@ -52,7 +52,7 @@ export default function ReportButton({
     setError("");
     try {
       const { mode, data } = await postWithFallback<{ ok: boolean; error?: string }>(
-        "/api/reports",
+        `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/api/reports`,
         { offerId, merchantSlug, reason, detail },
         "bachatcard:reports"
       );

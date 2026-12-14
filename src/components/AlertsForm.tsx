@@ -35,7 +35,7 @@ export default function AlertsForm({ dark = false }: { dark?: boolean }) {
     setError("");
     try {
       const { mode, data } = await postWithFallback<{ ok: boolean; error?: string }>(
-        "/api/alerts",
+        `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/api/alerts`,
         {
           email: email.trim() || undefined,
           whatsapp: whatsapp.trim() || undefined,

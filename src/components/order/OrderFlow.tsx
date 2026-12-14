@@ -174,7 +174,7 @@ export default function OrderFlow({
         orderNumber?: string;
         error?: string;
       }>(
-        "/api/orders",
+        `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/api/orders`,
         {
           merchantSlug,
           merchantName,
