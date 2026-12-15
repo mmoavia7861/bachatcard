@@ -1197,6 +1197,7 @@ function Publish({
   // purana draft/export tareeqa hi rehta hai.
   useEffect(() => {
     let alive = true;
+    if (process.env.NEXT_PUBLIC_STATIC_EXPORT === "1") return; // static hosting: no API, no console 404
     fetch(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/api/admin/status`)
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {

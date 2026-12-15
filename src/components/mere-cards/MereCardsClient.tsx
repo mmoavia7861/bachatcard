@@ -425,7 +425,7 @@ export default function MereCardsClient({
                               aria-label={`${group.name} ${card.name} select karein`}
                             />
                             <span className="min-w-0 flex-1 font-semibold leading-snug text-ink">
-                              {card.name}
+                              {card.name}{card.name === "Select Cards" ? " (bank ke muntakhib cards)" : ""}
                             </span>
                             <span
                               className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-black uppercase tracking-wide ${

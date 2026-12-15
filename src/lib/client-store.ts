@@ -10,6 +10,11 @@ export async function postWithFallback<T extends { ok?: boolean; error?: string 
   storageKey: string,
   method: "POST" | "DELETE" = "POST"
 ): Promise<{ mode: "server" | "local"; data: T }> {
+  // Static hosting (GitHub Pages) par API hai hi nahi — fetch karne se
+  // console mein 404 error aata hai. Seedha local save karein.
+  if (process.env.NEXT_PUBLIC_STATIC_EXPORT === "1") {
+    return saveLocal<T>(payload, storageKey);
+  }
   try {
     const res = await fetch(path, {
       method,
@@ -22,18 +27,24 @@ export async function postWithFallback<T extends { ok?: boolean; error?: string 
     if (data && data.error) return { mode: "server", data };
     throw new Error("no-api");
   } catch {
-    try {
-      const raw = localStorage.getItem(storageKey);
-      const list: unknown[] = raw ? (JSON.parse(raw) as unknown[]) : [];
-      list.push({ ...(payload as object), savedAt: new Date().toISOString(), mode: "local-demo" });
-      // Browser storage bhar na jaye — sirf aakhri 200 records rakhein.
-      while (list.length > 200) list.shift();
-      localStorage.setItem(storageKey, JSON.stringify(list));
-    } catch {
-      /* localStorage band ho to bhi UI demo message dikhaye gi */
-    }
-    return { mode: "local", data: { ok: true } as T };
+    return saveLocal<T>(payload, storageKey);
   }
+}
+
+function saveLocal<T extends { ok?: boolean; error?: string }>(
+  payload: unknown,
+  storageKey: string
+): { mode: "local"; data: T } {
+  try {
+    const raw = localStorage.getItem(storageKey);
+    const list: unknown[] = raw ? (JSON.parse(raw) as unknown[]) : [];
+    list.push({ ...(payload as object), savedAt: new Date().toISOString(), mode: "local-demo" });
+    while (list.length > 200) list.shift();
+    localStorage.setItem(storageKey, JSON.stringify(list));
+  } catch {
+    /* localStorage band ho to bhi UI demo message dikhaye gi */
+  }
+  return { mode: "local", data: { ok: true } as T };
 }
 
 export const DEMO_NOTE =

@@ -1,4 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Page Nahi Mila (404) | BachatCard.pk",
+  description: "Ye page nahi mila — BachatCard.pk par bank card deals dekhein, har card par bachat aik hi jagah.",
+  robots: { index: false, follow: true },
+};
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 
 export default function NotFound() {

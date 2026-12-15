@@ -25,5 +25,6 @@ fi
 node scripts/generate-og-png.mjs
 
 export NEXT_PUBLIC_BASE_PATH="${BASE_PATH:-/bachatcard}"
+export NEXT_PUBLIC_STATIC_EXPORT="1"
 STATIC_EXPORT=1 npx next build
 echo "Static export tayyar hai: out/"

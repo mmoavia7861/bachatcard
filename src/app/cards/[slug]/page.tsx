@@ -36,7 +36,7 @@ export async function generateMetadata({
   const best = list[0];
   return pageMetadata({
     title: `${name} Discounts (Dec 2026): ${list.length} Deals${best ? `, ${best.discount}% Tak Off` : ""} | BachatCard.pk`,
-    description: `${name} (${card.type} card, ${bank.name}) par listed deals — har offer par discount, cap, valid din aur last-checked date saaf likhi hui. Bank ki official website se check ki gayi asal deals, ginati barhaye baghair.`,
+    description: `${name} (${card.type}, ${bank.name}) par ${list.length} listed deals${best ? ` — behtareen ${best.discount}% off ${best.merchant.name} par` : ""}. Har offer par cap, din aur last-checked date saaf likhi hui.`,
     keywords: [
       `${name} discounts`,
       `${name} offers`,

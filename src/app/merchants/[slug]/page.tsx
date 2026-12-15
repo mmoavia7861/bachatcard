@@ -17,6 +17,7 @@ import {
   formatDate,
   formatRs,
   merchantBySlug,
+  merchantIntro,
   merchants,
   offersByMerchant,
 } from "@/lib/data";
@@ -36,8 +37,8 @@ export async function generateMetadata({
   const list = offersByMerchant(slug);
   const best = list[0];
   return pageMetadata({
-    title: `${merchant.name} Discount — Konsa Card Best Hai? ${list.length} Offers${best ? `, ${best.discount}% Tak Off` : ""} | BachatCard.pk`,
-    description: `${merchant.name} par tamam bank card offers tartib se — sab se zyada bachat wala card sab se oopar. Har offer par cap, din aur expiry date saaf likhi hui.`,
+    title: `${merchant.name} Discount — ${list.length} Offers${best ? `, ${best.discount}% Tak Off` : ""} | BachatCard.pk`,
+    description: merchantIntro(merchant).slice(0, 158),
     keywords: [
       `${merchant.name} discount`,
       `${merchant.name} card offer`,
@@ -97,7 +98,7 @@ export default async function MerchantPage({
               {merchant.name} par <em className="italic text-gold">konsa card</em> best hai?
             </>
           }
-          intro={merchant.blurb}
+          intro={merchantIntro(merchant)}
           crumbs={[
             { label: "Home", href: "/" },
             { label: "Deals", href: "/deals" },

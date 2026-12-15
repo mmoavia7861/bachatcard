@@ -1613,6 +1613,34 @@ export const offersByBank = (bankSlug: string): OfferView[] =>
 export const offersByMerchant = (merchantSlug: string): OfferView[] =>
   offers.filter((o) => o.merchantSlug === merchantSlug).map(toView).sort(byDiscountDesc);
 
+/** Har jagah ka mukhtalif intro — asal data se (category, sheher, deals,
+    best offer, banks), koi invent ki hui baat nahi. Template-duplicate
+    blurb ki jagah ye istemal hota hai taake har page ka content alag ho. */
+export function merchantIntro(merchant: Merchant): string {
+  const list = offersByMerchant(merchant.slug);
+  const best = list[0];
+  const cat = categoryBySlug(merchant.categorySlug)?.name ?? merchant.categorySlug;
+  const cityText = merchant.cities.includes("*")
+    ? "pure Pakistan mein"
+    : merchant.cities.map((c) => cityBySlug(c)?.name ?? c).join(", ") + " mein";
+  const bankNames = [...new Set(list.map((o) => o.bank.short))];
+  const bankText = bankNames.length > 3
+    ? `${bankNames.slice(0, 3).join(", ")} samait ${bankNames.length} banks/wallets`
+    : bankNames.join(", ");
+  if (!best) return `${merchant.name} ${cityText} ${cat.toLowerCase()} ki jagah hai. Card deals jald update hon gi — tab tak baaki jaghon ki deals dekhein.`;
+  const capText = best.cap ? `cap ${formatRs(best.cap)}` : "cap bank se confirm karein";
+  const variants = [
+    `${merchant.name} ${cityText} hai aur yahan ${list.length} bank card deal${list.length>1?"s":""} listed hain. Sab se zyada bachat ${best.bank.name} ke ${best.card.name} par hai — ${best.discount}% off, ${capText}. Neeche tamam offers tartib se hain taake bill se pehle sahi card chun sakein.`,
+    `${cat} mein ${merchant.name} (${cityText}) par ${bankText} ke cards par discount milta hai. Behtareen offer is waqt ${best.discount}% off hai (${best.bank.name} ${best.card.name}, ${capText}). Har deal ke saath valid din aur last-checked date likhi hai.`,
+    `Agar aap ${merchant.name} ja rahe hain to pehle ye dekhein: yahan ${list.length} verified card offer${list.length>1?"s":""} hain, sab se oopar ${best.bank.name} ka ${best.discount}% off (${capText}). Jagah ${cityText} hai; har offer bank ki official website se check ki gayi hai.`,
+    `${merchant.name} par konsa card sab se zyada bachat dega? Is waqt jawab ${best.bank.name} ${best.card.name} hai — ${best.discount}% off, ${capText}. Kul ${list.length} deal${list.length>1?"s":""} ${bankText} se listed hain, ${cityText} istemal ke liye.`,
+    `${cityText} ${merchant.name} ke liye card discounts aik jagah jama kar diye hain: ${list.length} offer${list.length>1?"s":""}, behtareen ${best.discount}% off ${best.bank.name} par. Cap, din aur expiry — jo bank ne diya, wahi likha hai; jo nahi diya, wahan "bank se confirm karein" hai.`,
+    `${merchant.name} (${cat}, ${cityText}) par ${bankText} ke cards chalte hain. Sab se bari bachat ${best.discount}% off hai — ${best.bank.name} ${best.card.name}, ${capText}. Baaki offers bhi neeche hain, zyada se kam discount ki tartib mein.`,
+  ];
+  let h=0; for (const ch of merchant.slug) h=(h*31+ch.charCodeAt(0))>>>0;
+  return variants[h % variants.length];
+}
+
 export const offersByCategory = (categorySlug: string): OfferView[] =>
   offers
     .filter((o) => merchantBySlug(o.merchantSlug)?.categorySlug === categorySlug)

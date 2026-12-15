@@ -259,7 +259,7 @@ export default function HeroShowcase() {
             </span>
             <span
               data-sticker
-              className="floaty absolute left-[8%] top-16 z-20 rotate-3 rounded-full bg-cream px-4 py-2 text-[12px] font-black tracking-wide text-pine shadow-lg sm:left-[20%]"
+              className="floaty absolute bottom-4 left-[3%] z-20 rotate-3 rounded-full bg-cream px-4 py-2 text-[12px] font-black tracking-wide text-pine shadow-lg sm:bottom-auto sm:left-[20%] sm:top-16"
               style={{ animationDelay: "1.1s" }}
             >
               474 JAGHEIN

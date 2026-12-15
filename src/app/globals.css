@@ -10,7 +10,7 @@
   --color-mint: #e9f4e4;
   --color-sage: #d9e4d2;
   --color-gold: #f5b301;
-  --color-gold-deep: #b8860b;
+  --color-gold-deep: #8a6100;
   --color-clay: #c4502b;
   --font-display: var(--font-fraunces), Georgia, serif;
   --font-sans: var(--font-inter), system-ui, sans-serif;
@@ -126,3 +126,10 @@ input[type="range"] {
   .marquee-track, .floaty, .spin-slow, .coin { animation: none; }
   .deal-card { transition: none; }
 }
+
+/* Tap targets: mobile par ungli se dabana asaan (kam az kam ~40px) */
+@media (max-width: 640px) {
+  footer a, nav a { display: inline-flex; align-items: center; min-height: 40px; }
+}
+/* Keyboard focus wazeh nazar aaye */
+:focus-visible { outline: 3px solid var(--color-gold); outline-offset: 2px; }
