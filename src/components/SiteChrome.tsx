@@ -4,12 +4,12 @@ import MyCardsButton from "@/components/MyCardsButton";
 
 export function Logo({ dark = false }: { dark?: boolean }) {
   return (
-    <Link href="/" className="flex items-center gap-2.5">
-      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-leaf to-pine font-display text-[22px] font-black text-gold shadow-md shadow-emerald/25">
+    <Link href="/" className="flex items-center gap-2 sm:gap-2.5">
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-leaf to-pine font-display text-[20px] font-black text-gold shadow-md shadow-emerald/25 sm:h-10 sm:w-10 sm:text-[22px]">
         B
       </span>
       <span
-        className={`font-display text-[17px] font-black tracking-tight sm:text-[22px] ${
+        className={`font-display text-[15px] font-black tracking-tight min-[400px]:text-[17px] sm:text-[22px] ${
           dark ? "text-cream" : "text-ink"
         }`}
       >
@@ -23,7 +23,7 @@ export function Logo({ dark = false }: { dark?: boolean }) {
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-sage/80 bg-cream/90 backdrop-blur-md">
-      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-2 px-3 min-[400px]:px-4 sm:gap-4 sm:px-6 lg:px-8">
         <Logo />
         <nav
           className="hidden items-center gap-8 text-[15px] font-semibold text-ink/75 md:flex"
@@ -36,11 +36,11 @@ export function SiteHeader() {
           <Link href="/alerts" className="transition hover:text-emerald">Deal Alerts</Link>
           <Link href="/guides" className="transition hover:text-emerald">Guides</Link>
         </nav>
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <Link
             href="/deals"
             aria-label="Deals dhoondein"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-sage bg-paper text-emerald transition hover:border-emerald"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-sage bg-paper text-emerald transition hover:border-emerald"
           >
             <Search size={18} aria-hidden="true" />
           </Link>

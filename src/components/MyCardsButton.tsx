@@ -11,7 +11,7 @@ export default function MyCardsButton() {
   return (
     <Link
       href="/mere-cards"
-      className="relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-pine px-3 py-2.5 text-[13px] font-bold text-cream shadow-lg shadow-pine/25 transition hover:bg-emerald sm:gap-2 sm:px-5 sm:text-sm"
+      className="relative inline-flex min-h-10 items-center gap-1 whitespace-nowrap rounded-full bg-pine px-2.5 py-2.5 text-[12px] font-bold text-cream shadow-lg shadow-pine/25 transition hover:bg-emerald min-[400px]:gap-1.5 min-[400px]:px-3 min-[400px]:text-[13px] sm:gap-2 sm:px-5 sm:text-sm"
       aria-label={count ? `Mere Cards — ${count} cards select hain` : "Mere Cards"}
     >
       <CreditCard size={17} aria-hidden="true" />

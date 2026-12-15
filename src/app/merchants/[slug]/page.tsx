@@ -95,7 +95,7 @@ export default async function MerchantPage({
           kicker={category.name}
           title={
             <>
-              {merchant.name} par <em className="italic text-gold">konsa card</em> best hai?
+              {merchant.name} par <em className="italic text-gold pr-[0.14em]">konsa card</em>{" "}best hai?
             </>
           }
           intro={merchantIntro(merchant)}

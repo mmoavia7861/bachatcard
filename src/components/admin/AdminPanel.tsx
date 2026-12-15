@@ -145,12 +145,12 @@ function diffCount<T extends { slug?: string; id?: string }>(base: T[], draft: T
 }
 
 const inputCls =
-  "w-full rounded-xl border border-sage bg-paper px-3 py-2 text-sm outline-none focus:border-emerald";
+  "min-h-11 w-full rounded-xl border border-sage bg-paper px-3 py-2.5 text-sm outline-none focus:border-emerald";
 const labelCls = "block text-xs font-bold uppercase tracking-wide text-ink/70 mb-1";
 const btnGold =
-  "rounded-full bg-gold px-4 py-2 text-sm font-bold text-pine transition hover:brightness-105 disabled:opacity-50";
+  "min-h-11 rounded-full bg-gold px-4 py-2.5 text-sm font-bold text-pine transition hover:brightness-105 disabled:opacity-50";
 const btnGreen =
-  "rounded-full bg-pine px-4 py-2 text-sm font-bold text-cream transition hover:bg-emerald disabled:opacity-50";
+  "min-h-11 rounded-full bg-pine px-4 py-2.5 text-sm font-bold text-cream transition hover:bg-emerald disabled:opacity-50";
 const btnGhost =
   "rounded-full border border-sage bg-paper px-3 py-1.5 text-xs font-bold transition hover:border-emerald";
 

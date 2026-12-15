@@ -75,7 +75,7 @@ export default async function OrderPage({
         <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
           <Link
             href={`/merchants/${merchant.slug}`}
-            className="mb-8 inline-flex items-center gap-1.5 font-bold text-emerald transition hover:underline"
+            className="mb-6 inline-flex min-h-11 items-center gap-1.5 py-2 font-bold text-emerald transition hover:underline"
           >
             <ArrowLeft size={17} aria-hidden="true" />
             {merchant.name} ki saari card deals

@@ -197,7 +197,7 @@ export default function FeedbackPopup() {
                 type="button"
                 onClick={dismiss}
                 aria-label="Band karein"
-                className="rounded-full border border-sage bg-paper p-1.5 text-ink/70 transition hover:border-clay hover:text-clay"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-sage bg-paper text-ink/70 transition hover:border-clay hover:text-clay"
               >
                 <X size={16} aria-hidden="true" />
               </button>
@@ -214,7 +214,7 @@ export default function FeedbackPopup() {
                   onClick={() => setRating(n)}
                   onMouseEnter={() => setHover(n)}
                   onMouseLeave={() => setHover(0)}
-                  className="p-0.5 transition hover:scale-110"
+                  className="flex h-11 w-11 items-center justify-center transition hover:scale-110"
                 >
                   <Star
                     size={34}
@@ -243,7 +243,7 @@ export default function FeedbackPopup() {
                     onClick={() =>
                       setChips(active ? chips.filter((x) => x !== c.value) : [...chips, c.value])
                     }
-                    className={`rounded-full px-3.5 py-1.5 text-sm font-semibold transition ${
+                    className={`min-h-10 rounded-full px-3.5 py-2 text-sm font-semibold transition ${
                       active
                         ? "bg-pine text-cream"
                         : "border border-sage bg-paper text-ink/75 hover:border-emerald"
