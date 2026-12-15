@@ -1,0 +1,3 @@
+# BachatCard.pk — Cloudflare Pages redirects.
+# www hamesha asal domain par jaye (Cloudflare DNS mein www CNAME zaroori hai).
+https://www.bachatcard.pk/*  https://bachatcard.pk/:splat  301

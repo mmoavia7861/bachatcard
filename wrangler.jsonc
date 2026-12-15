@@ -1,0 +1,14 @@
+{
+  // BachatCard.pk — Cloudflare Pages config.
+  // Deploy (domain + accounts ke baad): npx wrangler pages deploy out --project-name bachatcard
+  // Static export `npm run build:static` se banta hai (BASE_PATH khaali rakhein
+  // jab custom domain bachatcard.pk lag jaye).
+  // Secrets yahan KABHI na likhein — Cloudflare dashboard ke
+  // Settings > Environment variables mein rakhein:
+  //   DATABASE_URL, ADMIN_PASSWORD_HASH, ADMIN_SESSION_SECRET
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bachatcard",
+  "pages_build_output_dir": "out",
+  "compatibility_date": "2026-12-15",
+  "compatibility_flags": ["nodejs_compat"]
+}

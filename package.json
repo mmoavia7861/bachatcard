@@ -10,6 +10,7 @@
     "build:static": "bash scripts/build-static.sh"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
     "clsx": "^2.1.1",
     "gsap": "^3.15.1",
     "lucide-react": "^1.91.0",

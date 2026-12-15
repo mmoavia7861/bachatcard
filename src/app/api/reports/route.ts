@@ -1,4 +1,5 @@
 import { appendRecord } from "@/lib/store";
+import { dbInsertReport } from "@/lib/db";
 import { badRequest, cleanText, rateLimit, readJsonBody, tooManyRequests } from "@/lib/api-guard";
 import { merchantBySlug } from "@/lib/data";
 
@@ -31,7 +32,7 @@ export async function POST(request: Request) {
   const detail = cleanText(body.detail, 500);
   const offerId = cleanText(body.offerId, 120) || null;
 
-  await appendRecord("reports", {
+  const record = {
     id: `report-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
     offerId,
     merchantSlug,
@@ -40,7 +41,15 @@ export async function POST(request: Request) {
     detail,
     status: "new",
     createdAt: new Date().toISOString(),
-  });
+  };
+  try {
+    if (!(await dbInsertReport(record))) await appendRecord("reports", record);
+  } catch {
+    return Response.json(
+      { ok: false, error: "Report save nahi ho saki — thodi dair baad dobara koshish karein." },
+      { status: 500 }
+    );
+  }
 
   return Response.json({ ok: true });
 }

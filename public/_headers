@@ -1,0 +1,20 @@
+# BachatCard.pk — Cloudflare Pages security headers.
+# GitHub Pages inhein ignore karta hai; Cloudflare par ye khud lag jate hain.
+# Values next.config.ts ke securityHeaders se milti julti hain.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), payment=(), usb=(), geolocation=(self)
+  Cross-Origin-Opener-Policy: same-origin
+
+# Admin panel kabhi index na ho (page par noindex meta bhi hai).
+/admin/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+
+# API jawab cache na hon.
+/api/*
+  Cache-Control: no-store

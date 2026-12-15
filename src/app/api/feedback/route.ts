@@ -1,4 +1,5 @@
 import { appendRecord } from "@/lib/store";
+import { dbInsertFeedback } from "@/lib/db";
 import { badRequest, cleanText, rateLimit, readJsonBody, tooManyRequests } from "@/lib/api-guard";
 
 /** User feedback / review — popup se aata hai, admin panel mein nazar aata hai. */
@@ -34,7 +35,7 @@ export async function POST(request: Request) {
     );
   }
 
-  await appendRecord("feedback", {
+  const record = {
     id: `feedback-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
     rating,
     chips,
@@ -44,7 +45,16 @@ export async function POST(request: Request) {
     page,
     status: "new",
     createdAt: new Date().toISOString(),
-  });
+  };
+  try {
+    // DATABASE_URL set ho to Neon DB, warna JSON file fallback.
+    if (!(await dbInsertFeedback(record))) await appendRecord("feedback", record);
+  } catch {
+    return Response.json(
+      { ok: false, error: "Feedback save nahi ho saka — thodi dair baad dobara koshish karein." },
+      { status: 500 }
+    );
+  }
 
   return Response.json({ ok: true });
 }

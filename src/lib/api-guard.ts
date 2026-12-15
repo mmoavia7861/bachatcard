@@ -53,19 +53,20 @@ export function tooManyRequests(): Response {
  * se zyada na ho, aur top-level object ho. Na-kami par null.
  */
 export async function readJsonBody(
-  request: Request
+  request: Request,
+  maxBytes: number = MAX_BODY_BYTES
 ): Promise<Record<string, unknown> | null> {
   const type = request.headers.get("content-type") ?? "";
   if (!type.toLowerCase().includes("application/json")) return null;
   const declared = Number(request.headers.get("content-length") ?? "0");
-  if (Number.isFinite(declared) && declared > MAX_BODY_BYTES) return null;
+  if (Number.isFinite(declared) && declared > maxBytes) return null;
   let text: string;
   try {
     text = await request.text();
   } catch {
     return null;
   }
-  if (text.length > MAX_BODY_BYTES) return null;
+  if (text.length > maxBytes) return null;
   try {
     const parsed: unknown = JSON.parse(text);
     if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed))

@@ -1,4 +1,5 @@
 import { appendRecord, countRecords } from "@/lib/store";
+import { dbCountOrders, dbInsertOrder } from "@/lib/db";
 import { cards, merchantBySlug } from "@/lib/data";
 import { badRequest, cleanText, rateLimit, readJsonBody, tooManyRequests } from "@/lib/api-guard";
 
@@ -96,10 +97,10 @@ export async function POST(request: Request) {
   );
   const total = subtotal - discountAmount;
 
-  const seq = (await countRecords("orders")) + 1;
+  const seq = ((await dbCountOrders().catch(() => null)) ?? (await countRecords("orders"))) + 1;
   const orderNumber = `BC-${new Date().getFullYear()}-${String(seq).padStart(4, "0")}`;
 
-  await appendRecord("orders", {
+  const record = {
     id: orderNumber,
     merchantSlug,
     merchantName: merchant.name,
@@ -119,7 +120,15 @@ export async function POST(request: Request) {
     payment: "COD",
     status: "request-received",
     createdAt: new Date().toISOString(),
-  });
+  };
+  try {
+    if (!(await dbInsertOrder(record))) await appendRecord("orders", record);
+  } catch {
+    return Response.json(
+      { ok: false, error: "Order save nahi ho saka — thodi dair baad dobara koshish karein." },
+      { status: 500 }
+    );
+  }
 
   return Response.json({ ok: true, orderNumber, subtotal, discountAmount, total });
 }

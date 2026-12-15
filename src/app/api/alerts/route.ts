@@ -1,4 +1,5 @@
 import { appendRecord, updateRecords } from "@/lib/store";
+import { dbDeactivateAlerts, dbInsertAlert } from "@/lib/db";
 import { badRequest, cleanText, rateLimit, readJsonBody, tooManyRequests } from "@/lib/api-guard";
 import { banks, categories, cities } from "@/lib/data";
 
@@ -72,7 +73,15 @@ export async function POST(request: Request) {
     active: true,
   };
 
-  await appendRecord("alerts", record as unknown as Record<string, unknown>);
+  try {
+    if (!(await dbInsertAlert(record)))
+      await appendRecord("alerts", record as unknown as Record<string, unknown>);
+  } catch {
+    return Response.json(
+      { ok: false, error: "Subscription save nahi ho saki — thodi dair baad dobara koshish karein." },
+      { status: 500 }
+    );
+  }
   return Response.json({ ok: true });
 }
 
@@ -89,6 +98,16 @@ export async function DELETE(request: Request) {
     return Response.json(
       { ok: false, error: "Email ya WhatsApp number dein." },
       { status: 400 }
+    );
+  }
+
+  try {
+    const dbRemoved = await dbDeactivateAlerts(email, whatsapp);
+    if (dbRemoved !== null) return Response.json({ ok: true, removed: dbRemoved });
+  } catch {
+    return Response.json(
+      { ok: false, error: "Unsubscribe nahi ho saka — thodi dair baad dobara koshish karein." },
+      { status: 500 }
     );
   }
 

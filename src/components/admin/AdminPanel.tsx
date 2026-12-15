@@ -1187,6 +1187,58 @@ function Publish({
   onDiscard: () => void;
 }) {
   const [err, setErr] = useState("");
+  const [serverDb, setServerDb] = useState(false);
+  const [serverPassword, setServerPassword] = useState("");
+  const [publishing, setPublishing] = useState(false);
+  const [publishMsg, setPublishMsg] = useState("");
+
+  // Server database configured ho to one-click publish dikhayein.
+  // Static hosting par ye route hoti hi nahi — kuch nahi dikhta,
+  // purana draft/export tareeqa hi rehta hai.
+  useEffect(() => {
+    let alive = true;
+    fetch(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/api/admin/status`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        if (alive && j?.adminAuth) setServerDb(true);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  async function publishToDatabase() {
+    setPublishing(true);
+    setPublishMsg("");
+    try {
+      const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+      const login = await fetch(`${base}/api/admin/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password: serverPassword }),
+      });
+      if (!login.ok) throw new Error("Incorrect server admin password.");
+      const res = await fetch(`${base}/api/admin/publish`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          banks: data.banks, cards: data.cards,
+          merchants: data.merchants, offers: data.offers,
+        }),
+      });
+      const j = await res.json().catch(() => null);
+      if (!res.ok || !j?.ok) throw new Error(j?.error ?? "Publish failed.");
+      setServerPassword("");
+      setPublishMsg(
+        `Published to database: ${j.published.offers} deals, ${j.published.merchants} merchants, ${j.published.banks} banks.`
+      );
+    } catch (e) {
+      setPublishMsg(e instanceof Error ? e.message : "Publish failed.");
+    } finally {
+      setPublishing(false);
+    }
+  }
 
   function exportJson() {
     const payload = {
@@ -1250,6 +1302,31 @@ function Publish({
           )}
         </div>
       </section>
+
+      {serverDb && (
+        <section className="rounded-2xl border border-sage bg-paper p-6">
+          <h2 className="font-display text-2xl font-bold">Publish to database</h2>
+          <p className="mt-2 text-sm text-ink/70">
+            Server database is configured. Enter the server admin password to
+            publish this draft straight to the database.
+          </p>
+          <div className="mt-4 flex flex-wrap items-end gap-2">
+            <div>
+              <label className={labelCls}>Server admin password</label>
+              <input type="password" className={inputCls} value={serverPassword}
+                autoComplete="current-password"
+                onChange={(e) => setServerPassword(e.target.value)} />
+            </div>
+            <button className={btnGold} disabled={publishing || !serverPassword}
+              onClick={publishToDatabase}>
+              {publishing ? "Publishing…" : "Publish to database"}
+            </button>
+          </div>
+          {publishMsg && (
+            <p className="mt-3 text-sm font-semibold" role="status">{publishMsg}</p>
+          )}
+        </section>
+      )}
 
       <section className="rounded-2xl border border-sage bg-paper p-6">
         <h2 className="font-display text-2xl font-bold">JSON import (restore)</h2>
