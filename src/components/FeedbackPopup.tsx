@@ -197,7 +197,7 @@ export default function FeedbackPopup() {
                 type="button"
                 onClick={dismiss}
                 aria-label="Band karein"
-                className="rounded-full border border-sage bg-paper p-1.5 text-ink/60 transition hover:border-clay hover:text-clay"
+                className="rounded-full border border-sage bg-paper p-1.5 text-ink/70 transition hover:border-clay hover:text-clay"
               >
                 <X size={16} aria-hidden="true" />
               </button>

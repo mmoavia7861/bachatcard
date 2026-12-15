@@ -137,7 +137,7 @@ export default function DealsExplorer() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Restaurant, bank ya city likhein… masalan Kababjees"
-            className="min-w-0 flex-1 bg-transparent text-[15px] font-medium text-ink outline-none placeholder:text-ink/40"
+            className="min-w-0 flex-1 bg-transparent text-[15px] font-medium text-ink outline-none placeholder:text-ink/70"
           />
           {query && (
             <button
@@ -152,7 +152,7 @@ export default function DealsExplorer() {
 
         <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
           <label className="block">
-            <span className="mb-1.5 block text-[12px] font-black uppercase tracking-wide text-ink/45">
+            <span className="mb-1.5 block text-[12px] font-black uppercase tracking-wide text-ink/70">
               Category
             </span>
             <select value={category} onChange={(e) => setCategory(e.target.value)} className={selectClass}>
@@ -163,7 +163,7 @@ export default function DealsExplorer() {
             </select>
           </label>
           <label className="block">
-            <span className="mb-1.5 block text-[12px] font-black uppercase tracking-wide text-ink/45">
+            <span className="mb-1.5 block text-[12px] font-black uppercase tracking-wide text-ink/70">
               City
             </span>
             <select value={city} onChange={(e) => pickCity(e.target.value)} className={selectClass}>
@@ -174,7 +174,7 @@ export default function DealsExplorer() {
             </select>
           </label>
           <label className="block">
-            <span className="mb-1.5 block text-[12px] font-black uppercase tracking-wide text-ink/45">
+            <span className="mb-1.5 block text-[12px] font-black uppercase tracking-wide text-ink/70">
               Bank
             </span>
             <select value={bank} onChange={(e) => setBank(e.target.value)} className={selectClass}>
@@ -185,7 +185,7 @@ export default function DealsExplorer() {
             </select>
           </label>
           <label className="block">
-            <span className="mb-1.5 flex items-center gap-1 text-[12px] font-black uppercase tracking-wide text-ink/45">
+            <span className="mb-1.5 flex items-center gap-1 text-[12px] font-black uppercase tracking-wide text-ink/70">
               <SlidersHorizontal size={13} aria-hidden="true" /> Tartib
             </span>
             <select
@@ -227,7 +227,7 @@ export default function DealsExplorer() {
             Meri location se dhoondein
           </button>
           {!prefs.city && (
-            <span className="text-[13px] text-ink/55">
+            <span className="text-[13px] text-ink/70">
               Sheher oopar se select karein ya location dein — phir deals sirf wahan ki dikhein gi.
             </span>
           )}
@@ -238,7 +238,7 @@ export default function DealsExplorer() {
           )}
         </div>
 
-        <div className="mt-4 flex flex-wrap gap-2" role="list" aria-label="Category shortcuts">
+        <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Category shortcuts">
           <button
             type="button"
             onClick={() => setCategory("sab")}
@@ -267,7 +267,7 @@ export default function DealsExplorer() {
         </div>
       </div>
 
-      <p className="mt-6 text-sm font-semibold text-ink/55" role="status">
+      <p className="mt-6 text-sm font-semibold text-ink/70" role="status">
         {citySplit
           ? `${citySplit.local} deals ${cityBySlug(city)?.name} mein + ${citySplit.nationwide} pura Pakistan mein milne wali deals`
           : `${filtered.length} deals mili`}{" "}
@@ -283,7 +283,7 @@ export default function DealsExplorer() {
         <>
           <div className="mt-5 grid gap-5 lg:grid-cols-2">
             {filtered.slice(0, visible).map((o) => (
-              <DealCard key={o.id} deal={offerToDeal(o)} />
+              <DealCard key={o.id} deal={offerToDeal(o)} headingLevel={2} />
             ))}
           </div>
           {visible < filtered.length && (
@@ -295,7 +295,7 @@ export default function DealsExplorer() {
               >
                 Aur deals dikhayein ({filtered.length - visible} baaki)
               </button>
-              <p className="mt-2 text-sm font-semibold text-ink/50">
+              <p className="mt-2 text-sm font-semibold text-ink/70">
                 {Math.min(visible, filtered.length)} / {filtered.length} deals dikh rahi hain
               </p>
             </div>
@@ -304,7 +304,7 @@ export default function DealsExplorer() {
       ) : (
         <div className="mt-5 rounded-3xl border border-dashed border-sage bg-paper px-6 py-14 text-center">
           <p className="font-display text-2xl font-bold text-ink">Koi deal nahi mili</p>
-          <p className="mx-auto mt-2 max-w-md text-ink/60">
+          <p className="mx-auto mt-2 max-w-md text-ink/70">
             Filter badal kar dekhein — ya naam ki spelling check karein. Hum wohi deals dikhate
             hain jo bank ki website par asal mein hain.
           </p>

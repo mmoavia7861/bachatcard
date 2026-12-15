@@ -75,7 +75,7 @@ export default function ReportButton({
         }}
         className={
           compact
-            ? "inline-flex items-center gap-1 text-[12px] font-semibold text-ink/45 transition hover:text-clay"
+            ? "inline-flex items-center gap-1 text-[12px] font-semibold text-ink/70 transition hover:text-clay"
             : "inline-flex items-center gap-2 rounded-full border border-sage bg-paper px-5 py-2.5 text-sm font-bold text-ink/70 transition hover:border-clay hover:text-clay"
         }
         aria-haspopup="dialog"
@@ -102,7 +102,7 @@ export default function ReportButton({
                 <h3 className="font-display text-2xl font-black text-ink">
                   Deal ghalat lagi?
                 </h3>
-                <p className="mt-1 text-sm leading-relaxed text-ink/60">
+                <p className="mt-1 text-sm leading-relaxed text-ink/70">
                   {merchantName} ki deal ke baare mein batayein — hum bank ki website se
                   dobara check kar ke theek karein ge.
                 </p>
@@ -111,7 +111,7 @@ export default function ReportButton({
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Band karein"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-sage text-ink/60 transition hover:border-clay hover:text-clay"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-sage text-ink/70 transition hover:border-clay hover:text-clay"
               >
                 <X size={17} aria-hidden="true" />
               </button>
@@ -161,7 +161,7 @@ export default function ReportButton({
                 </fieldset>
 
                 <label className="mt-4 block">
-                  <span className="mb-1.5 block text-[12px] font-black uppercase tracking-wide text-ink/45">
+                  <span className="mb-1.5 block text-[12px] font-black uppercase tracking-wide text-ink/70">
                     Tafseel (optional)
                   </span>
                   <textarea
@@ -170,7 +170,7 @@ export default function ReportButton({
                     rows={3}
                     maxLength={500}
                     placeholder="Masalan: kal gaya tha, counter par kaha offer khatam ho gayi hai…"
-                    className="w-full rounded-2xl border border-sage bg-cream px-4 py-3 text-sm font-medium text-ink outline-none transition placeholder:text-ink/40 focus:border-emerald"
+                    className="w-full rounded-2xl border border-sage bg-cream px-4 py-3 text-sm font-medium text-ink outline-none transition placeholder:text-ink/70 focus:border-emerald"
                   />
                 </label>
 
@@ -188,7 +188,7 @@ export default function ReportButton({
                 >
                   {state === "sending" ? "Bhej rahe hain…" : "Report bhejein"}
                 </button>
-                <p className="mt-3 text-center text-[12px] text-ink/45">
+                <p className="mt-3 text-center text-[12px] text-ink/70">
                   Naam ya number nahi maanga jata — report gum-naam hai.
                 </p>
               </>

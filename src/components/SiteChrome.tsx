@@ -4,7 +4,7 @@ import MyCardsButton from "@/components/MyCardsButton";
 
 export function Logo({ dark = false }: { dark?: boolean }) {
   return (
-    <Link href="/" className="flex items-center gap-2.5" aria-label="BachatCard.pk — home">
+    <Link href="/" className="flex items-center gap-2.5">
       <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-leaf to-pine font-display text-[22px] font-black text-gold shadow-md shadow-emerald/25">
         B
       </span>
@@ -13,8 +13,8 @@ export function Logo({ dark = false }: { dark?: boolean }) {
           dark ? "text-cream" : "text-ink"
         }`}
       >
-        Bachat<span className="text-emerald">Card</span>
-        <span className="text-gold-deep">.pk</span>
+        Bachat<span className={dark ? "text-[#8fe3b0]" : "text-emerald"}>Card</span>
+        <span className={dark ? "text-gold" : "text-gold-deep"}>.pk</span>
       </span>
     </Link>
   );
@@ -75,7 +75,7 @@ export function SiteFooter() {
             Har card par bachat, aik hi jagah. 25 banks aur wallets, 474 jaghein, 20 cities — har deal
             cap aur last-checked date ke saath, bank ki official website se check ki hui.
           </p>
-          <p className="mt-4 text-sm text-cream/45">
+          <p className="mt-4 text-sm text-cream/65">
             BachatCard kisi bank se affiliated nahi hai. Discounts banks aur merchants ki offers
             par munhasir hain.
           </p>
@@ -115,7 +115,7 @@ export function SiteFooter() {
         </nav>
       </div>
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-5 text-sm text-cream/45 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-5 text-sm text-cream/65 sm:px-6 lg:px-8">
           <p>© 2026 BachatCard.pk — Pakistan mein banaya gaya.</p>
           <p>Har deal check ki hui • Koi card number nahi • 100% free</p>
         </div>

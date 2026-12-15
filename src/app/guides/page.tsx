@@ -49,9 +49,9 @@ export default function GuidesPage() {
                 <h2 className="mt-4 font-display text-[26px] font-black leading-tight text-ink group-hover:text-emerald">
                   {g.title}
                 </h2>
-                <p className="mt-3 flex-1 leading-relaxed text-ink/60">{g.description}</p>
+                <p className="mt-3 flex-1 leading-relaxed text-ink/70">{g.description}</p>
                 <p className="mt-5 flex items-center justify-between text-sm font-bold">
-                  <span className="flex items-center gap-1.5 text-ink/50">
+                  <span className="flex items-center gap-1.5 text-ink/70">
                     <Clock size={15} aria-hidden="true" /> {g.readingTime} • {g.updated}
                   </span>
                   <span className="flex items-center gap-1 text-emerald transition group-hover:gap-2">

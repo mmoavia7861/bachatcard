@@ -37,7 +37,7 @@ export default function AboutPage() {
             ].map(([n, label]) => (
               <div key={label} className="rounded-3xl border border-sage bg-paper px-3 py-6">
                 <p className="font-display text-3xl font-black text-pine sm:text-4xl">{n}</p>
-                <p className="mt-1 text-[12px] font-bold uppercase tracking-[0.14em] text-ink/50">
+                <p className="mt-1 text-[12px] font-bold uppercase tracking-[0.14em] text-ink/70">
                   {label}
                 </p>
               </div>

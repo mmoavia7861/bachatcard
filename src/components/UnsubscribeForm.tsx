@@ -67,7 +67,7 @@ export default function UnsubscribeForm() {
         value={contact}
         onChange={(e) => setContact(e.target.value)}
         placeholder="Email ya WhatsApp number likhein"
-        className="min-w-0 flex-1 rounded-2xl border border-sage bg-cream px-4 py-3.5 text-[15px] font-medium text-ink outline-none transition placeholder:text-ink/40 focus:border-emerald"
+        className="min-w-0 flex-1 rounded-2xl border border-sage bg-cream px-4 py-3.5 text-[15px] font-medium text-ink outline-none transition placeholder:text-ink/70 focus:border-emerald"
       />
       <button
         type="submit"

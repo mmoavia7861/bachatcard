@@ -15,15 +15,15 @@ import {
 function ScreenDeals() {
   return (
     <div className="flex h-full flex-col bg-cream p-4">
-      <p className="whitespace-nowrap text-[10px] font-bold uppercase tracking-[0.14em] text-ink/45">Assalam-o-Alaikum</p>
+      <p className="whitespace-nowrap text-[10px] font-bold uppercase tracking-[0.14em] text-ink/70">Assalam-o-Alaikum</p>
       <p className="font-display text-[19px] font-black leading-tight text-ink">
         Aaj kahan <em className="italic text-emerald">bachat</em> hai?
       </p>
-      <div className="mt-3 flex items-center gap-2 rounded-2xl border border-sage bg-paper px-3 py-2.5 text-[11px] font-medium text-ink/45">
+      <div className="mt-3 flex items-center gap-2 rounded-2xl border border-sage bg-paper px-3 py-2.5 text-[11px] font-medium text-ink/70">
         <Search size={13} className="text-emerald" aria-hidden="true" />
         &ldquo;Kababjees&rdquo; ya &ldquo;burger&rdquo; likhein
       </div>
-      <p className="mt-4 text-[11px] font-black uppercase tracking-[0.14em] text-ink/50">
+      <p className="mt-4 text-[11px] font-black uppercase tracking-[0.14em] text-ink/70">
         Aap ke qareeb top deals
       </p>
       <div className="mt-2 space-y-2">
@@ -38,7 +38,7 @@ function ScreenDeals() {
             </span>
             <span className="min-w-0">
               <span className="block truncate text-[13px] font-bold text-ink">{name}</span>
-              <span className="block text-[10.5px] font-medium text-ink/50">{bank}</span>
+              <span className="block text-[10.5px] font-medium text-ink/70">{bank}</span>
             </span>
             <span className="ml-auto shrink-0 rounded-full bg-mint px-2 py-1 text-[10px] font-black text-emerald">
               {off}
@@ -59,7 +59,7 @@ function ScreenDeals() {
 function ScreenMenu() {
   return (
     <div className="flex h-full flex-col bg-cream p-4">
-      <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-ink/45">Menu • Qeemat bachat ke saath</p>
+      <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-ink/70">Menu • Qeemat bachat ke saath</p>
       <p className="font-display text-[19px] font-black leading-tight text-ink">Kababjees</p>
       <p className="mt-1 inline-flex w-fit items-center gap-1 rounded-full bg-mint px-2 py-0.5 text-[10px] font-black text-emerald">
         <BadgeCheck size={11} aria-hidden="true" /> Alfalah Premier par 50% OFF
@@ -74,7 +74,7 @@ function ScreenMenu() {
           <div key={item} className="flex items-center justify-between rounded-2xl border border-sage bg-paper px-3 py-2.5">
             <span className="text-[12.5px] font-bold text-ink">{item}</span>
             <span className="text-right">
-              <span className="block text-[10px] font-medium text-ink/40 line-through">{was}</span>
+              <span className="block text-[10px] font-medium text-ink/70 line-through">{was}</span>
               <span className="block font-display text-[14px] font-black leading-none text-emerald">{now}</span>
             </span>
           </div>
@@ -90,11 +90,11 @@ function ScreenMenu() {
 function ScreenBill() {
   return (
     <div className="flex h-full flex-col bg-cream p-4">
-      <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-ink/45">Bill check</p>
+      <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-ink/70">Bill check</p>
       <p className="font-display text-[19px] font-black leading-tight text-ink">
         Bill <span className="text-emerald">Rs. 3,890</span>
       </p>
-      <p className="mt-1 text-[11.5px] font-medium text-ink/55">Konsa card sab se zyada bachaye ga?</p>
+      <p className="mt-1 text-[11.5px] font-medium text-ink/70">Konsa card sab se zyada bachaye ga?</p>
       <div className="mt-4 space-y-2">
         <div className="relative rounded-2xl border-2 border-gold bg-paper p-3 shadow-[0_10px_24px_-12px_rgba(184,134,11,0.55)]">
           <span className="absolute -top-2 right-3 rounded-full bg-gold px-2 py-0.5 text-[9px] font-black tracking-wide text-[#3a2a00]">
@@ -102,7 +102,7 @@ function ScreenBill() {
           </span>
           <p className="text-[13px] font-black text-ink">Bank Alfalah Premier</p>
           <p className="mt-0.5 flex items-baseline justify-between">
-            <span className="text-[11px] font-semibold text-ink/50">50% OFF • cap Rs. 25,000</span>
+            <span className="text-[11px] font-semibold text-ink/70">50% OFF • cap Rs. 25,000</span>
             <span className="font-display text-[17px] font-black text-emerald">Rs. 1,945</span>
           </p>
         </div>
@@ -113,13 +113,13 @@ function ScreenBill() {
           <div key={card} className="rounded-2xl border border-sage bg-paper p-3 opacity-80">
             <p className="text-[13px] font-bold text-ink">{card}</p>
             <p className="mt-0.5 flex items-baseline justify-between">
-              <span className="text-[11px] font-semibold text-ink/50">{off}</span>
+              <span className="text-[11px] font-semibold text-ink/70">{off}</span>
               <span className="font-display text-[15px] font-black text-ink/70">{pay}</span>
             </p>
           </div>
         ))}
       </div>
-      <p className="mt-auto text-center text-[10.5px] font-semibold text-ink/45">
+      <p className="mt-auto text-center text-[10.5px] font-semibold text-ink/70">
         Cap aur din ki shart deal par saaf likhi hai
       </p>
     </div>
@@ -348,7 +348,7 @@ export default function HeroShowcase() {
               <p className="mt-1 font-display text-[17px] font-black leading-tight text-ink">
                 Kababjees — 50% OFF
               </p>
-              <p className="mt-0.5 text-[11.5px] font-medium text-ink/55">Sirf 173 m door • Alfalah Premier</p>
+              <p className="mt-0.5 text-[11.5px] font-medium text-ink/70">Sirf 173 m door • Alfalah Premier</p>
             </div>
             <div
               data-notif="2"
@@ -360,7 +360,7 @@ export default function HeroShowcase() {
               <p className="mt-1 font-display text-[17px] font-black leading-tight text-ink">
                 Rs. 3,890 → Rs. 1,945
               </p>
-              <p className="mt-0.5 text-[11.5px] font-medium text-ink/55">Alfalah Premier • −50% is bill par</p>
+              <p className="mt-0.5 text-[11.5px] font-medium text-ink/70">Alfalah Premier • −50% is bill par</p>
             </div>
             <div
               data-notif="3"

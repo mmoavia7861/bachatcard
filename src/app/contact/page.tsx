@@ -50,7 +50,7 @@ export default function ContactPage() {
                 ittila dein.
               </p>
             </div>
-            <p className="mt-6 leading-relaxed text-ink/60">
+            <p className="mt-6 leading-relaxed text-ink/70">
               Jawab aam tor par 2 kaam walay dinon mein mil jata hai. Ghalti report mein branch,
               din aur card ki tafseel likhne se check jaldi ho jata hai.
             </p>

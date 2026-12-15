@@ -8,7 +8,7 @@ export default function ContactForm() {
   const [kind, setKind] = useState<"sawal" | "ghalti">("ghalti");
 
   const inputClass =
-    "w-full rounded-xl border border-sage bg-cream px-4 py-3 text-[15px] font-medium text-ink outline-none transition placeholder:text-ink/40 focus:border-emerald";
+    "w-full rounded-xl border border-sage bg-cream px-4 py-3 text-[15px] font-medium text-ink outline-none transition placeholder:text-ink/70 focus:border-emerald";
 
   if (sent) {
     return (
@@ -40,7 +40,7 @@ export default function ContactForm() {
       className="rounded-3xl border border-sage bg-paper p-6 shadow-[0_18px_40px_-24px_rgba(6,63,39,0.35)] sm:p-8"
     >
       <fieldset>
-        <legend className="text-[12px] font-black uppercase tracking-wide text-ink/45">
+        <legend className="text-[12px] font-black uppercase tracking-wide text-ink/70">
           Paigham ki qism
         </legend>
         <div className="mt-2 flex gap-2">
@@ -69,13 +69,13 @@ export default function ContactForm() {
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
         <label className="block">
-          <span className="mb-1.5 block text-[12px] font-black uppercase tracking-wide text-ink/45">
+          <span className="mb-1.5 block text-[12px] font-black uppercase tracking-wide text-ink/70">
             Aap ka naam
           </span>
           <input required name="name" autoComplete="name" placeholder="Masalan Ahmed Raza" className={inputClass} />
         </label>
         <label className="block">
-          <span className="mb-1.5 block text-[12px] font-black uppercase tracking-wide text-ink/45">
+          <span className="mb-1.5 block text-[12px] font-black uppercase tracking-wide text-ink/70">
             Email
           </span>
           <input
@@ -91,7 +91,7 @@ export default function ContactForm() {
 
       {kind === "ghalti" && (
         <label className="mt-4 block">
-          <span className="mb-1.5 block text-[12px] font-black uppercase tracking-wide text-ink/45">
+          <span className="mb-1.5 block text-[12px] font-black uppercase tracking-wide text-ink/70">
             Konsi deal / jagah?
           </span>
           <input
@@ -103,7 +103,7 @@ export default function ContactForm() {
       )}
 
       <label className="mt-4 block">
-        <span className="mb-1.5 block text-[12px] font-black uppercase tracking-wide text-ink/45">
+        <span className="mb-1.5 block text-[12px] font-black uppercase tracking-wide text-ink/70">
           Paigham
         </span>
         <textarea
@@ -119,7 +119,7 @@ export default function ContactForm() {
         />
       </label>
 
-      <p className="mt-4 text-sm text-ink/55">
+      <p className="mt-4 text-sm text-ink/70">
         Card number, CVV ya password yahan kabhi na likhein — hum kabhi nahi maangte.
       </p>
 

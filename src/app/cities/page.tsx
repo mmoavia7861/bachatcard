@@ -48,9 +48,9 @@ export default function CitiesPage() {
                     <span className="font-display text-2xl font-bold text-ink transition group-hover:text-emerald">
                       {c.name}
                     </span>
-                    <span className="ml-2 text-[13px] font-semibold text-ink/45">{c.province}</span>
+                    <span className="ml-2 text-[13px] font-semibold text-ink/70">{c.province}</span>
                   </span>
-                  <span className="flex shrink-0 items-center gap-2 text-sm font-semibold text-ink/55">
+                  <span className="flex shrink-0 items-center gap-2 text-sm font-semibold text-ink/70">
                     {c.count > 0 ? `${c.count} deals is sheher mein` : "sirf pura-Pakistan deals"}
                     <ArrowRight
                       size={16}
@@ -62,7 +62,7 @@ export default function CitiesPage() {
               </li>
             ))}
           </ul>
-          <p className="mt-8 max-w-2xl text-ink/60">
+          <p className="mt-8 max-w-2xl text-ink/70">
             Ginati sirf un deals ki hai jo is waqt listed hain aur bank ki official website se
             check ki gayi hain. Pura Pakistan wali {nationwideCount} deals kisi aik sheher ki
             ginati mein shamil nahi — har sheher ke page par woh alag section mein dikhti hain.

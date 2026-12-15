@@ -113,7 +113,7 @@ export default async function CityPage({
                 <div data-reveal className="mb-6 flex flex-wrap items-end justify-between gap-3">
                   <h2 className="font-display text-3xl font-black tracking-tight text-ink">
                     {city.name} mein {category.name}{" "}
-                    <span className="text-lg font-bold text-ink/45">
+                    <span className="text-lg font-bold text-ink/70">
                       — {offers.length} {offers.length === 1 ? "deal" : "deals"}
                     </span>
                   </h2>
@@ -132,7 +132,7 @@ export default async function CityPage({
               <p className="font-display text-2xl font-bold text-ink">
                 {city.name} ki apni jaghon par abhi deal listed nahi
               </p>
-              <p className="mx-auto mt-2 max-w-md text-ink/60">
+              <p className="mx-auto mt-2 max-w-md text-ink/70">
                 Hum doosre sheher ki ginati yahan nahi lagate. Neeche woh deals hain jo pure
                 Pakistan mein milti hain — ye {city.name} mein bhi chalti hain.
               </p>
@@ -144,9 +144,9 @@ export default async function CityPage({
             <div data-reveal className="mb-6">
               <h2 className="font-display text-3xl font-black tracking-tight text-ink">
                 Pura Pakistan mein milne wali deals{" "}
-                <span className="text-lg font-bold text-ink/45">— {nationwide.length} deals</span>
+                <span className="text-lg font-bold text-ink/70">— {nationwide.length} deals</span>
               </h2>
-              <p className="mt-2 max-w-3xl leading-relaxed text-ink/60">
+              <p className="mt-2 max-w-3xl leading-relaxed text-ink/70">
                 Ye jaghein pure mulk mein hain (ya online hain), is liye ye deals {city.name} mein
                 bhi milti hain. Inhein {city.name} ki apni ginati mein shamil nahi kiya gaya —
                 dono numbers alag alag sachay hain.
@@ -162,7 +162,7 @@ export default async function CityPage({
             <p className="font-display text-2xl font-bold text-ink">
               {city.name} mein koi deal miss ho rahi hai?
             </p>
-            <p className="mx-auto mt-2 max-w-xl text-ink/60">
+            <p className="mx-auto mt-2 max-w-xl text-ink/70">
               Agar aap ko koi aisi offer maloom hai jo yahan nahi, ya koi deal ghalat lagti hai, to
               hamein batayein — hum bank ki website se check kar ke theek karein ge.
             </p>

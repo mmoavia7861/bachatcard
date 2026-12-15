@@ -47,7 +47,7 @@ export default function AlertsPage() {
                   </span>
                   <div>
                     <p className="font-bold text-ink">Nayi deals</p>
-                    <p className="mt-1 leading-relaxed text-ink/60">
+                    <p className="mt-1 leading-relaxed text-ink/70">
                       Aap ke bank ya sheher ki nayi offer list hotay hi khabar — cap aur din
                       ke saath, taake aap foran faida utha sakein.
                     </p>
@@ -59,7 +59,7 @@ export default function AlertsPage() {
                   </span>
                   <div>
                     <p className="font-bold text-ink">Expiry ki yaad-dehani</p>
-                    <p className="mt-1 leading-relaxed text-ink/60">
+                    <p className="mt-1 leading-relaxed text-ink/70">
                       Jo deal khatam honay wali hai, us ki pehle se khabar — bachat haath se
                       na nikle.
                     </p>
@@ -71,7 +71,7 @@ export default function AlertsPage() {
                   </span>
                   <div>
                     <p className="font-bold text-ink">Spam bilkul nahi</p>
-                    <p className="mt-1 leading-relaxed text-ink/60">
+                    <p className="mt-1 leading-relaxed text-ink/70">
                       Sirf wohi deals jo aap ne select ki hain. Number ya email kisi ko nahi
                       diya jata, aur kabhi bhi band kar sakte hain.
                     </p>
@@ -92,7 +92,7 @@ export default function AlertsPage() {
               <h2 className="font-display text-2xl font-black text-ink">
                 Alerts on karein
               </h2>
-              <p className="mb-6 mt-1 text-sm text-ink/60">
+              <p className="mb-6 mt-1 text-sm text-ink/70">
                 Aik minute lagega. Koi account nahi banana.
               </p>
               <AlertsForm />
@@ -107,7 +107,7 @@ export default function AlertsPage() {
             <h2 className="font-display text-2xl font-black text-ink">
               Alerts band karna hai?
             </h2>
-            <p className="mb-5 mt-1 max-w-2xl leading-relaxed text-ink/60">
+            <p className="mb-5 mt-1 max-w-2xl leading-relaxed text-ink/70">
               Jis email ya WhatsApp number par subscription hai, wohi likhein — alerts foran
               band ho jayein ge. Koi sawal nahi poocha jayega.
             </p>

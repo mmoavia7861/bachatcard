@@ -69,7 +69,7 @@ export default function CardsPage() {
                       <CreditCard size={20} className="shrink-0 text-emerald" aria-hidden="true" />
                       <span className="min-w-0 flex-1 leading-snug">
                         {cardDisplayName(card, bank)}
-                        <span className="mt-0.5 block text-[13px] font-bold text-ink/50">
+                        <span className="mt-0.5 block text-[13px] font-bold text-ink/70">
                           {card.type} • {count} {count === 1 ? "deal" : "deals"} listed
                         </span>
                       </span>

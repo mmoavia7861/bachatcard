@@ -55,7 +55,7 @@ export default function BanksPage() {
                   <p className="mt-1 text-[12px] font-black uppercase tracking-[0.16em] text-gold-deep">
                     {b.type}
                   </p>
-                  <p className="mt-3 line-clamp-2 text-[15px] leading-relaxed text-ink/60">{b.blurb}</p>
+                  <p className="mt-3 line-clamp-2 text-[15px] leading-relaxed text-ink/70">{b.blurb}</p>
                   <p className="mt-4 flex flex-wrap gap-2 text-[13px] font-bold">
                     <span className="rounded-full bg-mint px-3 py-1 text-emerald">
                       {list.length} deals listed

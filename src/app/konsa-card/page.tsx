@@ -100,7 +100,7 @@ export default function KonsaCardPage() {
             <h2 id="top-cards" className="font-display text-3xl font-black text-ink sm:text-4xl">
               Sab se zyada deals walay cards
             </h2>
-            <p className="mt-2 max-w-3xl leading-relaxed text-ink/60">
+            <p className="mt-2 max-w-3xl leading-relaxed text-ink/70">
               Yeh table quiz se alag hai — is mein saari categories aur saaray shehron ki listed
               deals gin kar woh 10 cards diye gaye hain jin par is waqt sab se zyada deals chal
               rahi hain. Kul {offers.length} listed deals gin kar banayi gayi hai.

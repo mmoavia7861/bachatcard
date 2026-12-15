@@ -7,7 +7,8 @@ import type { Deal } from "@/lib/data";
 import { usePrefs } from "@/lib/prefs";
 import ReportButton from "@/components/ReportButton";
 
-export default function DealCard({ deal }: { deal: Deal }) {
+export default function DealCard({ deal, headingLevel = 3 }: { deal: Deal; headingLevel?: 2 | 3 }) {
+  const Heading = headingLevel === 2 ? "h2" : "h3";
   const ref = useRef<HTMLElement>(null);
   const { ready, myCards } = usePrefs();
   const isMyCard = ready && myCards.includes(deal.cardSlug);
@@ -57,36 +58,36 @@ export default function DealCard({ deal }: { deal: Deal }) {
             Aap ke card par {deal.discount}% off
           </p>
         )}
-        <h3 className="font-display text-[22px] font-bold leading-tight text-ink">
+        <Heading className="font-display text-[22px] font-bold leading-tight text-ink">
           <Link href={`/merchants/${deal.merchantSlug}`} className="transition hover:text-emerald">
             {deal.merchant}
           </Link>
-        </h3>
+        </Heading>
         <p className="mt-1 text-sm font-semibold text-emerald">
           <Link href={`/banks/${deal.bankSlug}`} className="transition hover:underline">
             {deal.bank}
           </Link>{" "}
-          <span className="font-medium text-ink/55">• {deal.card}</span>
+          <span className="font-medium text-ink/70">• {deal.card}</span>
         </p>
-        <p className="mt-2 flex items-center gap-1.5 text-[13px] text-ink/60">
+        <p className="mt-2 flex items-center gap-1.5 text-[13px] text-ink/70">
           <MapPin size={14} className="shrink-0 text-gold-deep" aria-hidden="true" />
           {deal.cities}
         </p>
         <dl className="mt-4 grid grid-cols-3 gap-2 border-t border-dashed border-sage pt-3 text-[12px]">
           <div>
-            <dt className="font-bold uppercase tracking-wide text-ink/45">Cap</dt>
+            <dt className="font-bold uppercase tracking-wide text-ink/70">Cap</dt>
             <dd className="mt-0.5 font-bold text-ink">{deal.cap}</dd>
           </div>
           <div>
-            <dt className="font-bold uppercase tracking-wide text-ink/45">Din</dt>
+            <dt className="font-bold uppercase tracking-wide text-ink/70">Din</dt>
             <dd className="mt-0.5 font-bold text-ink">{deal.days}</dd>
           </div>
           <div>
-            <dt className="font-bold uppercase tracking-wide text-ink/45">Expiry</dt>
+            <dt className="font-bold uppercase tracking-wide text-ink/70">Expiry</dt>
             <dd className="mt-0.5 font-bold text-clay">{deal.expiry}</dd>
           </div>
         </dl>
-        <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[12px] font-semibold text-ink/50">
+        <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[12px] font-semibold text-ink/70">
           <span className="flex items-center gap-1.5">
             <BadgeCheck size={14} className="text-leaf" aria-hidden="true" />
             {deal.source}
@@ -102,6 +103,7 @@ export default function DealCard({ deal }: { deal: Deal }) {
           />
           <Link
             href={`/merchants/${deal.merchantSlug}`}
+            aria-label={`${deal.merchant} ki deal dekhein`}
             className="ml-auto inline-flex items-center gap-1 font-black text-emerald transition hover:gap-2"
           >
             Deal dekhein <ArrowRight size={14} aria-hidden="true" />

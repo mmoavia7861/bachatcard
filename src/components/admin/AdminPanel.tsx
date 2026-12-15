@@ -146,7 +146,7 @@ function diffCount<T extends { slug?: string; id?: string }>(base: T[], draft: T
 
 const inputCls =
   "w-full rounded-xl border border-sage bg-paper px-3 py-2 text-sm outline-none focus:border-emerald";
-const labelCls = "block text-xs font-bold uppercase tracking-wide text-ink/60 mb-1";
+const labelCls = "block text-xs font-bold uppercase tracking-wide text-ink/70 mb-1";
 const btnGold =
   "rounded-full bg-gold px-4 py-2 text-sm font-bold text-pine transition hover:brightness-105 disabled:opacity-50";
 const btnGreen =
@@ -438,7 +438,7 @@ function Dashboard({ data, go }: { data: Draft; go: (t: Tab) => void }) {
         {stats.map((s) => (
           <div key={s.label} className="rounded-2xl border border-sage bg-paper p-4">
             <p className="font-display text-3xl font-bold text-pine">{s.value}</p>
-            <p className="text-xs font-bold uppercase tracking-wide text-ink/60">{s.label}</p>
+            <p className="text-xs font-bold uppercase tracking-wide text-ink/70">{s.label}</p>
           </div>
         ))}
       </section>
@@ -477,7 +477,7 @@ function Dashboard({ data, go }: { data: Draft; go: (t: Tab) => void }) {
             {recent.map((o) => (
               <li key={o.id} className="flex justify-between gap-3 border-b border-sage/60 pb-2">
                 <span>{merchantName(o.merchantSlug)} · {bankName(o.bankSlug)} · {o.discount}% off</span>
-                <span className="text-ink/60">{formatDate(o.lastChecked)}</span>
+                <span className="text-ink/70">{formatDate(o.lastChecked)}</span>
               </li>
             ))}
           </ul>
@@ -917,7 +917,7 @@ function BanksManager({
           {data.banks.map((b) => (
             <div key={b.slug} className="rounded-2xl border border-sage bg-paper p-4">
               <p className="font-display text-lg font-bold">{b.name}</p>
-              <p className="text-xs font-bold uppercase tracking-wide text-ink/55">
+              <p className="text-xs font-bold uppercase tracking-wide text-ink/70">
                 {b.type} · {data.cards.filter((c) => c.bankSlug === b.slug).length} cards ·{" "}
                 {data.offers.filter((o) => o.bankSlug === b.slug).length} deals
               </p>
@@ -1068,13 +1068,13 @@ function Inbox({ notify }: { notify: (s: string) => void }) {
               <p className="font-display text-3xl font-bold text-pine">
                 {avg ? `${avg} ★` : "—"}
               </p>
-              <p className="text-xs font-bold uppercase tracking-wide text-ink/60">
+              <p className="text-xs font-bold uppercase tracking-wide text-ink/70">
                 Average rating ({rated.length} rated)
               </p>
             </div>
             <div>
               <p className="font-display text-3xl font-bold text-pine">{items.length}</p>
-              <p className="text-xs font-bold uppercase tracking-wide text-ink/60">
+              <p className="text-xs font-bold uppercase tracking-wide text-ink/70">
                 Total feedback
               </p>
             </div>
@@ -1095,7 +1095,7 @@ function Inbox({ notify }: { notify: (s: string) => void }) {
             return (
               <article key={id} className={`rounded-2xl border bg-paper p-4 ${done ? "border-sage opacity-60" : "border-gold"}`}>
                 <div className="flex flex-wrap items-start justify-between gap-2">
-                  <p className="text-xs font-bold uppercase tracking-wide text-ink/55">
+                  <p className="text-xs font-bold uppercase tracking-wide text-ink/70">
                     {item.savedAt ? new Date(String(item.savedAt)).toLocaleString("en-GB") : "No date"}
                     {" · "}{done ? "Done" : "New"}
                   </p>
@@ -1139,7 +1139,7 @@ function Inbox({ notify }: { notify: (s: string) => void }) {
                     {typeof item.text === "string" && item.text && (
                       <p className="whitespace-pre-wrap">{item.text}</p>
                     )}
-                    <p className="text-xs text-ink/60">
+                    <p className="text-xs text-ink/70">
                       {typeof item.name === "string" && item.name ? `${item.name} · ` : ""}
                       {typeof item.phone === "string" && item.phone ? `${item.phone} · ` : ""}
                       Page: {typeof item.page === "string" && item.page ? item.page : "—"}

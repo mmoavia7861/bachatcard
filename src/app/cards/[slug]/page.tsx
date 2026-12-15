@@ -126,7 +126,7 @@ export default async function CardPage({
 
           <h2 data-reveal className="mb-6 font-display text-3xl font-black tracking-tight text-ink">
             {name} ki saari deals{" "}
-            <span className="text-lg font-bold text-ink/45">— {list.length} deals</span>
+            <span className="text-lg font-bold text-ink/70">— {list.length} deals</span>
           </h2>
           <OfferGrid offerIds={list.map((o) => o.id)} />
 
@@ -147,7 +147,7 @@ export default async function CardPage({
                       <span className="rounded-full bg-mint px-2 py-0.5 text-[11px] font-black uppercase tracking-wide text-emerald">
                         {c.type}
                       </span>
-                      <span className="text-[13px] font-bold text-ink/50">
+                      <span className="text-[13px] font-bold text-ink/70">
                         {offersByCard(c.slug).length} deals
                       </span>
                     </Link>
@@ -164,7 +164,7 @@ export default async function CardPage({
             <p className="font-display text-2xl font-bold text-ink">
               Ye card aap ke paas hai?
             </p>
-            <p className="mx-auto mt-2 max-w-xl text-ink/60">
+            <p className="mx-auto mt-2 max-w-xl text-ink/70">
               Mere Cards mein add kar lein — is ki deals har dafa aik jagah milengi, baghair card
               number diye. Ya quiz se dekhein konsa card sab se zyada bachat deta hai.
             </p>

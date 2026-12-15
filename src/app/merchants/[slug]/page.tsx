@@ -118,7 +118,7 @@ export default async function MerchantPage({
           </AnswerBlock>
         )}
         <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-          <p data-reveal className="flex flex-wrap items-center gap-2 text-sm font-semibold text-ink/60">
+          <p data-reveal className="flex flex-wrap items-center gap-2 text-sm font-semibold text-ink/70">
             <MapPin size={16} className="text-gold-deep" aria-hidden="true" />
             {cityNames.join(" • ")}
             <span className="rounded-full bg-mint px-3 py-1 text-[12px] font-black uppercase tracking-wide text-emerald">
@@ -211,7 +211,7 @@ export default async function MerchantPage({
 
           <h2 data-reveal className="mb-6 mt-14 font-display text-3xl font-black tracking-tight text-ink">
             {merchant.name} ki saari card offers{" "}
-            <span className="text-lg font-bold text-ink/45">
+            <span className="text-lg font-bold text-ink/70">
               — {list.length} {list.length === 1 ? "offer" : "offers"}, best pehle
             </span>
           </h2>

@@ -101,7 +101,7 @@ export default async function CategoryPage({
             ))}
           </div>
 
-          <OfferGrid offerIds={list.map((o) => o.id)} />
+          <OfferGrid offerIds={list.map((o) => o.id)} headingLevel={2} />
 
           <h2 data-reveal className="mb-5 mt-16 font-display text-3xl font-black tracking-tight text-ink">
             {category.name} ki jaghein
@@ -130,7 +130,7 @@ export default async function CategoryPage({
                   className="block rounded-2xl border border-sage bg-paper px-5 py-4 transition hover:-translate-y-0.5 hover:border-emerald"
                 >
                   <span className="font-display text-lg font-bold text-ink">{c.name}</span>
-                  <span className="mt-0.5 block text-sm text-ink/55">
+                  <span className="mt-0.5 block text-sm text-ink/70">
                     {offersByCategory(c.slug).length} deals listed
                   </span>
                 </Link>

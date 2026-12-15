@@ -78,7 +78,7 @@ export default async function GuidePage({
         />
 
         <article className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:py-16">
-          <p data-reveal className="flex items-center gap-2 text-sm font-semibold text-ink/55">
+          <p data-reveal className="flex items-center gap-2 text-sm font-semibold text-ink/70">
             <Clock size={15} aria-hidden="true" /> {guide.readingTime} parhna • Aakhri update:{" "}
             {guide.updated}
           </p>
@@ -159,7 +159,7 @@ export default async function GuidePage({
                 <h3 className="font-display text-xl font-black leading-tight text-ink group-hover:text-emerald">
                   {g.title}
                 </h3>
-                <p className="mt-2 line-clamp-2 text-[15px] leading-relaxed text-ink/60">
+                <p className="mt-2 line-clamp-2 text-[15px] leading-relaxed text-ink/70">
                   {g.description}
                 </p>
               </Link>

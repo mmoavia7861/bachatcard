@@ -104,7 +104,7 @@ export default async function BankPage({
                       <span className="rounded-full bg-mint px-2 py-0.5 text-[11px] font-black uppercase tracking-wide text-emerald">
                         {c.type}
                       </span>
-                      <span className="text-[13px] font-bold text-ink/50">
+                      <span className="text-[13px] font-bold text-ink/70">
                         {count} {count === 1 ? "deal" : "deals"}
                       </span>
                     </Link>
@@ -119,7 +119,7 @@ export default async function BankPage({
               <div data-reveal className="mb-6 flex flex-wrap items-end justify-between gap-3">
                 <h2 className="font-display text-3xl font-black tracking-tight text-ink">
                   {category.name}{" "}
-                  <span className="text-lg font-bold text-ink/45">
+                  <span className="text-lg font-bold text-ink/70">
                     — {offers.length} {offers.length === 1 ? "deal" : "deals"}
                   </span>
                 </h2>
@@ -141,7 +141,7 @@ export default async function BankPage({
             <p className="font-display text-2xl font-bold text-ink">
               Bill par konsa card sab se best hai?
             </p>
-            <p className="mx-auto mt-2 max-w-xl text-ink/60">
+            <p className="mx-auto mt-2 max-w-xl text-ink/70">
               Bachat Ginain mein bill likhein — hum har card ki bachat gin kar tartib se laga dein
               ge.
             </p>

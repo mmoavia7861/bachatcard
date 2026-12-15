@@ -15,9 +15,11 @@ const PAGE_SIZE = 24;
 export default function OfferGrid({
   offerIds,
   initial = PAGE_SIZE,
+  headingLevel = 3,
 }: {
   offerIds: string[];
   initial?: number;
+  headingLevel?: 2 | 3;
 }) {
   const [visible, setVisible] = useState(initial);
 
@@ -33,7 +35,7 @@ export default function OfferGrid({
     return (
       <div className="rounded-3xl border border-dashed border-sage bg-paper px-6 py-14 text-center">
         <p className="font-display text-2xl font-bold text-ink">Yahan abhi koi deal listed nahi</p>
-        <p className="mx-auto mt-2 max-w-md text-ink/60">
+        <p className="mx-auto mt-2 max-w-md text-ink/70">
           Hum ginati barha kar nahi dikhate — jab bank ki website par asal offer aayegi, yahin
           cap aur din ke saath nazar aayegi.
         </p>
@@ -48,7 +50,7 @@ export default function OfferGrid({
     <>
       <div data-deals-grid className="grid gap-5 lg:grid-cols-2">
         {shown.map((deal) => (
-          <DealCard key={deal.offerId} deal={deal} />
+          <DealCard key={deal.offerId} deal={deal} headingLevel={headingLevel} />
         ))}
       </div>
       {remaining > 0 && (
@@ -60,7 +62,7 @@ export default function OfferGrid({
           >
             Aur deals dikhayein ({remaining} baaki)
           </button>
-          <p className="mt-2 text-sm font-semibold text-ink/50">
+          <p className="mt-2 text-sm font-semibold text-ink/70">
             {shown.length} / {deals.length} deals dikh rahi hain
           </p>
         </div>

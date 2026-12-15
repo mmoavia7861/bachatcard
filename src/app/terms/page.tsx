@@ -61,7 +61,7 @@ export default function TermsPage() {
           crumbs={[{ label: "Home", href: "/" }, { label: "Terms" }]}
         />
         <article className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:py-16">
-          <p data-reveal className="text-sm font-semibold text-ink/55">
+          <p data-reveal className="text-sm font-semibold text-ink/70">
             Aakhri update: 14 Dec 2026
           </p>
           {sections.map(([heading, paras]) => (

@@ -247,7 +247,7 @@ export default function MereCardsClient({
           <MapPin size={22} className="shrink-0 text-emerald" aria-hidden="true" />
           Mera sheher — qareeb ki deals
         </h2>
-        <p className="mt-1.5 leading-relaxed text-ink/60">
+        <p className="mt-1.5 leading-relaxed text-ink/70">
           Sheher select karein to deals usi sheher (aur pura-Pakistan wali online deals) tak
           mehdood kar sakte hain. Har sheher ke saath us ki listed deals ki asal ginati likhi hai.
         </p>
@@ -300,7 +300,7 @@ export default function MereCardsClient({
         <label className="mt-4 flex cursor-pointer items-center justify-between gap-4 rounded-2xl border border-sage bg-cream px-4 py-3.5">
           <span className="min-w-0">
             <span className="block font-bold text-ink">Sirf mere sheher ki deals</span>
-            <span className="block text-sm text-ink/55">
+            <span className="block text-sm text-ink/70">
               {cityName
                 ? `On ho to neeche sirf ${cityName} aur pura-Pakistan wali deals dikhengi.`
                 : "Pehle upar se sheher select karein, phir yeh on karein."}
@@ -321,7 +321,7 @@ export default function MereCardsClient({
         <h2 id="cards-chunein" className="font-display text-3xl font-black text-ink">
           Apne cards chunein
         </h2>
-        <p className="mt-1.5 max-w-2xl leading-relaxed text-ink/60">
+        <p className="mt-1.5 max-w-2xl leading-relaxed text-ink/70">
           {bankGroups.length} banks aur wallets ke cards neeche bank ke hisaab se diye gaye hain.
           Har card ke saath us par listed deals ki asal ginati hai — jo card aap ke paas hai, us
           par tick kar dein.
@@ -338,7 +338,7 @@ export default function MereCardsClient({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Bank ya card likhein… masalan Meezan, HBL Debit"
-            className="min-w-0 flex-1 bg-transparent text-[15px] font-medium text-ink outline-none placeholder:text-ink/40"
+            className="min-w-0 flex-1 bg-transparent text-[15px] font-medium text-ink outline-none placeholder:text-ink/70"
           />
           {query && (
             <button
@@ -355,7 +355,7 @@ export default function MereCardsClient({
           {visibleGroups.length === 0 && (
             <div className="rounded-3xl border border-dashed border-sage bg-paper px-6 py-12 text-center">
               <p className="font-display text-2xl font-bold text-ink">Koi card nahi mila</p>
-              <p className="mx-auto mt-2 max-w-md text-ink/60">
+              <p className="mx-auto mt-2 max-w-md text-ink/70">
                 “{query}” se koi bank ya card match nahi hua. Naam ki spelling check kar ke dobara
                 likhein, ya search saaf kar ke saari list dekhein.
               </p>
@@ -388,7 +388,7 @@ export default function MereCardsClient({
                         </span>
                       )}
                     </span>
-                    <span className="mt-0.5 block text-sm font-medium text-ink/55">
+                    <span className="mt-0.5 block text-sm font-medium text-ink/70">
                       {group.cards.length} cards • {group.totalDeals} deals listed
                     </span>
                   </span>
@@ -402,7 +402,7 @@ export default function MereCardsClient({
                 {isOpen && (
                   <ul className="space-y-2 border-t border-sage/70 px-3 py-3 sm:px-4">
                     {group.cards.length === 0 && (
-                      <li className="px-2 py-2 text-sm font-medium text-ink/55">
+                      <li className="px-2 py-2 text-sm font-medium text-ink/70">
                         Is bank ke cards abhi listed nahi hain.
                       </li>
                     )}
@@ -465,7 +465,7 @@ export default function MereCardsClient({
         </h2>
 
         {!ready ? (
-          <p className="mt-4 rounded-3xl border border-dashed border-sage bg-paper px-6 py-12 text-center font-semibold text-ink/55">
+          <p className="mt-4 rounded-3xl border border-dashed border-sage bg-paper px-6 py-12 text-center font-semibold text-ink/70">
             Aap ki selection load ho rahi hai…
           </p>
         ) : selectedSlugs.length === 0 ? (
@@ -474,12 +474,12 @@ export default function MereCardsClient({
             <p className="mt-3 font-display text-2xl font-bold text-ink">
               Abhi koi card select nahi kiya
             </p>
-            <p className="mx-auto mt-2 max-w-lg leading-relaxed text-ink/60">
+            <p className="mx-auto mt-2 max-w-lg leading-relaxed text-ink/70">
               Upar apne bank ko khol kar apne card par tick karein — masalan “HBL Debit” ya
               “Meezan Debit”. Phir yahan sirf unhi cards ki deals dikhengi, sab se zyada discount
               wali sab se pehle. Selection isi browser mein save rahegi, agli dafa bhi milegi.
             </p>
-            <p className="mt-4 text-sm font-semibold text-ink/55">
+            <p className="mt-4 text-sm font-semibold text-ink/70">
               Card lene ka soch rahe hain?{" "}
               <Link href="/konsa-card" className="font-black text-emerald underline underline-offset-4">
                 Konsa card loon? — data se jawab dekhein
@@ -530,7 +530,7 @@ export default function MereCardsClient({
                         </span>
                       </>
                     ) : (
-                      <span className="rounded-full bg-sage/60 px-3 py-1 text-ink/60">
+                      <span className="rounded-full bg-sage/60 px-3 py-1 text-ink/70">
                         {cityFilterActive && card.dealCount > 0
                           ? `Is sheher mein deals nahi (kul ${card.dealCount} deals hain)`
                           : "Abhi koi deal listed nahi"}
@@ -549,7 +549,7 @@ export default function MereCardsClient({
                       ? `${cityName} mein aap ke cards ki koi deal listed nahi`
                       : "Aap ke select kiye cards par abhi deals listed nahi"}
                   </p>
-                  <p className="mx-auto mt-2 max-w-md leading-relaxed text-ink/60">
+                  <p className="mx-auto mt-2 max-w-md leading-relaxed text-ink/70">
                     {cityFilterActive
                       ? "“Sirf mere sheher ki deals” band kar ke dekhein — doosre shehron ya online deals mil sakti hain. Hum ginati barha kar nahi dikhate."
                       : "Jab bank ki website par in cards ki asal offer aayegi, yahin cap aur din ke saath nazar aayegi."}

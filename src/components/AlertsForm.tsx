@@ -55,12 +55,12 @@ export default function AlertsForm({ dark = false }: { dark?: boolean }) {
   };
 
   const labelCls = `mb-1.5 block text-[12px] font-black uppercase tracking-wide ${
-    dark ? "text-cream/60" : "text-ink/45"
+    dark ? "text-cream/60" : "text-ink/70"
   }`;
   const inputCls = `w-full rounded-2xl border px-4 py-3 text-[15px] font-medium outline-none transition ${
     dark
-      ? "border-white/20 bg-white/10 text-cream placeholder:text-cream/40 focus:border-gold"
-      : "border-sage bg-cream text-ink placeholder:text-ink/40 focus:border-emerald"
+      ? "border-white/20 bg-white/10 text-cream placeholder:text-cream/65 focus:border-gold"
+      : "border-sage bg-cream text-ink placeholder:text-ink/70 focus:border-emerald"
   }`;
   const chip = (active: boolean) =>
     active
@@ -125,7 +125,7 @@ export default function AlertsForm({ dark = false }: { dark?: boolean }) {
           />
         </label>
       </div>
-      <p className={`mt-2 text-[13px] font-semibold ${dark ? "text-cream/55" : "text-ink/50"}`}>
+      <p className={`mt-2 text-[13px] font-semibold ${dark ? "text-cream/55" : "text-ink/70"}`}>
         Email ya WhatsApp — kam az kam aik dein. Dono dein to dono par khabar milegi.
       </p>
 
@@ -194,7 +194,7 @@ export default function AlertsForm({ dark = false }: { dark?: boolean }) {
         <BellRing size={18} aria-hidden="true" />
         {status === "sending" ? "Save ho raha hai…" : "Deal alerts on karein"}
       </button>
-      <p className={`mt-3 text-[13px] leading-relaxed ${dark ? "text-cream/55" : "text-ink/50"}`}>
+      <p className={`mt-3 text-[13px] leading-relaxed ${dark ? "text-cream/55" : "text-ink/70"}`}>
         Sachi baat: alerts bhejna abhi live nahi hai — abhi sirf aap ki subscription save
         hoti hai. Jab system chalu hoga, tab hi pehla message aayega. Kabhi bhi{" "}
         <a href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/alerts#band-karein`} className="font-bold underline">

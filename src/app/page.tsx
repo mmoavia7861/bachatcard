@@ -33,7 +33,7 @@ function SectionHead({
           {title}
         </h2>
       </div>
-      {urdu && <p className="max-w-xs text-[15px] leading-relaxed text-ink/60">{urdu}</p>}
+      {urdu && <p className="max-w-xs text-[15px] leading-relaxed text-ink/70">{urdu}</p>}
     </div>
   );
 }
@@ -64,19 +64,19 @@ export default function Home() {
           <dl className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-sage px-4 sm:px-6 lg:grid-cols-4 lg:px-8">
             <div className="px-4 py-5 text-center sm:py-6">
               <dd data-count="25" className="font-display text-3xl font-black text-pine sm:text-4xl">25</dd>
-              <dt className="mt-1 text-[12px] font-bold uppercase tracking-[0.14em] text-ink/50">Banks covered</dt>
+              <dt className="mt-1 text-[12px] font-bold uppercase tracking-[0.14em] text-ink/70">Banks covered</dt>
             </div>
             <div className="px-4 py-5 text-center sm:py-6">
               <dd data-count="474" data-format="comma" className="font-display text-3xl font-black text-pine sm:text-4xl">474</dd>
-              <dt className="mt-1 text-[12px] font-bold uppercase tracking-[0.14em] text-ink/50">Restaurants &amp; jaghein</dt>
+              <dt className="mt-1 text-[12px] font-bold uppercase tracking-[0.14em] text-ink/70">Restaurants &amp; jaghein</dt>
             </div>
             <div className="px-4 py-5 text-center sm:py-6">
               <dd data-count="20" className="font-display text-3xl font-black text-pine sm:text-4xl">20</dd>
-              <dt className="mt-1 text-[12px] font-bold uppercase tracking-[0.14em] text-ink/50">Cities, pura Pakistan</dt>
+              <dt className="mt-1 text-[12px] font-bold uppercase tracking-[0.14em] text-ink/70">Cities, pura Pakistan</dt>
             </div>
             <div className="px-4 py-5 text-center sm:py-6">
               <dd className="font-display text-3xl font-black text-pine sm:text-4xl">797</dd>
-              <dt className="mt-1 text-[12px] font-bold uppercase tracking-[0.14em] text-ink/50">Verified deals listed</dt>
+              <dt className="mt-1 text-[12px] font-bold uppercase tracking-[0.14em] text-ink/70">Verified deals listed</dt>
             </div>
           </dl>
         </section>
@@ -146,7 +146,7 @@ export default function Home() {
               name="q"
               type="search"
               placeholder="Restaurant, bank ya city likhein…"
-              className="min-w-0 flex-1 bg-transparent text-[15px] font-medium text-ink outline-none placeholder:text-ink/40"
+              className="min-w-0 flex-1 bg-transparent text-[15px] font-medium text-ink outline-none placeholder:text-ink/70"
             />
             <button
               type="submit"
@@ -155,7 +155,7 @@ export default function Home() {
               Dhoondein
             </button>
           </form>
-          <div data-reveal className="mb-8 flex flex-wrap gap-2" role="list" aria-label="Categories">
+          <nav data-reveal className="mb-8 flex flex-wrap gap-2" aria-label="Categories">
             <Link
               href="/deals"
               className="rounded-full bg-pine px-4.5 py-2.5 text-sm font-bold text-cream"
@@ -171,7 +171,7 @@ export default function Home() {
                 {c.name}
               </Link>
             ))}
-          </div>
+          </nav>
           <div data-deals-grid className="grid gap-5 lg:grid-cols-2">
             {deals.map((d) => (
               <DealCard key={d.merchant} deal={d} />
@@ -287,7 +287,7 @@ export default function Home() {
               <br />
               <span className="text-emerald">Phir bas bachat.</span>
             </h2>
-            <p className="max-w-sm text-[16px] leading-relaxed text-ink/60">
+            <p className="max-w-sm text-[16px] leading-relaxed text-ink/70">
               Koi card number nahi, koi account link nahi. Sirf batayein konsay bank ke cards hain —
               har deal tartib se lag jayegi, sab se zyada bachat wali sab se oopar.
             </p>
@@ -302,7 +302,7 @@ export default function Home() {
                 <br />
                 chunein
               </h3>
-              <p className="mt-3 leading-relaxed text-ink/60">
+              <p className="mt-3 leading-relaxed text-ink/70">
                 25 banks aur wallets Pakistan bhar se. Jo cards jeb mein hain, wohi select karein.
               </p>
               <div className="mt-6 flex flex-wrap gap-2" aria-hidden="true">
@@ -367,7 +367,7 @@ export default function Home() {
                 Counter par BachatCard bata dega konsa card bill sab se zyada kaatega.
               </p>
               <div className="mt-8 rounded-3xl bg-white/[0.07] p-5" aria-hidden="true">
-                <p className="text-[11px] font-black uppercase tracking-[0.18em] text-cream/50">
+                <p className="text-[11px] font-black uppercase tracking-[0.18em] text-cream/65">
                   Bill — Kababjees
                 </p>
                 <p className="mt-1 text-sm font-semibold text-cream/60 line-through">Rs. 3,890</p>
@@ -401,7 +401,7 @@ export default function Home() {
                     <span className="font-display text-2xl font-bold text-ink transition group-hover:text-emerald">
                       {c.name}
                     </span>
-                    <span className="flex items-center gap-2 text-sm font-semibold text-ink/55">
+                    <span className="flex items-center gap-2 text-sm font-semibold text-ink/70">
                       {offersInCity(c.slug).length} deals is sheher mein
                       <ArrowRight size={16} className="text-gold-deep transition group-hover:translate-x-1" aria-hidden="true" />
                     </span>

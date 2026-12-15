@@ -95,7 +95,7 @@ export default function PrivacyPage() {
           crumbs={[{ label: "Home", href: "/" }, { label: "Privacy Policy" }]}
         />
         <article className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:py-16">
-          <p data-reveal className="text-sm font-semibold text-ink/55">
+          <p data-reveal className="text-sm font-semibold text-ink/70">
             Aakhri update: 15 Dec 2026
           </p>
           {sections.map(([heading, paras]) => (

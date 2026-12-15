@@ -41,7 +41,7 @@ export default function DealsPage() {
         <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
           <Suspense
             fallback={
-              <p className="py-10 text-center font-semibold text-ink/55">Deals load ho rahi hain…</p>
+              <p className="py-10 text-center font-semibold text-ink/70">Deals load ho rahi hain…</p>
             }
           >
             <DealsExplorer />

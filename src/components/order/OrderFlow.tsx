@@ -40,8 +40,8 @@ type PlacedOrder = {
 };
 
 const inputClass =
-  "w-full rounded-xl border border-sage bg-cream px-4 py-3 text-[15px] font-medium text-ink outline-none transition placeholder:text-ink/40 focus:border-emerald";
-const labelClass = "mb-1.5 block text-[12px] font-black uppercase tracking-wide text-ink/45";
+  "w-full rounded-xl border border-sage bg-cream px-4 py-3 text-[15px] font-medium text-ink outline-none transition placeholder:text-ink/70 focus:border-emerald";
+const labelClass = "mb-1.5 block text-[12px] font-black uppercase tracking-wide text-ink/70";
 
 function QtyControl({
   qty,
@@ -338,7 +338,7 @@ export default function OrderFlow({
                     <div className="min-w-0 flex-1">
                       <p className="font-bold text-ink">{item.name}</p>
                       {item.desc && (
-                        <p className="mt-0.5 text-sm leading-relaxed text-ink/55">{item.desc}</p>
+                        <p className="mt-0.5 text-sm leading-relaxed text-ink/70">{item.desc}</p>
                       )}
                       <p className="mt-1 font-black text-emerald">{fmtRs(item.price)}</p>
                     </div>
@@ -372,7 +372,7 @@ export default function OrderFlow({
             </h2>
 
             {lines.length === 0 ? (
-              <p className="mt-4 rounded-2xl bg-cream px-4 py-5 text-center font-semibold text-ink/55">
+              <p className="mt-4 rounded-2xl bg-cream px-4 py-5 text-center font-semibold text-ink/70">
                 Abhi kuch select nahi kiya — menu se apni pasand shamil karein.
               </p>
             ) : (
@@ -383,7 +383,7 @@ export default function OrderFlow({
                     <li key={l.item.name} className="flex items-center gap-3">
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-[15px] font-bold text-ink">{l.item.name}</p>
-                        <p className="text-sm text-ink/50">{fmtRs(l.item.price)} fi item</p>
+                        <p className="text-sm text-ink/70">{fmtRs(l.item.price)} fi item</p>
                       </div>
                       <QtyControl
                         small
@@ -406,7 +406,7 @@ export default function OrderFlow({
             {/* discount */}
             <div className="mt-5 rounded-2xl bg-mint/60 px-4 py-4">
               {!ready ? (
-                <p className="text-sm font-semibold text-ink/60">Aap ke cards load ho rahe hain…</p>
+                <p className="text-sm font-semibold text-ink/70">Aap ke cards load ho rahe hain…</p>
               ) : offer ? (
                 <>
                   <p className="flex items-center gap-1.5 text-[12px] font-black uppercase tracking-wide text-emerald">
@@ -416,7 +416,7 @@ export default function OrderFlow({
                   <p className="mt-1.5 font-display text-lg font-black leading-snug text-ink">
                     {offer.discount}% off — {offer.bankName} {offer.cardName}
                   </p>
-                  <p className="mt-1 text-sm leading-relaxed text-ink/60">
+                  <p className="mt-1 text-sm leading-relaxed text-ink/70">
                     {offer.cap
                       ? `Cap ${fmtRs(offer.cap)} per bill${capHit ? " — cap lag gaya hai, is se zyada bachat nahi hogi" : ""}.`
                       : "Cap bank ne nahi diya — bank se confirm karein."}{" "}
@@ -466,7 +466,7 @@ export default function OrderFlow({
                 <dt>Total</dt>
                 <dd>{fmtRs(total)}</dd>
               </div>
-              <p className="text-[13px] leading-relaxed text-ink/50">
+              <p className="text-[13px] leading-relaxed text-ink/70">
                 Delivery charges shamil nahi — restaurant confirmation par bataye ga. {menuNote}
               </p>
             </dl>
@@ -525,17 +525,17 @@ export default function OrderFlow({
                     <Banknote size={19} className="shrink-0 text-emerald" aria-hidden="true" />
                     <span className="font-bold text-ink">
                       Cash on Delivery (COD)
-                      <span className="block text-sm font-semibold text-ink/55">
+                      <span className="block text-sm font-semibold text-ink/70">
                         Paise khana milne par dein
                       </span>
                     </span>
                   </label>
                   <label className="flex cursor-not-allowed items-center gap-3 rounded-xl border border-sage bg-cream px-4 py-3 opacity-60">
                     <input type="radio" name="payment" value="card" disabled />
-                    <CreditCard size={19} className="shrink-0 text-ink/50" aria-hidden="true" />
-                    <span className="font-bold text-ink/60">
+                    <CreditCard size={19} className="shrink-0 text-ink/70" aria-hidden="true" />
+                    <span className="font-bold text-ink/70">
                       Card / online payment
-                      <span className="block text-sm font-semibold text-ink/45">Jald aa raha hai</span>
+                      <span className="block text-sm font-semibold text-ink/70">Jald aa raha hai</span>
                     </span>
                   </label>
                 </div>
@@ -563,7 +563,7 @@ export default function OrderFlow({
                   ? "Pehle kuch select karein"
                   : `Order request bhejein — ${fmtRs(total)}`}
             </button>
-            <p className="mt-3 text-center text-[13px] leading-relaxed text-ink/55">
+            <p className="mt-3 text-center text-[13px] leading-relaxed text-ink/70">
               Ye order request hai; restaurant se confirmation ke baad hi pakka hoga. BachatCard
               abhi delivery network nahi chalata.
             </p>
@@ -575,7 +575,7 @@ export default function OrderFlow({
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-sage bg-cream/95 px-4 py-3 backdrop-blur-md lg:hidden">
         <div className="mx-auto flex max-w-7xl items-center gap-3">
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-bold text-ink/60">
+            <p className="truncate text-sm font-bold text-ink/70">
               {itemCount === 0
                 ? "Cart khaali hai"
                 : `${itemCount} ${itemCount === 1 ? "item" : "items"}${discountAmount > 0 ? ` • bachat ${fmtRs(discountAmount)}` : ""}`}
@@ -587,7 +587,7 @@ export default function OrderFlow({
             aria-disabled={lines.length === 0}
             className={`shrink-0 rounded-full px-6 py-3.5 font-black transition ${
               lines.length === 0
-                ? "pointer-events-none bg-sage text-ink/45"
+                ? "pointer-events-none bg-sage text-ink/70"
                 : "bg-gold text-[#3a2a00] shadow-lg shadow-gold/30"
             }`}
           >

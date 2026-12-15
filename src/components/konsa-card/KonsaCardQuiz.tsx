@@ -229,7 +229,7 @@ export default function KonsaCardQuiz({
                     <Check size={16} className="shrink-0 text-emerald" aria-hidden="true" />
                   )}
                 </span>
-                <span className="mt-0.5 block text-[13px] font-medium leading-snug text-ink/55">
+                <span className="mt-0.5 block text-[13px] font-medium leading-snug text-ink/70">
                   {option.hint}
                 </span>
               </button>
@@ -242,7 +242,7 @@ export default function KonsaCardQuiz({
           <label htmlFor="quiz-city" className="font-display text-2xl font-black text-ink">
             2. Aap ka sheher konsa hai?
           </label>
-          <p className="mt-1 text-sm font-medium text-ink/55">
+          <p className="mt-1 text-sm font-medium text-ink/70">
             Deals usi sheher aur pura-Pakistan (online) wali ginain ge.
             {savedCity && city === savedCity ? " Aap ka save kiya sheher pehle se select hai." : ""}
           </p>
@@ -287,7 +287,7 @@ export default function KonsaCardQuiz({
                     <Check size={16} className="shrink-0 text-emerald" aria-hidden="true" />
                   )}
                 </span>
-                <span className="mt-0.5 block text-[13px] font-medium leading-snug text-ink/55">
+                <span className="mt-0.5 block text-[13px] font-medium leading-snug text-ink/70">
                   {option.hint}
                 </span>
               </button>
@@ -321,13 +321,13 @@ export default function KonsaCardQuiz({
                     <Check size={16} className="shrink-0 text-emerald" aria-hidden="true" />
                   )}
                 </span>
-                <span className="mt-0.5 block text-[13px] font-medium leading-snug text-ink/55">
+                <span className="mt-0.5 block text-[13px] font-medium leading-snug text-ink/70">
                   {option.hint}
                 </span>
               </button>
             ))}
           </div>
-          <p className="mt-2.5 text-[13px] font-medium text-ink/50">
+          <p className="mt-2.5 text-[13px] font-medium text-ink/70">
             Islamic ya Conventional chunein to Easypaisa/JazzCash jaisay wallets ginati se bahar ho
             jate hain — woh bank nahi hain.
           </p>
@@ -341,7 +341,7 @@ export default function KonsaCardQuiz({
           <Sparkles size={19} aria-hidden="true" />
           Mere liye card dhoondein
         </button>
-        <p className="mt-3 flex items-start gap-2 text-sm font-medium leading-relaxed text-ink/55">
+        <p className="mt-3 flex items-start gap-2 text-sm font-medium leading-relaxed text-ink/70">
           <Info size={16} className="mt-0.5 shrink-0 text-gold-deep" aria-hidden="true" />
           Card ki fees aur eligibility bank se confirm karein — hum sirf deals ka data dikhate
           hain. Koi card number nahi maanga jata.
@@ -362,7 +362,7 @@ export default function KonsaCardQuiz({
                 <p className="font-display text-2xl font-bold text-ink">
                   Is pasand par koi deal listed nahi mili
                 </p>
-                <p className="mx-auto mt-2 max-w-lg leading-relaxed text-ink/60">
+                <p className="mx-auto mt-2 max-w-lg leading-relaxed text-ink/70">
                   {CATEGORY_PHRASE[submitted.category]}
                   {submittedCityName ? ` ${submittedCityName} mein` : ""}
                   {submitted.cardType !== "dono" ? ` ${submitted.cardType} cards par` : ""}
