@@ -208,7 +208,7 @@ export default function HeroShowcase() {
           </h1>
           <p data-hero className="mx-auto mt-5 max-w-2xl text-[16px] leading-relaxed text-ink/65 sm:text-lg">
             Pakistan ke <strong className="text-ink">25 banks aur wallets</strong> ke card discounts,{" "}
-            <strong className="text-ink">474 jaghon</strong> par,{" "}
+            <strong className="text-ink">666 jaghon</strong> par,{" "}
             <strong className="text-ink">20 cities</strong> mein. Apne cards select karein — hum
             batayein ge kahan kitni bachat hogi, aur konsa card sab se best hai.
           </p>
@@ -262,7 +262,7 @@ export default function HeroShowcase() {
               className="floaty absolute bottom-4 left-[3%] z-20 rotate-3 rounded-full bg-cream px-4 py-2 text-[12px] font-black tracking-wide text-pine shadow-lg sm:bottom-auto sm:left-[20%] sm:top-16"
               style={{ animationDelay: "1.1s" }}
             >
-              474 JAGHEIN
+              666 JAGHEIN
             </span>
             <span
               data-sticker

@@ -8,7 +8,7 @@ import { PageHero, SiteFooter, SiteHeader } from "@/components/SiteChrome";
 export const metadata: Metadata = pageMetadata({
   title: "Hamare Baare Mein — BachatCard.pk Kya Hai?",
   description:
-    "BachatCard.pk Pakistan ke 25 banks aur wallets ki card deals aik jagah jama karta hai — 474 jaghein, 20 cities, har deal cap aur last-checked date ke saath. 100% free, koi card number nahi.",
+    "BachatCard.pk Pakistan ke 25 banks aur wallets ki card deals aik jagah jama karta hai — 666 jaghein, 20 cities, har deal cap aur last-checked date ke saath. 100% free, koi card number nahi.",
   path: "/about",
 });
 
@@ -32,7 +32,7 @@ export default function AboutPage() {
           <div data-reveal className="grid grid-cols-3 gap-3 text-center">
             {[
               ["25", "Banks covered"],
-              ["474", "Restaurants & jaghein"],
+              ["666", "Restaurants & jaghein"],
               ["30+", "Cities, pura Pakistan"],
             ].map(([n, label]) => (
               <div key={label} className="rounded-3xl border border-sage bg-paper px-3 py-6">
@@ -108,7 +108,7 @@ export default function AboutPage() {
           </section>
         </article>
         <FaqSection faqs={[
-          { q: "BachatCard.pk kya hai?", a: "BachatCard.pk Pakistan ke 25 banks aur wallets ke card discounts aik hi jagah dikhata hai — 797 verified deals, 474 jaghein, 20 cities (14 Dec 2026 tak). Har deal par discount, cap, valid din, expiry (jahan bank ne di ho) aur last-checked date likhi hoti hai. Ye 100% free hai aur koi card number nahi manga jata." },
+          { q: "BachatCard.pk kya hai?", a: "BachatCard.pk Pakistan ke 25 banks aur wallets ke card discounts aik hi jagah dikhata hai — 1202 verified deals, 666 jaghein, 20 cities (16 Dec 2026 tak). Har deal par discount, cap, valid din, expiry (jahan bank ne di ho) aur last-checked date likhi hoti hai. Ye 100% free hai aur koi card number nahi manga jata." },
           { q: "BachatCard ka data kahan se aata hai?", a: "Deals banks ki official websites aur official deals portals se li jati hain; NayaPay ki deals us ki official social media se, har deal par source likha hai. Jo maloomat bank ne nahi di (cap ya expiry), wo invent nahi ki jati — wahan 'bank se confirm karein' likha hota hai." },
           { q: "Kya BachatCard kisi bank se affiliated hai?", a: "Nahi. BachatCard kisi bank ya merchant se affiliated nahi hai. Discounts banks aur merchants ki offers par munhasir hain aur badal sakti hain." },
         ]} heading="BachatCard ke baare mein aam sawal" />

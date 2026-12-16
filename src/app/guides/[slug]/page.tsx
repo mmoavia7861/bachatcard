@@ -136,7 +136,7 @@ export default async function GuidePage({
               Ab apni bachat ginain
             </h2>
             <p className="mx-auto mt-2 max-w-md font-medium text-[#3a2a00]/70">
-              25 banks aur wallets, 474 jaghein, 20 cities — har deal cap aur last-checked date ke saath.
+              25 banks aur wallets, 666 jaghein, 20 cities — har deal cap aur last-checked date ke saath.
             </p>
             <Link
               href="/deals"

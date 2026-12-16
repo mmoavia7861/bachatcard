@@ -4,7 +4,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
 const BASE = "https://bachatcard.pk";
-const LASTMOD = "2026-12-15";
+const LASTMOD = "2026-12-16";
 const data = readFileSync(new URL("../src/lib/data.ts", import.meta.url), "utf8");
 const guidesSrc = readFileSync(new URL("../src/lib/guides.ts", import.meta.url), "utf8");
 const menusSrc = readFileSync(new URL("../src/lib/menus.ts", import.meta.url), "utf8");

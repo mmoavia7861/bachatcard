@@ -32,7 +32,7 @@ await page.fill("#admin-pw", "test1234");
 await page.fill("#admin-pw2", "test1234");
 await page.click('button[type="submit"]');
 await page.waitForSelector("text=Verified deals");
-console.log("dashboard OK:", await page.locator("text=797").first().textContent());
+console.log("dashboard OK:", await page.locator("text=1202").first().textContent());
 await page.screenshot({ path: "../admin-dashboard.png" });
 
 // Deals: add offer
