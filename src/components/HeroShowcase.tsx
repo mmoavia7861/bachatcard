@@ -10,8 +10,59 @@ import {
   Sparkles,
   Wallet,
 } from "lucide-react";
+import {
+  allOffers,
+  bestOfferForMerchant,
+  cardDisplayName,
+  formatRs,
+  merchantCitiesLabel,
+  offersByBank,
+  offersByMerchant,
+  SITE_STATS,
+  type OfferView,
+} from "@/lib/data";
+import { menus } from "@/lib/menus";
 
-/* Phone app screens — hamari apni UI, Roman Urdu, sample data */
+/* Phone app screens — hamari apni UI, Roman Urdu.
+   Deals ASAL verified data (src/lib/data.ts) se compute hoti hain —
+   weekly data update par hero khud badal jata hai, koi hardcoded
+   discount/bank/card nahi. Menu qeematein sample hain (menus.ts note). */
+const PREFERRED = [
+  "kababjees", "nandos", "cafe-aylanto", "p-f-changs-pakistan",
+  "california-pizza", "saltn-pepper-restaurant", "bar-b-q-tonight",
+  "chaaye-khana", "sumo", "howdy",
+];
+const byRank = (a: OfferView, b: OfferView) =>
+  b.discount - a.discount || (b.cap ?? 0) - (a.cap ?? 0);
+const preferredDeals = PREFERRED.map(
+  (slug) =>
+    offersByMerchant(slug).find((o) => o.card.name !== "Select Cards") ??
+    bestOfferForMerchant(slug),
+)
+  .filter((o): o is OfferView => Boolean(o))
+  .sort(byRank);
+const topDeals: OfferView[] = [];
+for (const o of [...preferredDeals, ...allOffers().filter((x) => x.category.slug === "khana")]) {
+  if (!topDeals.some((t) => t.merchantSlug === o.merchantSlug)) topDeals.push(o);
+  if (topDeals.length === 3) break;
+}
+const anchor = bestOfferForMerchant("kababjees") ?? topDeals[0];
+const anchorOffers = offersByMerchant(anchor.merchantSlug).slice(0, 3);
+const BILL = 3890;
+const payFor = (o: OfferView) =>
+  BILL - Math.min(Math.round((BILL * o.discount) / 100), o.cap ?? Number.POSITIVE_INFINITY);
+const anchorPay = payFor(anchor);
+const anchorSaved = BILL - anchorPay;
+const maxDiscount = Math.max(...allOffers().map((o) => o.discount));
+const hblBest = offersByBank("hbl")[0];
+const TONES = ["bg-gold text-[#3a2a00]", "bg-emerald text-white", "bg-pine text-gold"];
+const shortCard = (o: OfferView) =>
+  cardDisplayName(o.card, o.bank)
+    .replace("Bank Alfalah Premier Visa Infinite Debit Card", "Alfalah Premier")
+    .replace("Mastercard World Credit Card", "Mastercard World")
+    .replace(" Visa Infinite Debit Card", " Visa Infinite")
+    .replace(" Visa Signature Debit Card", " Visa Signature")
+    .replace("Faysal Islami Priority World Debit Card", "Faysal Priority World");
 function ScreenDeals() {
   return (
     <div className="flex h-full flex-col bg-cream p-4">
@@ -27,11 +78,7 @@ function ScreenDeals() {
         Aap ke qareeb top deals
       </p>
       <div className="mt-2 space-y-2">
-        {[
-          ["Kababjees", "50% OFF", "Alfalah Premier", "bg-gold text-[#3a2a00]"],
-          ["Bar.B.Q Tonight", "40% OFF", "HBL World Elite", "bg-emerald text-white"],
-          ["Chaaye Khana", "35% OFF", "Meezan Visa Infinite", "bg-pine text-gold"],
-        ].map(([name, off, bank, tone]) => (
+        {topDeals.map((o, i) => { const name = o.merchant.name, off = `${o.discount}% OFF`, bank = shortCard(o), tone = TONES[i % TONES.length]; return (
           <div key={name} className="flex items-center gap-2.5 rounded-2xl border border-sage bg-paper p-2.5">
             <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl font-display text-[12px] font-black ${tone}`}>
               {off.split(" ")[0]}
@@ -44,13 +91,13 @@ function ScreenDeals() {
               {off}
             </span>
           </div>
-        ))}
+        ); })}
       </div>
       <div className="mt-auto flex items-center justify-between rounded-2xl bg-pine px-3.5 py-3 text-cream">
         <span className="flex items-center gap-2 text-[11px] font-bold">
-          <Wallet size={14} className="text-gold" aria-hidden="true" /> Mere cards: 3
+          <Wallet size={14} className="text-gold" aria-hidden="true" /> Mere cards
         </span>
-        <span className="text-[11px] font-black text-gold">164 deals</span>
+        <span className="text-[11px] font-black text-gold">{SITE_STATS.offers.toLocaleString("en-US")} deals</span>
       </div>
     </div>
   );
@@ -59,18 +106,13 @@ function ScreenDeals() {
 function ScreenMenu() {
   return (
     <div className="flex h-full flex-col bg-cream p-4">
-      <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-ink/70">Menu • Qeemat bachat ke saath</p>
-      <p className="font-display text-[19px] font-black leading-tight text-ink">Kababjees</p>
+      <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-ink/70">Sample menu • Qeemat bachat ke saath</p>
+      <p className="font-display text-[19px] font-black leading-tight text-ink">{anchor.merchant.name}</p>
       <p className="mt-1 inline-flex w-fit items-center gap-1 rounded-full bg-mint px-2 py-0.5 text-[10px] font-black text-emerald">
-        <BadgeCheck size={11} aria-hidden="true" /> Alfalah Premier par 50% OFF
+        <BadgeCheck size={11} aria-hidden="true" /> {shortCard(anchor)} par {anchor.discount}% OFF
       </p>
       <div className="mt-4 space-y-2.5">
-        {[
-          ["Chicken Malai Boti", "Rs. 1,450", "Rs. 725"],
-          ["Mutton Karahi (half)", "Rs. 2,890", "Rs. 1,445"],
-          ["Reshmi Kabab", "Rs. 980", "Rs. 490"],
-          ["Mint Margarita", "Rs. 420", "Rs. 210"],
-        ].map(([item, was, now]) => (
+        {(menus[anchor.merchantSlug] ?? []).slice(0, 4).map((m) => { const item = m.name, was = formatRs(m.price), now = formatRs(Math.round(m.price * (1 - anchor.discount / 100))); return (
           <div key={item} className="flex items-center justify-between rounded-2xl border border-sage bg-paper px-3 py-2.5">
             <span className="text-[12.5px] font-bold text-ink">{item}</span>
             <span className="text-right">
@@ -78,7 +120,7 @@ function ScreenMenu() {
               <span className="block font-display text-[14px] font-black leading-none text-emerald">{now}</span>
             </span>
           </div>
-        ))}
+        ); })}
       </div>
       <div className="mt-auto rounded-2xl bg-gold px-3.5 py-3 text-center text-[12.5px] font-black text-[#3a2a00]">
         Order karein — bachat qeemat mein shamil
@@ -92,7 +134,7 @@ function ScreenBill() {
     <div className="flex h-full flex-col bg-cream p-4">
       <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-ink/70">Bill check</p>
       <p className="font-display text-[19px] font-black leading-tight text-ink">
-        Bill <span className="text-emerald">Rs. 3,890</span>
+        Bill <span className="text-emerald">{formatRs(BILL)}</span>
       </p>
       <p className="mt-1 text-[11.5px] font-medium text-ink/70">Konsa card sab se zyada bachaye ga?</p>
       <div className="mt-4 space-y-2">
@@ -100,16 +142,13 @@ function ScreenBill() {
           <span className="absolute -top-2 right-3 rounded-full bg-gold px-2 py-0.5 text-[9px] font-black tracking-wide text-[#3a2a00]">
             BEST CARD
           </span>
-          <p className="text-[13px] font-black text-ink">Bank Alfalah Premier</p>
+          <p className="text-[13px] font-black text-ink">{shortCard(anchor)}</p>
           <p className="mt-0.5 flex items-baseline justify-between">
-            <span className="text-[11px] font-semibold text-ink/70">50% OFF • cap Rs. 25,000</span>
-            <span className="font-display text-[17px] font-black text-emerald">Rs. 1,945</span>
+            <span className="text-[11px] font-semibold text-ink/70">{anchor.discount}% OFF{anchor.cap ? ` • cap ${formatRs(anchor.cap)}` : ""}</span>
+            <span className="font-display text-[17px] font-black text-emerald">{formatRs(anchorPay)}</span>
           </p>
         </div>
-        {[
-          ["HBL World Elite", "40% OFF", "Rs. 2,334"],
-          ["Meezan Visa Infinite", "35% OFF", "Rs. 2,529"],
-        ].map(([card, off, pay]) => (
+        {anchorOffers.slice(1).map((o) => { const card = shortCard(o), off = `${o.discount}% OFF`, pay = formatRs(payFor(o)); return (
           <div key={card} className="rounded-2xl border border-sage bg-paper p-3 opacity-80">
             <p className="text-[13px] font-bold text-ink">{card}</p>
             <p className="mt-0.5 flex items-baseline justify-between">
@@ -117,7 +156,7 @@ function ScreenBill() {
               <span className="font-display text-[15px] font-black text-ink/70">{pay}</span>
             </p>
           </div>
-        ))}
+        ); })}
       </div>
       <p className="mt-auto text-center text-[10.5px] font-semibold text-ink/70">
         Cap aur din ki shart deal par saaf likhi hai
@@ -143,12 +182,12 @@ function ScreenSaved() {
         <Check size={32} strokeWidth={3.2} aria-hidden="true" />
       </span>
       <p className="mt-5 text-[11px] font-black uppercase tracking-[0.2em] text-gold">Bachat ho gayi</p>
-      <p className="mt-1 font-display text-[40px] font-black leading-none">Rs. 1,945</p>
+      <p className="mt-1 font-display text-[40px] font-black leading-none">{formatRs(anchorSaved)}</p>
       <p className="mt-2 max-w-[190px] text-[12px] leading-relaxed text-cream/70">
-        Kababjees par Alfalah Premier se — bill Rs. 3,890 se Rs. 1,945.
+        {anchor.merchant.name} par {shortCard(anchor)} se — bill {formatRs(BILL)} se {formatRs(anchorPay)}.
       </p>
       <div className="mt-auto w-full rounded-2xl bg-white/10 px-3.5 py-3 text-[11.5px] font-bold">
-        Is mahine ki kul bachat: <span className="text-gold">Rs. 6,320</span>
+        Kul verified deals: <span className="text-gold">{SITE_STATS.offers.toLocaleString("en-US")}</span>
       </div>
     </div>
   );
@@ -207,9 +246,9 @@ export default function HeroShowcase() {
             aik hi jagah.
           </h1>
           <p data-hero className="mx-auto mt-5 max-w-2xl text-[16px] leading-relaxed text-ink/65 sm:text-lg">
-            Pakistan ke <strong className="text-ink">25 banks aur wallets</strong> ke card discounts,{" "}
-            <strong className="text-ink">666 jaghon</strong> par,{" "}
-            <strong className="text-ink">20 cities</strong> mein. Apne cards select karein — hum
+            Pakistan ke <strong className="text-ink">{SITE_STATS.banks} banks aur wallets</strong> ke card discounts,{" "}
+            <strong className="text-ink">{SITE_STATS.places} jaghon</strong> par,{" "}
+            <strong className="text-ink">{SITE_STATS.cities} cities</strong> mein. Apne cards select karein — hum
             batayein ge kahan kitni bachat hogi, aur konsa card sab se best hai.
           </p>
           <div data-hero className="mt-6 flex flex-wrap items-center justify-center gap-3">
@@ -255,21 +294,21 @@ export default function HeroShowcase() {
               data-sticker
               className="floaty absolute left-[5%] top-5 z-20 -rotate-6 rounded-full bg-gold px-4 py-2 text-[12px] font-black tracking-wide text-[#3a2a00] shadow-lg sm:left-[14%]"
             >
-              25 BANKS
+              {SITE_STATS.banks} BANKS
             </span>
             <span
               data-sticker
               className="floaty absolute bottom-4 left-[3%] z-20 rotate-3 rounded-full bg-cream px-4 py-2 text-[12px] font-black tracking-wide text-pine shadow-lg sm:bottom-auto sm:left-[20%] sm:top-16"
               style={{ animationDelay: "1.1s" }}
             >
-              666 JAGHEIN
+              {SITE_STATS.places} JAGHEIN
             </span>
             <span
               data-sticker
               className="floaty absolute bottom-[16%] right-[5%] z-20 rotate-6 rounded-full bg-gold px-4 py-2 text-[12px] font-black tracking-wide text-[#3a2a00] shadow-lg sm:right-[13%]"
               style={{ animationDelay: "0.6s" }}
             >
-              50% TAK OFF
+              {maxDiscount}% TAK OFF
             </span>
 
             <RotatingBadge />
@@ -279,7 +318,7 @@ export default function HeroShowcase() {
               <div className="relative h-44 w-72">
                 <div className="absolute left-0 top-8 h-40 w-64 -rotate-[14deg] rounded-3xl bg-gradient-to-br from-[#1c2b22] to-[#0b1710] p-5 text-cream shadow-2xl">
                   <p className="font-display text-xl font-bold">HBL</p>
-                  <p className="mt-1 text-[10px] font-bold tracking-[0.18em] text-gold">WORLD ELITE • 40% OFF</p>
+                  <p className="mt-1 text-[10px] font-bold tracking-[0.18em] text-gold">{hblBest ? `${hblBest.discount}% TAK OFF` : "CARD DEALS"}</p>
                   <p className="mt-12 font-mono text-xs tracking-widest text-cream/70">•••• •••• •••• 2026</p>
                 </div>
                 <div className="absolute left-10 top-0 h-40 w-64 rotate-[7deg] rounded-3xl bg-gradient-to-br from-leaf to-emerald p-5 text-cream shadow-2xl">
@@ -346,9 +385,9 @@ export default function HeroShowcase() {
                 <MapPin size={12} aria-hidden="true" /> Deal qareeb hai
               </p>
               <p className="mt-1 font-display text-[17px] font-black leading-tight text-ink">
-                Kababjees — 50% OFF
+                {anchor.merchant.name} — {anchor.discount}% OFF
               </p>
-              <p className="mt-0.5 text-[11.5px] font-medium text-ink/70">Sirf 173 m door • Alfalah Premier</p>
+              <p className="mt-0.5 text-[11.5px] font-medium text-ink/70">{merchantCitiesLabel(anchor.merchant)} • {shortCard(anchor)}</p>
             </div>
             <div
               data-notif="2"
@@ -358,9 +397,9 @@ export default function HeroShowcase() {
                 <CreditCard size={12} aria-hidden="true" /> Best card mil gaya
               </p>
               <p className="mt-1 font-display text-[17px] font-black leading-tight text-ink">
-                Rs. 3,890 → Rs. 1,945
+                {formatRs(BILL)} → {formatRs(anchorPay)}
               </p>
-              <p className="mt-0.5 text-[11.5px] font-medium text-ink/70">Alfalah Premier • −50% is bill par</p>
+              <p className="mt-0.5 text-[11.5px] font-medium text-ink/70">{shortCard(anchor)} • −{anchor.discount}% is bill par</p>
             </div>
             <div
               data-notif="3"
@@ -370,9 +409,9 @@ export default function HeroShowcase() {
                 <Sparkles size={12} aria-hidden="true" /> Bachat pakki
               </p>
               <p className="mt-1 font-display text-[17px] font-black leading-tight text-[#3a2a00]">
-                Rs. 1,945 bachat ✓
+                {formatRs(anchorSaved)} bachat ✓
               </p>
-              <p className="mt-0.5 text-[11.5px] font-semibold text-[#3a2a00]/70">Is mahine kul Rs. 6,320</p>
+              <p className="mt-0.5 text-[11.5px] font-semibold text-[#3a2a00]/70">{SITE_STATS.offers.toLocaleString("en-US")} verified deals</p>
             </div>
 
             <p
