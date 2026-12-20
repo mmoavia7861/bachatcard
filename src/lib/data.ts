@@ -1356,7 +1356,7 @@ const offerTuples: OfferTuple[] = [
   ["english-tea-house", "js-bank", "js-bank-mastercard-world-debit-card", 30, 3000, "Every Monday to Sunday", null, "Official JS Bank deals portal (jsb-web.peekaboo.guru, titled JS Bank Deals and Discounts); max 3 transactions per card per merchant/month, 4th onward charged to customer; expiry not stated on portal page."],
   ["nisa-sultan", "mcb", "mcb-visa-platinum-credit-card", 30, 3000, "Everyday", null, "40% Everyday tier bhi listed hai (card tafseel portal par nahi thi). Mahine mein max 5 discounted transactions. Expiry exact date nahi di gayi."],
   ["8oz-pakistan", "meezan-bank", "meezan-bank-mastercard-world-debit-card", 30, 3000, "Monday to Friday", null, "One discounted transaction per day."],
-  ["daraz", "soneri-bank", "soneri-bank-soneri-visa-debit-card", 30, 3000, "Everyday", "2026-12-20", "Daraz 12.12 Sale: up to 30% off, max PKR 3,000, valid 11 Dec 2026 8pm to 20 Dec 2026. Official post 2026-12-12."],
+  ["daraz", "soneri-bank", "soneri-bank-soneri-visa-debit-card", 30, 3000, "Everyday", "2026-12-20", "Daraz 12.12 Sale: up to 30% off, max PKR 3,000, valid 11 Dec 2026 8pm through 20 Dec 2026. Official post 2026-12-12. Re-checked 20 Dec 2026 on Soneri Bank's official Facebook: no extension announced, so 20 Dec 2026 is the last valid day."],
   ["aztec-chocolate", "allied-bank", "allied-bank-select-cards", 30, 2000, "Bank se confirm karein", null, "Exact eligible card bank se confirm karein. 2 branches. Per transaction cap."],
   ["socials-by-ys", "allied-bank", "allied-bank-select-cards", 30, 2000, "Bank se confirm karein", null, "Exact eligible card bank se confirm karein. Per transaction cap."],
   ["fresh-basket", "bank-al-habib", "bank-al-habib-al-habib-visa-signature-debit-card", 30, 2000, "Bank se confirm karein", "2027-02-28", "Signature Debit Card section; POS only; max 4 transactions/month."],
@@ -2202,7 +2202,12 @@ export const offers: Offer[] = offerTuples.map(
     cap,
     days,
     expiry,
-    lastChecked: i >= 797 ? "2026-12-16" : "2026-12-14",
+    lastChecked:
+      merchantSlug === "daraz" && bankSlug === "soneri-bank"
+        ? "2026-12-20"
+        : i >= 797
+          ? "2026-12-16"
+          : "2026-12-14",
     note: note.startsWith("NayaPay ki official social") ? note : note ? `${SOURCE_NOTE}. ${note}` : SOURCE_NOTE,
   })
 );
