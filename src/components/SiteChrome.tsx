@@ -117,7 +117,7 @@ export function SiteFooter() {
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-5 text-sm text-cream/65 sm:px-6 lg:px-8">
           <p>© 2026 BachatCard.pk — Pakistan mein banaya gaya. Website: <a href="https://moaviaseo.com/" className="transition hover:text-gold">Moavia Hassan</a></p>
-          <p>Har deal check ki hui • Koi card number nahi • 100% free</p>
+          <p>Har deal check ki hui • Koi card number nahi • 100% free • <a href="https://toolscresta.com/" className="transition hover:text-gold">Free online tools — ToolsCresta</a></p>
         </div>
       </div>
     </footer>
