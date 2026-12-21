@@ -14,7 +14,7 @@ import {
   offerToDeal,
 } from "@/lib/data";
 
-// Data client bundle se aata hai — server se 1202 offers props mein bhejne
+// Data client bundle se aata hai — server se 1226 offers props mein bhejne
 // se page bohat bhari ho jata tha.
 const offers = allOffers();
 const PAGE_SIZE = 24;

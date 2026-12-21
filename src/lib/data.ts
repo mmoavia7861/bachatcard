@@ -14,10 +14,10 @@
 
 export const SITE_STATS = {
   banks: 25,
-  places: "666",
+  places: "669",
   cities: "20",
-  offers: 1202,
-  updated: "16 Dec 2026",
+  offers: 1226,
+  updated: "21 Dec 2026",
 } as const;
 
 export const SOURCE_NOTE = "Bank ki official website se check ki gayi";
@@ -836,6 +836,9 @@ export const merchants: Merchant[] = [
   { slug: "zavery-pops", name: "Zavery Pops", categorySlug: "khana", blurb: "Zavery Pops par bank card discounts — discount, cap, din aur expiry har deal ke saath saaf likhi hai.", cities: ["karachi"] },
   { slug: "zero-degree", name: "Zero Degree", categorySlug: "khana", blurb: "Zero Degree par bank card discounts — discount, cap, din aur expiry har deal ke saath saaf likhi hai.", cities: ["lahore"] },
   { slug: "ziafat-restaurant", name: "Ziafat Restaurant", categorySlug: "khana", blurb: "Ziafat Restaurant par bank card discounts — discount, cap, din aur expiry har deal ke saath saaf likhi hai.", cities: ["lahore"] },
+  { slug: "joyland", name: "Joyland", categorySlug: "entertainment", blurb: "Joyland par card deals — discount aur shartein har offer ke saath saaf likhi hain.", cities: ["*"] },
+  { slug: "janan-de-cafe", name: "Janan De Café", categorySlug: "khana", blurb: "Janan De Café par bank card discounts — discount, cap, din aur expiry har deal ke saath saaf likhi hai.", cities: ["bahawalpur"] },
+  { slug: "brula-by-janan", name: "Brula by Janan", categorySlug: "khana", blurb: "Brula by Janan par bank card discounts — discount, cap, din aur expiry har deal ke saath saaf likhi hai.", cities: ["bahawalpur"] },
 ];
 
 /* ------------------------------ cards ------------------------------ */
@@ -979,6 +982,7 @@ export const cards: BankCard[] = [
   { slug: "standard-chartered-mastercard-world-credit-card", bankSlug: "standard-chartered", name: "Mastercard World Credit Card", type: "Credit" },
   { slug: "ubl-ubl-visa-infinite-debit-card-ubl-mastercard-signature-debit-card", bankSlug: "ubl", name: "UBL Visa Infinite Debit Card / UBL Mastercard Signature Debit Card", type: "Debit" },
   { slug: "ubl-ubl-visa-infinite-debit-card-ubl-mastercard-signature-debit-card-ubl-visa-platinum-credit-card", bankSlug: "ubl", name: "UBL Visa Infinite Debit Card / UBL Mastercard Signature Debit Card / UBL Visa Platinum Credit Card", type: "Credit" },
+  { slug: "jazzcash-raast-qr", bankSlug: "jazzcash", name: "JazzCash Raast QR", type: "Debit" },
 ];
 
 /* ------------------------------ offers ----------------------------- */
@@ -1356,7 +1360,6 @@ const offerTuples: OfferTuple[] = [
   ["english-tea-house", "js-bank", "js-bank-mastercard-world-debit-card", 30, 3000, "Every Monday to Sunday", null, "Official JS Bank deals portal (jsb-web.peekaboo.guru, titled JS Bank Deals and Discounts); max 3 transactions per card per merchant/month, 4th onward charged to customer; expiry not stated on portal page."],
   ["nisa-sultan", "mcb", "mcb-visa-platinum-credit-card", 30, 3000, "Everyday", null, "40% Everyday tier bhi listed hai (card tafseel portal par nahi thi). Mahine mein max 5 discounted transactions. Expiry exact date nahi di gayi."],
   ["8oz-pakistan", "meezan-bank", "meezan-bank-mastercard-world-debit-card", 30, 3000, "Monday to Friday", null, "One discounted transaction per day."],
-  ["daraz", "soneri-bank", "soneri-bank-soneri-visa-debit-card", 30, 3000, "Everyday", "2026-12-20", "Daraz 12.12 Sale: up to 30% off, max PKR 3,000, valid 11 Dec 2026 8pm through 20 Dec 2026. Official post 2026-12-12. Re-checked 20 Dec 2026 on Soneri Bank's official Facebook: no extension announced, so 20 Dec 2026 is the last valid day."],
   ["aztec-chocolate", "allied-bank", "allied-bank-select-cards", 30, 2000, "Bank se confirm karein", null, "Exact eligible card bank se confirm karein. 2 branches. Per transaction cap."],
   ["socials-by-ys", "allied-bank", "allied-bank-select-cards", 30, 2000, "Bank se confirm karein", null, "Exact eligible card bank se confirm karein. Per transaction cap."],
   ["fresh-basket", "bank-al-habib", "bank-al-habib-al-habib-visa-signature-debit-card", 30, 2000, "Bank se confirm karein", "2027-02-28", "Signature Debit Card section; POS only; max 4 transactions/month."],
@@ -2190,6 +2193,31 @@ const offerTuples: OfferTuple[] = [
   ["switch-coffee-company", "sadapay", "sadapay-sadapay-mastercard", 25, 2500, "Bank se confirm karein", null, "SadaPay official Instagram @sadapay (2026-10-12 aur 2026-11-18 posts): entire menu par flat 25% off, cap Rs. 2,500, sirf Islamabad. Days/expiry nahi diye — Bank se confirm karein."],
   ["fryitt", "sadapay", "sadapay-sadapay-card", 20, null, "Bank se confirm karein", null, "SadaPay official Instagram @sadapay post 2026-12-12: flat 20% off (video mein Monday-Saturday featured items; exact eligible days caption mein nahi diye). Cap/expiry nahi diye — Bank se confirm karein. Karachi deals hashtag ke mutabiq Karachi."],
   ["chai-chatt", "sadapay", "sadapay-sadapay-card", 20, null, "Bank se confirm karein", null, "SadaPay official Instagram @sadapay post 2026-11-30: Chai Chatt par 20% off SadaPay se pay karne par, Karachi. Cap/days/expiry caption mein nahi diye — Bank se confirm karein."],
+  ["united-king", "al-baraka", "al-baraka-al-baraka-paypak-debit-card", 50, null, "Bank se confirm karein", "2026-12-31", "Baraka Deals: 50% off 12-31 Dec 2026, Karachi. Cap post mein nahi diya — bank se confirm karein. Al Baraka ki official Facebook post 2026-12-17."],
+  ["kababjees-fried-chicken", "al-baraka", "al-baraka-al-baraka-paypak-debit-card", 50, null, "Bank se confirm karein", "2026-12-31", "Baraka Deals: 50% off 10-31 Dec 2026, nationwide. Cap post mein nahi diya — bank se confirm karein. Al Baraka ki official Facebook post 2026-12-20."],
+  ["kababjees-bakers", "al-baraka", "al-baraka-al-baraka-paypak-debit-card", 50, null, "Bank se confirm karein", "2026-12-31", "Baraka Deals: 50% off 10-31 Dec 2026, Karachi, Hyderabad, Lahore, Faisalabad, Kamra, Rawalpindi. Cap post mein nahi diya — bank se confirm karein. Al Baraka ki official Facebook post 2026-12-19."],
+  ["kababjees", "al-baraka", "al-baraka-al-baraka-paypak-debit-card", 50, null, "Bank se confirm karein", "2026-12-31", "Baraka Deals: 50% off 10-31 Dec 2026, Karachi, Hyderabad, Lahore, Multan, Faisalabad, Gujranwala, Attock. Cap post mein nahi diya — bank se confirm karein. Al Baraka ki official Facebook post 2026-12-16."],
+  ["cocochan", "al-baraka", "al-baraka-al-baraka-paypak-debit-card", 50, null, "Bank se confirm karein", "2026-12-31", "Baraka Deals: 50% off 23 Nov-31 Dec 2026, Karachi. Cap post mein nahi diya — bank se confirm karein. Al Baraka ki official Facebook post 2026-12-15."],
+  ["hobnob-bakery", "bank-al-habib", "bank-al-habib-al-habib-visa-signature-debit-card", 50, 2000, "Bank se confirm karein", "2027-01-03", "December Finale: flat 50% off 21 Dec 2026-3 Jan 2027, Karachi. Eligible: AL Habib Visa Signature Debit, Visa Platinum Debit, Mastercard Platinum Credit. Max 4 discounted transactions per merchant, POS only, per transaction/per card/per day. Official page bankalhabib.com/posts/the-december-finale."],
+  ["kitchen-cuisine", "bank-al-habib", "bank-al-habib-al-habib-visa-signature-debit-card", 50, null, "Bank se confirm karein", "2027-01-03", "December Finale: flat 50% off 21 Dec 2026-3 Jan 2027, Lahore, Islamabad, Rawalpindi, Sialkot. Eligible: AL Habib Visa Signature Debit, Visa Platinum Debit, Mastercard Platinum Credit. Cap official table mein is row par saaf nahi — bank se confirm karein. Max 4 discounted transactions per merchant, POS only."],
+  ["toni-and-guy-south", "bank-al-habib", "bank-al-habib-al-habib-visa-signature-debit-card", 50, 5000, "Bank se confirm karein", "2027-01-03", "December Finale: flat 50% off 21 Dec 2026-3 Jan 2027, Karachi, Multan. Eligible: AL Habib Visa Signature Debit, Visa Platinum Debit, Mastercard Platinum Credit. Max 4 discounted transactions per merchant, POS only, per transaction/per card/per day."],
+  ["browbar", "bank-al-habib", "bank-al-habib-al-habib-visa-signature-debit-card", 50, null, "Bank se confirm karein", "2027-01-03", "December Finale: flat 50% off 21 Dec 2026-3 Jan 2027, Karachi. Eligible: AL Habib Visa Signature Debit, Visa Platinum Debit, Mastercard Platinum Credit. Cap official table mein is row par saaf nahi — bank se confirm karein. Max 4 discounted transactions per merchant, POS only."],
+  ["eggspectation", "bank-al-habib", "bank-al-habib-al-habib-visa-signature-debit-card", 50, null, "Bank se confirm karein", "2027-01-03", "December Finale: flat 50% off 21 Dec 2026-3 Jan 2027, Karachi, Lahore, Islamabad, Faisalabad. Eligible: AL Habib Visa Signature Debit, Visa Platinum Debit, Mastercard Platinum Credit. Cap official table mein is row par saaf nahi — bank se confirm karein. Max 4 discounted transactions per merchant, POS only."],
+  ["crying-tiger", "bank-al-habib", "bank-al-habib-al-habib-visa-signature-debit-card", 50, null, "Bank se confirm karein", "2027-01-03", "December Finale: flat 50% off 21 Dec 2026-3 Jan 2027, Karachi. Eligible: AL Habib Visa Signature Debit, Visa Platinum Debit, Mastercard Platinum Credit. Cap official table mein is row par saaf nahi — bank se confirm karein. Max 4 discounted transactions per merchant, POS only."],
+  ["xanders", "bank-al-habib", "bank-al-habib-al-habib-visa-signature-debit-card", 50, null, "Bank se confirm karein", "2027-01-03", "December Finale: flat 50% off 21 Dec 2026-3 Jan 2027, Karachi, Islamabad. Eligible: AL Habib Visa Signature Debit, Visa Platinum Debit, Mastercard Platinum Credit. Cap official table mein is row par saaf nahi — bank se confirm karein. Max 4 discounted transactions per merchant, POS only."],
+  ["ala-rahi", "bank-al-habib", "bank-al-habib-al-habib-visa-signature-debit-card", 50, null, "Bank se confirm karein", "2027-01-03", "December Finale: flat 50% off 21 Dec 2026-3 Jan 2027, Karachi, Lahore. Eligible: AL Habib Visa Signature Debit, Visa Platinum Debit, Mastercard Platinum Credit. Cap official table mein is row par saaf nahi — bank se confirm karein. Max 4 discounted transactions per merchant, POS only."],
+  ["kababjees-restaurant", "bank-al-habib", "bank-al-habib-al-habib-visa-signature-debit-card", 50, null, "Bank se confirm karein", "2027-01-03", "December Finale: flat 50% off 21 Dec 2026-3 Jan 2027, nationwide. Eligible: AL Habib Visa Signature Debit, Visa Platinum Debit, Mastercard Platinum Credit. Cap official table mein is row par saaf nahi — bank se confirm karein. Max 4 discounted transactions per merchant, POS only."],
+  ["monal", "bank-al-habib", "bank-al-habib-al-habib-visa-signature-debit-card", 50, null, "Bank se confirm karein", "2027-01-03", "December Finale: flat 50% off 21 Dec 2026-3 Jan 2027, nationwide. Eligible: AL Habib Visa Signature Debit, Visa Platinum Debit, Mastercard Platinum Credit. Cap official table mein is row par saaf nahi — bank se confirm karein. Max 4 discounted transactions per merchant, POS only."],
+  ["masalawala", "mcb-islamic", "mcb-islamic-mcb-islamic-visa-platinum-debit-card", 40, 4000, "Bank se confirm karein", null, "Lahore. Visa Platinum/Business Debit 40% cap Rs. 4,000; kam tiers: UnionPay Platinum 30% cap 3,000, Visa Gold/Niswaan/FCY 20% cap 2,500, Visa Classic/Juniors Club 15% cap 1,500, UnionPay Gold 15% cap 1,500, UnionPay Classic/PayPak 15% cap 1,000. Days/expiry post mein nahi diye — bank se confirm karein. MCB Islamic ki official LinkedIn post, Dec 2026."],
+  ["ridan-house-of-mandi", "mcb-islamic", "mcb-islamic-mcb-islamic-visa-platinum-debit-card", 40, 5000, "Bank se confirm karein", null, "Visa Platinum/Business Debit 40% cap Rs. 5,000; kam tiers: UnionPay Platinum 30% cap 4,000, Visa Gold/Niswaan/FCY 20% cap 2,500, Visa Classic/Juniors Club 15% cap 1,500, UnionPay Gold 15% cap 1,500, UnionPay Classic/PayPak 15% cap 1,000. Days/expiry post mein nahi diye — bank se confirm karein. MCB Islamic ki official LinkedIn post, Dec 2026."],
+  ["chaaye-khana", "mcb-islamic", "mcb-islamic-paypak-classic-debit-card", 30, 2000, "Everyday", "2026-12-31", "Bahawalpur PayPak merchants: 30% off, cap Rs. 2,000, har roz, 31 Dec 2026 tak. MCB Islamic ki official LinkedIn post."],
+  ["janan-de-cafe", "mcb-islamic", "mcb-islamic-paypak-classic-debit-card", 30, 2000, "Everyday", "2026-12-31", "Bahawalpur PayPak merchants: 30% off, cap Rs. 2,000, har roz, 31 Dec 2026 tak. MCB Islamic ki official LinkedIn post."],
+  ["brula-by-janan", "mcb-islamic", "mcb-islamic-paypak-classic-debit-card", 30, 1000, "Everyday", "2026-12-31", "Bahawalpur PayPak merchants: 30% off, cap Rs. 1,000, har roz, 31 Dec 2026 tak. MCB Islamic ki official LinkedIn post."],
+  ["joyland", "jazzcash", "jazzcash-raast-qr", 50, null, "Bank se confirm karein", null, "Flat 50% off JazzCash Raast QR payment par, puray Pakistan mein. Cap/days/expiry caption mein nahi diye — bank se confirm karein. JazzCash ki official Instagram @jazzcashpk post 2026-12-19."],
+  ["bounce", "jazzcash", "jazzcash-raast-qr", 50, null, "Bank se confirm karein", null, "Flat 50% off JazzCash Raast QR payment par, puray Pakistan mein. Cap/days/expiry caption mein nahi diye — bank se confirm karein. JazzCash ki official Instagram @jazzcashpk post 2026-12-19."],
+  ["super-space", "jazzcash", "jazzcash-raast-qr", 50, null, "Bank se confirm karein", null, "Flat 50% off JazzCash Raast QR payment par, puray Pakistan mein. Cap/days/expiry caption mein nahi diye — bank se confirm karein. JazzCash ki official Instagram @jazzcashpk post 2026-12-19."],
+  ["joy-of-science", "jazzcash", "jazzcash-raast-qr", 50, null, "Bank se confirm karein", null, "Flat 50% off JazzCash Raast QR payment par, puray Pakistan mein. Cap/days/expiry caption mein nahi diye — bank se confirm karein. JazzCash ki official Instagram @jazzcashpk post 2026-12-19."],
+  ["giggle-town", "jazzcash", "jazzcash-raast-qr", 50, null, "Bank se confirm karein", null, "Flat 50% off JazzCash Raast QR payment par, puray Pakistan mein. Cap/days/expiry caption mein nahi diye — bank se confirm karein. JazzCash ki official Instagram @jazzcashpk post 2026-12-19."],
 ];
 
 export const offers: Offer[] = offerTuples.map(
@@ -2202,12 +2230,10 @@ export const offers: Offer[] = offerTuples.map(
     cap,
     days,
     expiry,
-    lastChecked:
-      merchantSlug === "daraz" && bankSlug === "soneri-bank"
-        ? "2026-12-20"
-        : i >= 797
-          ? "2026-12-16"
-          : "2026-12-14",
+    // Index ranges: 0-795 = 14 Dec batch, 796-1200 = 16 Dec coverage
+    // batch, 1201+ = 21 Dec 2026 weekly update (Soneri Daraz expired
+    // deal removed 21 Dec, is liye purani hadd aik peeche hai).
+    lastChecked: i >= 1201 ? "2026-12-21" : i >= 796 ? "2026-12-16" : "2026-12-14",
     note: note.startsWith("NayaPay ki official social") ? note : note ? `${SOURCE_NOTE}. ${note}` : SOURCE_NOTE,
   })
 );

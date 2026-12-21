@@ -44,7 +44,7 @@ const HOME_FAQS: [string, string][] = [
   ["Deals ka data kahan se aata hai?", "Har deal bank ki official website se li jati hai (NayaPay ki deals us ki official social media se), aur har deal par cap aur last-checked date likhi hoti hai, aur jahan bank ne expiry date di hai wo bhi saaf likhi hoti hai. Phir bhi counter par confirm kar lena behtar hai, kyunke banks offers badal sakte hain."],
   ["Bachat pakki hai ya andaza?", "Discount bank ki offer ke mutabiq hota hai, cap aur din ki shart ke saath — ye sab deal par saaf likha hota hai. Aakhri discount bank aur merchant hi confirm karte hain jab aap pay karte hain."],
   ["Mera sheher list mein nahi hai, phir?", "Hum 20 cities cover karte hain aur barha rahe hain. Apna sheher search karein — agar deals kam hain to hum utni hi dikhayein ge jitni asal mein hain, ginati barha kar nahi."],
-  ["Pakistan mein sab se zyada restaurant discount konsa card deta hai?", "16 Dec 2026 tak BachatCard par listed 1202 verified deals ke mutabiq premium cards (Visa Infinite, Mastercard World, Signature) par aam tor par 40–50% tak restaurant discount milta hai, cap ke saath. Aap ke kharchay aur sheher ke hisaab se best card janne ke liye Konsa Card page par 4 sawalon ka jawab dein — jawab asal deals gin kar diya jata hai."],
+  ["Pakistan mein sab se zyada restaurant discount konsa card deta hai?", "21 Dec 2026 tak BachatCard par listed 1226 verified deals ke mutabiq premium cards (Visa Infinite, Mastercard World, Signature) par aam tor par 40–50% tak restaurant discount milta hai, cap ke saath. Aap ke kharchay aur sheher ke hisaab se best card janne ke liye Konsa Card page par 4 sawalon ka jawab dein — jawab asal deals gin kar diya jata hai."],
 ];
 
 export default function Home() {
@@ -67,7 +67,7 @@ export default function Home() {
               <dt className="mt-1 text-[12px] font-bold uppercase tracking-[0.14em] text-ink/70">Banks covered</dt>
             </div>
             <div className="px-4 py-5 text-center sm:py-6">
-              <dd data-count="666" data-format="comma" className="font-display text-3xl font-black text-pine sm:text-4xl">666</dd>
+              <dd data-count="669" data-format="comma" className="font-display text-3xl font-black text-pine sm:text-4xl">669</dd>
               <dt className="mt-1 text-[12px] font-bold uppercase tracking-[0.14em] text-ink/70">Restaurants &amp; jaghein</dt>
             </div>
             <div className="px-4 py-5 text-center sm:py-6">
@@ -75,7 +75,7 @@ export default function Home() {
               <dt className="mt-1 text-[12px] font-bold uppercase tracking-[0.14em] text-ink/70">Cities, pura Pakistan</dt>
             </div>
             <div className="px-4 py-5 text-center sm:py-6">
-              <dd className="font-display text-3xl font-black text-pine sm:text-4xl">1202</dd>
+              <dd className="font-display text-3xl font-black text-pine sm:text-4xl">1226</dd>
               <dt className="mt-1 text-[12px] font-bold uppercase tracking-[0.14em] text-ink/70">Verified deals listed</dt>
             </div>
           </dl>
@@ -88,7 +88,7 @@ export default function Home() {
               <span key={half} className="flex items-center gap-10">
                 {[
                   ["Kababjees", false],
-                  ["666 JAGHEIN", true],
+                  ["669 JAGHEIN", true],
                   ["Bar.B.Q Tonight", false],
                   ["Chaaye Khana", false],
                   ["50% TAK OFF", true],
@@ -491,7 +491,7 @@ export default function Home() {
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-lg font-medium text-[#3a2a00]/70">
               Apne cards select karein aur dekhein aap kitni bachat miss kar rahe thay — 25 banks aur wallets,
-              666 jaghein, 20 cities.
+              669 jaghein, 20 cities.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <Link
