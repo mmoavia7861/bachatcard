@@ -30,7 +30,7 @@ export async function generateMetadata({
   const best = list[0];
   return pageMetadata({
     title: `${category.name} Card Discounts in Pakistan${best ? ` — ${best.discount}% Tak Off` : ""} | BachatCard.pk`,
-    description: `${category.blurb} Har deal par discount, cap, din aur last-checked date saaf likhi hui — 25 banks aur wallets, 20 cities.`,
+    description: `${category.blurb} Har deal par discount, cap, din aur last-checked date saaf likhi hui — 25 banks aur wallets, 25 cities.`,
     keywords: [`${category.name} discounts Pakistan`, `card offers ${category.name.toLowerCase()}`],
     path: `/categories/${slug}`,
   });
@@ -140,7 +140,7 @@ export default async function CategoryPage({
         </section>
         <FaqSection faqs={[
           { q: `${category.name} par sab se zyada card discount kitna hai?`, a: list[0] ? `Is waqt ${category.name} ki listed deals mein sab se zyada discount ${list[0].discount}% hai — ${list[0].merchant.name} par, ${list[0].bank.name} ${list[0].card.name} se${list[0].cap ? `, cap Rs. ${list[0].cap.toLocaleString("en-PK")}` : ""}.` : "Abhi deals listed nahi." },
-          { q: `${category.name} ki kul kitni deals hain?`, a: `${category.name} mein ${list.length} deals aur ${places.length} jaghein listed hain — 25 banks aur wallets, 20 cities. Har deal bank ki official website se check ki gayi hai.` },
+          { q: `${category.name} ki kul kitni deals hain?`, a: `${category.name} mein ${list.length} deals aur ${places.length} jaghein listed hain — 25 banks aur wallets, 25 cities. Har deal bank ki official website se check ki gayi hai.` },
         ]} heading={`${category.name} — aam sawal`} />
         <RelatedLinks heading={`${category.name} ki mashhoor jaghein`} links={places.slice(0, 12).map((m) => ({ label: `${m.name} discount`, href: `/merchants/${m.slug}` }))} />
       </main>

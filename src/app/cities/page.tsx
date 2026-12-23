@@ -33,7 +33,7 @@ export default function CitiesPage() {
               Pura Pakistan, <em className="italic text-gold">sachay numbers</em>
             </>
           }
-          intro={`20 cities mein asal deals listed hain. Har sheher ki ginati sirf usi sheher ki jaghon ki hai — is ke ilawa ${nationwideCount} deals pure Pakistan mein milti hain, woh har sheher ke page par alag section mein hain, ginati mein mili hui nahi.`}
+          intro={`25 cities mein asal deals listed hain. Har sheher ki ginati sirf usi sheher ki jaghon ki hai — is ke ilawa ${nationwideCount} deals pure Pakistan mein milti hain, woh har sheher ke page par alag section mein hain, ginati mein mili hui nahi.`}
           crumbs={[{ label: "Home", href: "/" }, { label: "Cities" }]}
         />
         <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
@@ -71,7 +71,7 @@ export default function CitiesPage() {
           </p>
         </section>
         <FaqSection faqs={[
-          { q: "Kin shehron mein card discounts listed hain?", a: "20 cities mein asal deals listed hain — Karachi, Lahore, Islamabad, Rawalpindi, Faisalabad, Multan aur baaki. Har city ki ginati sirf usi sheher ki jaghon ki hai; pura Pakistan wali deals har page par alag section mein hain, ginati mein mili hui nahi." },
+          { q: "Kin shehron mein card discounts listed hain?", a: "25 cities mein asal deals listed hain — Karachi, Lahore, Islamabad, Rawalpindi, Faisalabad, Multan aur baaki. Har city ki ginati sirf usi sheher ki jaghon ki hai; pura Pakistan wali deals har page par alag section mein hain, ginati mein mili hui nahi." },
         ]} />
       </main>
       <SiteFooter />
