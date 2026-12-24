@@ -14,7 +14,7 @@ import { badRequest, cleanText, rateLimit, readJsonBody, tooManyRequests } from 
 
 const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,119}$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
-const MAX_BODY = 2 * 1024 * 1024; // 1676 offers ka JSON ~400 KB
+const MAX_BODY = 2 * 1024 * 1024; // 1762 offers ka JSON ~400 KB
 
 type Row = Record<string, unknown>;
 const isRow = (v: unknown): v is Row =>
