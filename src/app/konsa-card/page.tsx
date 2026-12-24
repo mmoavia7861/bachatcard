@@ -90,7 +90,7 @@ export default function KonsaCardPage() {
                 <AnswerBlock>
           <strong>Seedha jawab:</strong> Discounts ke liye best card aap ke kharchay aur sheher par munhasir hai. Premium
           cards par restaurant deals 40–50% tak jaati hain (cap ke saath), aam debit cards par 15–30% aam hai. Neeche
-          4 sawalon ka jawab dein — ranking <strong>1762 asal listed deals</strong> gin kar banti hai, andazay se nahi.
+          4 sawalon ka jawab dein — ranking <strong>1939 asal listed deals</strong> gin kar banti hai, andazay se nahi.
         </AnswerBlock>
         <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
           <KonsaCardQuiz cityOptions={cityOptions} />
@@ -220,7 +220,7 @@ export default function KonsaCardPage() {
           </section>
         </section>
         <FaqSection faqs={[
-          { q: "Pakistan mein discounts ke liye konsa bank card best hai?", a: "Ye aap ke kharchay par hai: restaurant deals mein premium cards (Visa Infinite, Mastercard World, Signature) aam tor par 40–50% tak off dete hain cap ke saath, jabke aam debit cards par 15–30% aam hai. Oopar 4 sawalon ka jawab dein — hum 1762 asal listed deals gin kar aap ke kharchay aur sheher ke hisaab se top cards tartib se dikhayein ge." },
+          { q: "Pakistan mein discounts ke liye konsa bank card best hai?", a: "Ye aap ke kharchay par hai: restaurant deals mein premium cards (Visa Infinite, Mastercard World, Signature) aam tor par 40–50% tak off dete hain cap ke saath, jabke aam debit cards par 15–30% aam hai. Oopar 4 sawalon ka jawab dein — hum 1939 asal listed deals gin kar aap ke kharchay aur sheher ke hisaab se top cards tartib se dikhayein ge." },
           { q: "Debit card par bhi discount milta hai ya sirf credit par?", a: "Dono par milta hai. Meezan, HBL aur Easypaisa/JazzCash jaisay debit/wallet cards par bhi bohat si deals hain. Quiz mein debit select karein to sirf debit cards ki ranking aayegi." },
           { q: "Islamic bank card par deals hain?", a: "Haan — Meezan, Faysal, MCB Islamic, BankIslami aur Dubai Islamic Bank ki deals listed hain. Quiz mein Islamic preference select karne se sirf Islamic banks ke cards ranked aayein ge." },
           { q: "Card ki fees kitni hai?", a: "Fees aur eligibility hum invent nahi karte — ye bank se confirm karein. BachatCard sirf deals ka data dikhata hai: kitni deals, kitna discount, kis jagah." },
