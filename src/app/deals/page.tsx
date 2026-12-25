@@ -8,7 +8,7 @@ import Reveal from "@/components/Reveal";
 import { PageHero, SiteFooter, SiteHeader } from "@/components/SiteChrome";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Bank Card Discounts in Pakistan (Dec 2026): 1939 Verified Deals | BachatCard.pk",
+  title: "Bank Card Discounts in Pakistan (Dec 2026): 2258 Verified Deals | BachatCard.pk",
   description:
     "Pakistan ke 25 banks aur wallets ki card deals — khana, shopping, travel, health aur zyada. Har deal par discount, cap, din aur last-checked date saaf likhi hui. Category, city ya bank se filter karein. 100% free.",
   keywords: ["bank card deals Pakistan", "card discounts", "restaurant discounts Pakistan", "debit card offers"],
@@ -28,13 +28,13 @@ export default function DealsPage() {
               Har deal, <em className="italic text-gold">sachay numbers</em> ke saath
             </>
           }
-          intro="25 banks aur wallets, 1071 jaghein, 26 cities. Neeche woh deals hain jo is waqt listed hain — har aik par cap, din, expiry aur last-checked date likhi hai."
+          intro="25 banks aur wallets, 1313 jaghein, 26 cities. Neeche woh deals hain jo is waqt listed hain — har aik par cap, din, expiry aur last-checked date likhi hai."
           crumbs={[{ label: "Home", href: "/" }, { label: "Deals" }]}
         />
                 <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Deals", path: "/deals" }])} />
         <AnswerBlock>
-          <strong>Seedha jawab:</strong> BachatCard par is waqt <strong>1939 verified bank card deals</strong> listed hain —
-          25 banks aur wallets, 1071 jaghein, 26 cities (24 Dec 2026 tak). Har deal bank ki official website se check ki
+          <strong>Seedha jawab:</strong> BachatCard par is waqt <strong>2258 verified bank card deals</strong> listed hain —
+          25 banks aur wallets, 1313 jaghein, 26 cities (25 Dec 2026 tak). Har deal bank ki official website se check ki
           gayi hai; discount, cap, valid din aur last-checked date har deal par saaf likhi hai. Neeche category, city ya
           bank se filter karein.
         </AnswerBlock>
@@ -48,7 +48,7 @@ export default function DealsPage() {
           </Suspense>
         </section>
         <FaqSection faqs={[
-          { q: "Pakistan mein bank card discounts kahan milte hain?", a: "BachatCard par 25 banks aur wallets ki 1939 verified deals listed hain — 1071 jaghon par, 26 cities mein (24 Dec 2026 tak). Category, city ya bank se filter kar ke apni deal dhoondein; har deal par discount, cap, valid din aur last-checked date likhi hoti hai." },
+          { q: "Pakistan mein bank card discounts kahan milte hain?", a: "BachatCard par 25 banks aur wallets ki 2258 verified deals listed hain — 1313 jaghon par, 26 cities mein (25 Dec 2026 tak). Category, city ya bank se filter kar ke apni deal dhoondein; har deal par discount, cap, valid din aur last-checked date likhi hoti hai." },
           { q: "Card discount lete waqt cap ka kya matlab hai?", a: "Cap woh zyada se zyada raqam hai jitni bachat aik bill par mil sakti hai. Masalan 50% off cap Rs. 3,000 ka matlab hai ke bill kitna bhi bara ho, bachat Rs. 3,000 se zyada nahi hogi. Jahan bank ne cap nahi diya, wahan deal par saaf likha hai ke bank se confirm karein." },
           { q: "Kya ye deals asal hain?", a: "Har deal bank ki official website ya official deals portal se li gayi hai (NayaPay ki deals us ki official social media se). Last-checked date har deal par hai. Banks offers badal sakte hain, is liye counter par confirm kar lena behtar hai." },
         ]} />

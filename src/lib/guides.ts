@@ -1,6 +1,6 @@
 /* BachatCard guides — original Roman Urdu writing.
    Numbers yahan bhi wohi hain jo site par har jagah hain:
-   25 banks aur wallets, 1071 jaghein, 26 cities. */
+   25 banks aur wallets, 1313 jaghein, 26 cities. */
 
 export type GuideSection = {
   heading: string;
@@ -43,7 +43,7 @@ export const guides: Guide[] = [
         heading: "Bank card wali websites aur apps",
         paragraphs: [
           "Is qism mein chand naam hain jo tamam banks ki deals aik jagah jama karte hain. In ka asal faida ye hai ke aap ko har bank ki website alag alag nahi kholni parti. Lekin in mein bhi farq hai: kuch ke numbers har page par alag hote hain, kuch purani expired deals bhi dikhate rehte hain, aur kuch categories itni ghalat hain ke pharmacy restaurant mein aur lab gym mein nazar aati hai.",
-          "BachatCard.pk isi qism ki website hai — 25 banks aur wallets, 1071 jaghein, 26 cities — lekin teen cheezon par khaas tawajjo ke saath: har deal par expiry date aur cap saaf likhi hoti hai, numbers poori site par aik jaisay hain, aur categories sahi hain. Aur ye Roman Urdu mein hai, taake har Pakistani asani se samajh sakay.",
+          "BachatCard.pk isi qism ki website hai — 25 banks aur wallets, 1313 jaghein, 26 cities — lekin teen cheezon par khaas tawajjo ke saath: har deal par expiry date aur cap saaf likhi hoti hai, numbers poori site par aik jaisay hain, aur categories sahi hain. Aur ye Roman Urdu mein hai, taake har Pakistani asani se samajh sakay.",
         ],
         bullets: [
           "Faida: koi membership nahi, jo card hai usi par bachat",
@@ -350,7 +350,7 @@ export const guides: Guide[] = [
     updated: "14 Dec 2026",
     readingTime: "5 minute",
     intro:
-      "Bohat se log samajhte hain ke card discounts sirf conventional banks par milte hain. Asal mein Islamic banks ke cards par bhi kaafi deals hain. BachatCard par is waqt saat Islamic banks listed hain: Meezan, Faysal, MCB Islamic, BankIslami, Dubai Islamic, Al Baraka aur Bank Makramah — kul 25 banks aur wallets aur 1939 verified deals ka hissa.",
+      "Bohat se log samajhte hain ke card discounts sirf conventional banks par milte hain. Asal mein Islamic banks ke cards par bhi kaafi deals hain. BachatCard par is waqt saat Islamic banks listed hain: Meezan, Faysal, MCB Islamic, BankIslami, Dubai Islamic, Al Baraka aur Bank Makramah — kul 25 banks aur wallets aur 2258 verified deals ka hissa.",
     sections: [
       {
         heading: "Listed Islamic banks aur un ki deals",
@@ -444,7 +444,7 @@ export const guides: Guide[] = [
         heading: "Do deals aik saath nahi, aur expiry",
         paragraphs: [
           "Panchvi shart: do offers aik saath nahi chaltin. Agar jagah par pehle se koi deal ya combo chal raha hai to bank card discount us par nahi lagega — dono mein se jo zyada faidamand ho, wohi chunein. Isi tarah do bankon ke cards ka discount aik bill par jama nahi hota.",
-          "Aakhri aur sab se ahem shart expiry hai. Har offer ki aik muddat hoti hai; muddat guzar jaye to board par likha 50% bhi kaam nahi aata. Purani websites aur puranay screenshots par lagi deals isi liye dhoka deti hain. BachatCard par har deal ke saath expiry, jahan bank ne di ho, aur last-checked date likhi hoti hai — 1939 verified deals mein se jo khatam ho jaye, wo hata di jati hai, taake aap ka waqt aur paisa dono bachain.",
+          "Aakhri aur sab se ahem shart expiry hai. Har offer ki aik muddat hoti hai; muddat guzar jaye to board par likha 50% bhi kaam nahi aata. Purani websites aur puranay screenshots par lagi deals isi liye dhoka deti hain. BachatCard par har deal ke saath expiry, jahan bank ne di ho, aur last-checked date likhi hoti hai — 2258 verified deals mein se jo khatam ho jaye, wo hata di jati hai, taake aap ka waqt aur paisa dono bachain.",
         ],
       },
     ],
