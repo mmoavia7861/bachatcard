@@ -72,7 +72,7 @@ export function SiteFooter() {
         <div>
           <Logo dark />
           <p className="mt-5 max-w-sm leading-relaxed">
-            Har card par bachat, aik hi jagah. 25 banks aur wallets, 1313 jaghein, 26 cities — har deal
+            Har card par bachat, aik hi jagah. 25 banks aur wallets, 1335 jaghein, 26 cities — har deal
             cap aur last-checked date ke saath, bank ki official website se check ki hui.
           </p>
           <p className="mt-4 text-sm text-cream/65">

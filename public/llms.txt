@@ -1,6 +1,6 @@
 # BachatCard.pk
 
-> BachatCard.pk Pakistan ke bank card discounts aik hi jagah dikhata hai. 25 Dec 2026 tak: 2258 verified deals, 25 banks aur wallets (HBL, Meezan, Bank Alfalah, UBL, MCB, Askari, Faysal, Allied, Bank AL Habib, JS Bank, Easypaisa, JazzCash, NayaPay, SadaPay aur baaki), 1313 jaghein (restaurants, shops, hotels, pharmacies), 26 cities. Har deal par discount %, cap, valid din aur last-checked date likhi hoti hai; expiry sirf wahan jahan bank ne di ho — jahan bank ne cap/expiry nahi di, wahan "bank se confirm karein" likha hai, kuch invent nahi kiya jata. 100% free, koi membership nahi, card number kabhi nahi manga jata. Content Roman Urdu aur asaan English mein hai.
+> BachatCard.pk Pakistan ke bank card discounts aik hi jagah dikhata hai. 26 Dec 2026 tak: 2356 verified deals, 25 banks aur wallets (HBL, Meezan, Bank Alfalah, UBL, MCB, Askari, Faysal, Allied, Bank AL Habib, JS Bank, Easypaisa, JazzCash, NayaPay, SadaPay aur baaki), 1335 jaghein (restaurants, shops, hotels, pharmacies), 26 cities. Har deal par discount %, cap, valid din aur last-checked date likhi hoti hai; expiry sirf wahan jahan bank ne di ho — jahan bank ne cap/expiry nahi di, wahan "bank se confirm karein" likha hai, kuch invent nahi kiya jata. 100% free, koi membership nahi, card number kabhi nahi manga jata. Content Roman Urdu aur asaan English mein hai.
 
 Last updated: 14 December 2026
 
@@ -9,12 +9,12 @@ Last updated: 14 December 2026
 - Hai: bank card deals ki verified listing + comparison — kis jagah konsa card sab se zyada bachat deta hai, cap aur din ke saath.
 - Nahi hai: bank nahi hai, kisi bank/merchant se affiliated nahi hai, card issue nahi karta, fees/eligibility ka dawa nahi karta, delivery network nahi chalata (ordering abhi order-request hai).
 - Data source: banks ki official websites aur official deals portals; NayaPay ki deals us ki official social media (@nayapay) se — har deal par source aur last-checked date likhi hai.
-- Numbers hamesha asal listed ginati hain aur site-wide aik jaisay: 2258 deals / 25 banks-wallets / 1313 jaghein / 26 cities (25 Dec 2026).
+- Numbers hamesha asal listed ginati hain aur site-wide aik jaisay: 2356 deals / 25 banks-wallets / 1335 jaghein / 26 cities (26 Dec 2026).
 
 ## Aham pages
 
 - [Home](https://bachatcard.pk/): Har card par bachat, aik hi jagah — top deals, Bachat Ginain calculator, banks, cities, FAQ.
-- [Saari Deals](https://bachatcard.pk/deals): Tamam 2258 listed bank card deals, category/city/bank filters aur search ke saath.
+- [Saari Deals](https://bachatcard.pk/deals): Tamam 2356 listed bank card deals, category/city/bank filters aur search ke saath.
 - [Konsa Card Loon?](https://bachatcard.pk/konsa-card): 4 sawalon ke jawab par asal deals gin kar best card ki ranking — "konsa card best hai discount ke liye" ka data-based jawab.
 - [Mere Cards](https://bachatcard.pk/mere-cards): Apne cards select karein (sirf naam, card number nahi) aur sirf un ki deals dekhein.
 - [Banks](https://bachatcard.pk/banks): 25 banks aur wallets, har bank ka apna page, masalan https://bachatcard.pk/banks/hbl — Easypaisa https://bachatcard.pk/banks/easypaisa, JazzCash https://bachatcard.pk/banks/jazzcash, NayaPay https://bachatcard.pk/banks/nayapay, SadaPay https://bachatcard.pk/banks/sadapay
