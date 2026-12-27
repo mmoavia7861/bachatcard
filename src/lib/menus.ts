@@ -23,6 +23,17 @@ export type MenuItem = {
 export const MENU_NOTE =
   "Qeematein restaurant par confirm karein — menu abhi sample hai, partnership jald aa rahi hai.";
 
+/* Generic sample menu — jab daily-best restaurant ka apna sample
+   menu maujood na ho to hero ki menu screen khaali na rahe. Items
+   saaf "Sample" labelled hain, kisi restaurant ki asal qeematein
+   nahi hain (upar wali SACHAAI NOTE yahan bhi laagu hai). */
+export const fallbackMenu: MenuItem[] = [
+  { name: "Sample Family Deal", price: 2450, category: "Sample" },
+  { name: "Sample Main Course", price: 1450, category: "Sample" },
+  { name: "Sample Starter", price: 650, category: "Sample" },
+  { name: "Sample Drink", price: 350, category: "Sample" },
+];
+
 export const menus: Record<string, MenuItem[]> = {
   /* SUMO — Japanese / sushi (11 offers) */
   sumo: [

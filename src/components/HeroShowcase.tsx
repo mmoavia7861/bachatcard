@@ -12,7 +12,6 @@ import {
 } from "lucide-react";
 import {
   allOffers,
-  bestOfferForMerchant,
   cardDisplayName,
   formatRs,
   merchantCitiesLabel,
@@ -21,39 +20,47 @@ import {
   SITE_STATS,
   type OfferView,
 } from "@/lib/data";
-import { menus } from "@/lib/menus";
+import { fallbackMenu, menus } from "@/lib/menus";
 
 /* Phone app screens — hamari apni UI, Roman Urdu.
    Deals ASAL verified data (src/lib/data.ts) se compute hoti hain —
    weekly data update par hero khud badal jata hai, koi hardcoded
    discount/bank/card nahi. Menu qeematein sample hain (menus.ts note). */
-const PREFERRED = [
-  "kababjees", "nandos", "cafe-aylanto", "p-f-changs-pakistan",
-  "california-pizza", "saltn-pepper-restaurant", "bar-b-q-tonight",
-  "chaaye-khana", "sumo", "howdy",
-];
+/* Daily best restaurant — Moavia ka order (27 Dec 2026): banner par
+   hamesha woh restaurant ho jis par sab se zyada off hai, aur ye
+   daily update (rebuild) par khud badal jaye, batana na pare.
+   Rank: discount % pehle, phir cap zyada, phir named card ko
+   "Select Cards" par tarjeeh. Expired deal kabhi anchor nahi banti
+   (expiry aaj se pehle wali exclude; expiry null = bank ne date
+   nahi di, deal listed hai). Build static hai, is liye "aaj" =
+   build ka din — daily update ki rebuild par anchor fresh hota hai. */
+const todayIso = new Date().toISOString().slice(0, 10);
+const notExpired = (o: OfferView) => !o.expiry || o.expiry >= todayIso;
 const byRank = (a: OfferView, b: OfferView) =>
-  b.discount - a.discount || (b.cap ?? 0) - (a.cap ?? 0);
-const preferredDeals = PREFERRED.map(
-  (slug) =>
-    offersByMerchant(slug).find((o) => o.card.name !== "Select Cards") ??
-    bestOfferForMerchant(slug),
-)
-  .filter((o): o is OfferView => Boolean(o))
+  b.discount - a.discount ||
+  (b.cap ?? 0) - (a.cap ?? 0) ||
+  Number(a.card.name === "Select Cards") - Number(b.card.name === "Select Cards");
+const rankedKhana = allOffers()
+  .filter((o) => o.category.slug === "khana" && notExpired(o))
   .sort(byRank);
+const anchor = rankedKhana[0];
 const topDeals: OfferView[] = [];
-for (const o of [...preferredDeals, ...allOffers().filter((x) => x.category.slug === "khana")]) {
+for (const o of rankedKhana) {
   if (!topDeals.some((t) => t.merchantSlug === o.merchantSlug)) topDeals.push(o);
   if (topDeals.length === 3) break;
 }
-const anchor = bestOfferForMerchant("kababjees") ?? topDeals[0];
-const anchorOffers = offersByMerchant(anchor.merchantSlug).slice(0, 3);
+const anchorOffers = [
+  anchor,
+  ...offersByMerchant(anchor.merchantSlug).filter(
+    (o) => o.id !== anchor.id && notExpired(o),
+  ),
+].slice(0, 3);
 const BILL = 3890;
 const payFor = (o: OfferView) =>
   BILL - Math.min(Math.round((BILL * o.discount) / 100), o.cap ?? Number.POSITIVE_INFINITY);
 const anchorPay = payFor(anchor);
 const anchorSaved = BILL - anchorPay;
-const maxDiscount = Math.max(...allOffers().map((o) => o.discount));
+const maxDiscount = Math.max(...allOffers().filter(notExpired).map((o) => o.discount));
 const hblBest = offersByBank("hbl")[0];
 const TONES = ["bg-gold text-[#3a2a00]", "bg-emerald text-white", "bg-pine text-gold"];
 const shortCard = (o: OfferView) =>
@@ -62,7 +69,15 @@ const shortCard = (o: OfferView) =>
     .replace("Mastercard World Credit Card", "Mastercard World")
     .replace(" Visa Infinite Debit Card", " Visa Infinite")
     .replace(" Visa Signature Debit Card", " Visa Signature")
-    .replace("Faysal Islami Priority World Debit Card", "Faysal Priority World");
+    .replace("Faysal Islami Priority World Debit Card", "Faysal Priority World")
+    .replace("Easypaisa Easy Paisa DebitCard", "Easypaisa Debit Card")
+    .replace("JazzCash JazzCash Women Debit Card", "JazzCash Women Debit");
+/* Homepage (page.tsx) ka Bill card aur marquee bhi isi daily-best
+   deal se bante hain — aik hi anchor, har jagah aik hi restaurant. */
+export const heroAnchor = anchor;
+export const heroBill = BILL;
+export const heroPay = anchorPay;
+export const heroCardLabel = shortCard(anchor);
 function ScreenDeals() {
   return (
     <div className="flex h-full flex-col bg-cream p-4">
@@ -72,7 +87,7 @@ function ScreenDeals() {
       </p>
       <div className="mt-3 flex items-center gap-2 rounded-2xl border border-sage bg-paper px-3 py-2.5 text-[11px] font-medium text-ink/70">
         <Search size={13} className="text-emerald" aria-hidden="true" />
-        &ldquo;Kababjees&rdquo; ya &ldquo;burger&rdquo; likhein
+        &ldquo;{anchor.merchant.name}&rdquo; ya &ldquo;burger&rdquo; likhein
       </div>
       <p className="mt-4 text-[11px] font-black uppercase tracking-[0.14em] text-ink/70">
         Aap ke qareeb top deals
@@ -112,7 +127,7 @@ function ScreenMenu() {
         <BadgeCheck size={11} aria-hidden="true" /> {shortCard(anchor)} par {anchor.discount}% OFF
       </p>
       <div className="mt-4 space-y-2.5">
-        {(menus[anchor.merchantSlug] ?? []).slice(0, 4).map((m) => { const item = m.name, was = formatRs(m.price), now = formatRs(Math.round(m.price * (1 - anchor.discount / 100))); return (
+        {(menus[anchor.merchantSlug] ?? fallbackMenu).slice(0, 4).map((m) => { const item = m.name, was = formatRs(m.price), now = formatRs(Math.round(m.price * (1 - anchor.discount / 100))); return (
           <div key={item} className="flex items-center justify-between rounded-2xl border border-sage bg-paper px-3 py-2.5">
             <span className="text-[12.5px] font-bold text-ink">{item}</span>
             <span className="text-right">

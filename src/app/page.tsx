@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Search } from "lucide-react";
-import HeroShowcase from "@/components/HeroShowcase";
+import HeroShowcase, { heroAnchor, heroBill, heroCardLabel, heroPay } from "@/components/HeroShowcase";
 import Animations from "@/components/Animations";
 import DealCard from "@/components/DealCard";
 import Calculator from "@/components/Calculator";
 import AlertsForm from "@/components/AlertsForm";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
-import { banks, categories, cities, deals, offersByBank, offersInCity } from "@/lib/data";
+import { banks, categories, cities, deals, formatRs, offersByBank, offersInCity, SITE_STATS } from "@/lib/data";
 import { JsonLd } from "@/components/Seo";
 import { faqLd } from "@/lib/seo";
 
@@ -43,8 +43,8 @@ const HOME_FAQS: [string, string][] = [
   ["Kya mujhe apna card number dena parega?", "Bilkul nahi. Sirf ye batayein ke aap ke paas konsay bank ka konsa card hai. Card number, CVV ya password hum kabhi nahi maangte — jo website maange, us se bachein."],
   ["Deals ka data kahan se aata hai?", "Har deal bank ki official website se li jati hai (NayaPay ki deals us ki official social media se), aur har deal par cap aur last-checked date likhi hoti hai, aur jahan bank ne expiry date di hai wo bhi saaf likhi hoti hai. Phir bhi counter par confirm kar lena behtar hai, kyunke banks offers badal sakte hain."],
   ["Bachat pakki hai ya andaza?", "Discount bank ki offer ke mutabiq hota hai, cap aur din ki shart ke saath — ye sab deal par saaf likha hota hai. Aakhri discount bank aur merchant hi confirm karte hain jab aap pay karte hain."],
-  ["Mera sheher list mein nahi hai, phir?", "Hum 26 cities cover karte hain aur barha rahe hain. Apna sheher search karein — agar deals kam hain to hum utni hi dikhayein ge jitni asal mein hain, ginati barha kar nahi."],
-  ["Pakistan mein sab se zyada restaurant discount konsa card deta hai?", "26 Dec 2026 tak BachatCard par listed 2356 verified deals ke mutabiq premium cards (Visa Infinite, Mastercard World, Signature) par aam tor par 40–50% tak restaurant discount milta hai, cap ke saath. Aap ke kharchay aur sheher ke hisaab se best card janne ke liye Konsa Card page par 4 sawalon ka jawab dein — jawab asal deals gin kar diya jata hai."],
+  ["Mera sheher list mein nahi hai, phir?", `Hum ${SITE_STATS.cities} cities cover karte hain aur barha rahe hain. Apna sheher search karein — agar deals kam hain to hum utni hi dikhayein ge jitni asal mein hain, ginati barha kar nahi.`],
+  ["Pakistan mein sab se zyada restaurant discount konsa card deta hai?", `${SITE_STATS.updated} tak BachatCard par listed ${SITE_STATS.offers.toLocaleString("en-US")} verified deals ke mutabiq aaj sab se zyada restaurant discount ${heroAnchor.discount}% hai — ${heroAnchor.merchant.name} par ${heroCardLabel} se, cap aur shart deal par saaf likhi hai. Premium cards (Visa Infinite, Mastercard World, Signature) par aam tor par 40–50% tak milta hai. Aap ke kharchay aur sheher ke hisaab se best card janne ke liye Konsa Card page par 4 sawalon ka jawab dein — jawab asal deals gin kar diya jata hai.`],
 ];
 
 export default function Home() {
@@ -63,19 +63,19 @@ export default function Home() {
         <section aria-label="BachatCard numbers" className="relative border-b-2 border-pine bg-paper">
           <dl className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-sage px-4 sm:px-6 lg:grid-cols-4 lg:px-8">
             <div className="px-4 py-5 text-center sm:py-6">
-              <dd data-count="25" className="font-display text-3xl font-black text-pine sm:text-4xl">25</dd>
+              <dd data-count={SITE_STATS.banks} className="font-display text-3xl font-black text-pine sm:text-4xl">{SITE_STATS.banks}</dd>
               <dt className="mt-1 text-[12px] font-bold uppercase tracking-[0.14em] text-ink/70">Banks covered</dt>
             </div>
             <div className="px-4 py-5 text-center sm:py-6">
-              <dd data-count="1335" data-format="comma" className="font-display text-3xl font-black text-pine sm:text-4xl">1335</dd>
+              <dd data-count={SITE_STATS.places} data-format="comma" className="font-display text-3xl font-black text-pine sm:text-4xl">{SITE_STATS.places}</dd>
               <dt className="mt-1 text-[12px] font-bold uppercase tracking-[0.14em] text-ink/70">Restaurants &amp; jaghein</dt>
             </div>
             <div className="px-4 py-5 text-center sm:py-6">
-              <dd data-count="25" className="font-display text-3xl font-black text-pine sm:text-4xl">25</dd>
+              <dd data-count={SITE_STATS.cities} className="font-display text-3xl font-black text-pine sm:text-4xl">{SITE_STATS.cities}</dd>
               <dt className="mt-1 text-[12px] font-bold uppercase tracking-[0.14em] text-ink/70">Cities, pura Pakistan</dt>
             </div>
             <div className="px-4 py-5 text-center sm:py-6">
-              <dd className="font-display text-3xl font-black text-pine sm:text-4xl">2356</dd>
+              <dd className="font-display text-3xl font-black text-pine sm:text-4xl">{SITE_STATS.offers.toLocaleString("en-US")}</dd>
               <dt className="mt-1 text-[12px] font-bold uppercase tracking-[0.14em] text-ink/70">Verified deals listed</dt>
             </div>
           </dl>
@@ -87,17 +87,17 @@ export default function Home() {
             {[0, 1].map((half) => (
               <span key={half} className="flex items-center gap-10">
                 {[
-                  ["Kababjees", false],
-                  ["1335 JAGHEIN", true],
+                  [heroAnchor.merchant.name, false],
+                  [`${SITE_STATS.places} JAGHEIN`, true],
                   ["Bar.B.Q Tonight", false],
                   ["Chaaye Khana", false],
-                  ["50% TAK OFF", true],
+                  [`${heroAnchor.discount}% TAK OFF`, true],
                   ["Salt'n Pepper", false],
                   ["Cinepax", false],
-                  ["25 BANKS", true],
+                  [`${SITE_STATS.banks} BANKS`, true],
                   ["DVAGO", false],
                   ["Kolachi", false],
-                  ["20 CITIES", true],
+                  [`${SITE_STATS.cities} CITIES`, true],
                   ["Ginsoy", false],
                 ].map(([label, bold]) => (
                   <span key={String(label)} className="flex items-center gap-10 whitespace-nowrap">
@@ -258,7 +258,7 @@ export default function Home() {
                 Apne bank ki deals <em className="italic text-emerald">dekhein</em>
               </>
             }
-            urdu="25 banks aur wallets ke debit aur credit cards — har bank ka apna page, us ki saari deals aik saath."
+            urdu={`${SITE_STATS.banks} banks aur wallets ke debit aur credit cards — har bank ka apna page, us ki saari deals aik saath.`}
           />
           <div data-reveal className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {banks.filter((b) => offersByBank(b.slug).length > 0).map((b) => (
@@ -274,7 +274,7 @@ export default function Home() {
           </div>
           <div data-reveal className="mt-8 text-center">
             <Link href="/banks" className="inline-flex items-center gap-2 font-bold text-emerald transition hover:gap-3">
-              Saaray 25 banks dekhein <ArrowRight size={18} aria-hidden="true" />
+              Saaray {SITE_STATS.banks} banks dekhein <ArrowRight size={18} aria-hidden="true" />
             </Link>
           </div>
         </section>
@@ -303,7 +303,7 @@ export default function Home() {
                 chunein
               </h3>
               <p className="mt-3 leading-relaxed text-ink/70">
-                25 banks aur wallets Pakistan bhar se. Jo cards jeb mein hain, wohi select karein.
+                {SITE_STATS.banks} banks aur wallets Pakistan bhar se. Jo cards jeb mein hain, wohi select karein.
               </p>
               <div className="mt-6 flex flex-wrap gap-2" aria-hidden="true">
                 {["HBL", "UBL", "Meezan", "Alfalah", "MCB", "Askari", "Faysal", "Habib"].map((b, i) => (
@@ -368,12 +368,12 @@ export default function Home() {
               </p>
               <div className="mt-8 rounded-3xl bg-white/[0.07] p-5" aria-hidden="true">
                 <p className="text-[11px] font-black uppercase tracking-[0.18em] text-cream/65">
-                  Bill — Kababjees
+                  Bill — {heroAnchor.merchant.name}
                 </p>
-                <p className="mt-1 text-sm font-semibold text-cream/60 line-through">Rs. 3,890</p>
-                <p className="font-display text-4xl font-black leading-none text-gold">Rs. 1,945</p>
+                <p className="mt-1 text-sm font-semibold text-cream/60 line-through">{formatRs(heroBill)}</p>
+                <p className="font-display text-4xl font-black leading-none text-gold">{formatRs(heroPay)}</p>
                 <p className="mt-4 flex items-center justify-between border-t border-white/10 pt-3 text-[13px] font-semibold">
-                  <span>Alfalah Premier • 50% OFF</span>
+                  <span>{heroCardLabel} • {heroAnchor.discount}% OFF</span>
                   <span className="rounded-full bg-gold px-2.5 py-1 text-[11px] font-black text-[#3a2a00]">Best card</span>
                 </p>
               </div>
@@ -392,7 +392,7 @@ export default function Home() {
                   Pura Pakistan, <em className="italic text-emerald">sachay numbers</em>
                 </>
               }
-              urdu="26 cities cover hain — choti city ke page par sirf usi city ki asal deals, Karachi wali ginati nahi."
+              urdu={`${SITE_STATS.cities} cities cover hain — choti city ke page par sirf usi city ki asal deals, Karachi wali ginati nahi.`}
             />
             <ul data-reveal className="grid gap-x-12 sm:grid-cols-2">
               {cities.slice(0, 8).map((c) => (
@@ -411,7 +411,7 @@ export default function Home() {
             </ul>
             <div data-reveal className="mt-8">
               <Link href="/cities" className="inline-flex items-center gap-2 font-bold text-emerald transition hover:gap-3">
-                Saari 26 cities dekhein <ArrowRight size={18} aria-hidden="true" />
+                Saari {SITE_STATS.cities} cities dekhein <ArrowRight size={18} aria-hidden="true" />
               </Link>
             </div>
           </div>
@@ -490,8 +490,8 @@ export default function Home() {
               Agli dafa bill aaye, <em className="italic">bachat</em> pakki.
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-lg font-medium text-[#3a2a00]/70">
-              Apne cards select karein aur dekhein aap kitni bachat miss kar rahe thay — 25 banks aur wallets,
-              1335 jaghein, 26 cities.
+              Apne cards select karein aur dekhein aap kitni bachat miss kar rahe thay — {SITE_STATS.banks} banks aur wallets,{" "}
+              {SITE_STATS.places} jaghein, {SITE_STATS.cities} cities.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <Link
