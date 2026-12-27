@@ -5,6 +5,7 @@ import Animations from "@/components/Animations";
 import DealCard from "@/components/DealCard";
 import Calculator from "@/components/Calculator";
 import AlertsForm from "@/components/AlertsForm";
+import BrowserAlertsPanel from "@/components/BrowserAlertsPanel";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { banks, categories, cities, deals, formatRs, offersByBank, offersInCity, SITE_STATS } from "@/lib/data";
 import { JsonLd } from "@/components/Seo";
@@ -431,20 +432,25 @@ export default function Home() {
                 aap ko
               </h2>
               <p className="mt-5 max-w-lg text-lg leading-relaxed text-cream/70">
-                Apne banks, categories aur sheher select karein. Jab un ki nayi deal aayegi ya
-                koi deal khatam honay wali hogi, hum email ya WhatsApp par bata dein ge — spam
-                bilkul nahi.
+                Bina signup browser notifications on karein — apne cards aur categories ki
+                nayi deal aaye to khabar milegi. Spam bilkul nahi, kabhi bhi band kar sakte
+                hain.
               </p>
               <p className="mt-5 max-w-lg rounded-2xl border border-dashed border-gold/50 bg-gold/10 px-5 py-4 text-sm leading-relaxed text-cream/75">
-                <strong className="text-gold">Sachi baat:</strong> alerts bhejna abhi live nahi
-                hai — abhi sirf subscription save hoti hai. Jab system chalu hoga, pehla
-                message tab hi aayega.
+                <strong className="text-gold">Sachi baat:</strong> browser notification abhi
+                live hai — site khulte hi nayi deals ki khabar mil jati hai. Site band honay
+                par bhejna aur email/WhatsApp alerts server ke baad honge.
               </p>
             </div>
             <div
               data-reveal
               className="rounded-[32px] border border-white/15 bg-white/[0.06] p-6 backdrop-blur-sm sm:p-8"
             >
+              <BrowserAlertsPanel dark />
+              <div className="my-8 border-t border-dashed border-white/20" />
+              <p className="mb-5 text-sm font-semibold text-cream/70">
+                Email / WhatsApp alerts abhi tayyar ho rahe hain — subscription save kar dein:
+              </p>
               <AlertsForm dark />
             </div>
           </div>

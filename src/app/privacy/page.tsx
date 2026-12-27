@@ -28,7 +28,8 @@ const sections: [string, string[]][] = [
   [
     "Deal alerts",
     [
-      "Agar aap deal alerts ke liye email ya WhatsApp number dein to wo, aap ki chuni hui banks/categories/shehron ke saath, hamare paas save hota hai taake jab alerts bhejna shuru ho to aap ko khabar mil sake. Abhi alerts bhejna live nahi hai — sirf subscription save hoti hai.",
+      "Browser notifications bina signup ke hain: aap ki pasand (categories, mere cards) aur dekhi hui deals ki list sirf aap ke apne browser (localStorage) mein rehti hai, hamare paas kuch nahi aata. Notification site khulne par milti hai; site band honay par bhejna server ke baad hoga.",
+      "Agar aap email ya WhatsApp alerts ke liye number/email dein to wo, aap ki chuni hui banks/categories/shehron ke saath, hamare paas save hota hai taake jab wo system chalu ho to aap ko khabar mil sake. Abhi email/WhatsApp alerts bhejna live nahi hai — sirf subscription save hoti hai.",
       "Aap kabhi bhi alerts page se apni subscription band kar sakte hain. Email ya number kisi teesri party ko nahi diya jata aur na hi marketing ke liye becha jata hai.",
     ],
   ],

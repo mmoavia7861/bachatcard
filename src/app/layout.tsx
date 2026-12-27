@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fraunces, Inter } from "next/font/google";
 import { PrefsProvider } from "@/lib/prefs";
 import FeedbackPopup from "@/components/FeedbackPopup";
+import BrowserAlertsWatcher from "@/components/BrowserAlertsWatcher";
 import { JsonLd } from "@/components/Seo";
 import { OG_IMAGE, organizationLd, websiteLd } from "@/lib/seo";
 import "./globals.css";
@@ -72,6 +73,7 @@ const CSP = [
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
   "connect-src 'self'",
+  "worker-src 'self'",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -89,6 +91,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <PrefsProvider>
           {children}
           <FeedbackPopup />
+          <BrowserAlertsWatcher />
         </PrefsProvider>
       </body>
     </html>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { BellRing, CalendarClock, Sparkles } from "lucide-react";
 import AlertsForm from "@/components/AlertsForm";
+import BrowserAlertsPanel from "@/components/BrowserAlertsPanel";
 import UnsubscribeForm from "@/components/UnsubscribeForm";
 import Reveal from "@/components/Reveal";
 import { PageHero, SiteFooter, SiteHeader } from "@/components/SiteChrome";
@@ -9,7 +10,7 @@ import { PageHero, SiteFooter, SiteHeader } from "@/components/SiteChrome";
 export const metadata: Metadata = pageMetadata({
   title: "Deal Alerts — Nayi Deals Ki Khabar Sab Se Pehle | BachatCard.pk",
   description:
-    "Apne banks, categories aur sheher ki nayi card deals ki khabar email ya WhatsApp par paayein. Free hai, spam nahi, kabhi bhi band kar sakte hain.",
+    "Bina signup browser notifications on karein — apne cards aur categories ki nayi deals ki khabar site khulte hi milegi. Free hai, spam nahi, kabhi bhi band kar sakte hain.",
   keywords: ["deal alerts Pakistan", "bank card offers alert", "discount alerts WhatsApp"],
   path: "/alerts",
 });
@@ -27,7 +28,7 @@ export default function AlertsPage() {
               Nayi deal aaye, <em className="italic text-gold">khabar</em> sab se pehle aap ko
             </>
           }
-          intro="Apne banks aur sheher select karein — jab un ki nayi deal aayegi ya koi deal khatam honay wali hogi, hum bata dein ge. Free hai, koi card number nahi."
+          intro="Bina signup, sirf Allow dabayein — apne cards aur categories ki nayi deal aaye to browser notification milegi. Free hai, koi card number nahi."
           crumbs={[
             { label: "Home", href: "/" },
             { label: "Deal Alerts" },
@@ -79,9 +80,10 @@ export default function AlertsPage() {
                 </li>
               </ul>
               <p className="mt-8 rounded-2xl border border-dashed border-gold-deep/50 bg-gold/10 px-5 py-4 text-sm leading-relaxed text-ink/70">
-                <strong className="text-ink">Sachi baat:</strong> alerts bhejna abhi live nahi
-                hai. Abhi sirf aap ki subscription save hoti hai — jab system chalu hoga to
-                pehla message tab hi aayega. Hum jhoota waada nahi karte.
+                <strong className="text-ink">Sachi baat:</strong> browser notification abhi
+                live hai — site khulte hi pichli visit ke baad aayi nayi deals ki khabar mil
+                jati hai. Site band honay par bhejna aur email/WhatsApp alerts server ke baad
+                honge (domain stage par). Hum jhoota waada nahi karte.
               </p>
             </div>
 
@@ -89,11 +91,14 @@ export default function AlertsPage() {
               data-reveal
               className="h-fit rounded-[32px] border border-sage bg-paper p-6 shadow-[0_24px_50px_-30px_rgba(6,63,39,0.45)] sm:p-8"
             >
+              <BrowserAlertsPanel />
+              <div className="my-8 border-t border-dashed border-sage" />
               <h2 className="font-display text-2xl font-black text-ink">
-                Alerts on karein
+                Email / WhatsApp alerts
               </h2>
               <p className="mb-6 mt-1 text-sm text-ink/70">
-                Aik minute lagega. Koi account nahi banana.
+                Ye wala tareeqa abhi tayyar ho raha hai — subscription save kar dein, system
+                chalu hotay hi pehla message aayega.
               </p>
               <AlertsForm />
             </div>
