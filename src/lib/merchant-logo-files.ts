@@ -1,0 +1,51 @@
+/* AUTO-GENERATED — scripts/fetch-merchant-logos.mjs build time par banata hai.
+   Har entry: merchant slug -> self-hosted logo path (public/logos/).
+   Logo official website se download hota hai; jis merchant ka logo
+   asal mein na mile wo yahan nahi hota aur monogram avatar dikhta hai.
+   Haath se edit mat karo — merchant-logos.ts mein domain add karo. */
+
+export const merchantLogoFiles: Record<string, string> = {
+  "asian-wok": "/logos/asian-wok.png",
+  "bar-b-q-tonight": "/logos/bar-b-q-tonight.png",
+  "bounce": "/logos/bounce.png",
+  "brim": "/logos/brim.png",
+  "cafe-aylanto": "/logos/cafe-aylanto.png",
+  "caffe-praha": "/logos/caffe-praha.png",
+  "chaaye-khana": "/logos/chaaye-khana.png",
+  "chashni": "/logos/chashni.png",
+  "chughtai-lab": "/logos/chughtai-lab.webp",
+  "cinnabon": "/logos/cinnabon.png",
+  "daraz": "/logos/daraz.ico",
+  "dunkin": "/logos/dunkin.png",
+  "dvago": "/logos/dvago.png",
+  "eggspectation": "/logos/eggspectation.png",
+  "eggspectation-restaurant-cafe": "/logos/eggspectation-restaurant-cafe.png",
+  "english-tea-house": "/logos/english-tea-house.png",
+  "espresso": "/logos/espresso.png",
+  "fresh-basket": "/logos/fresh-basket.png",
+  "fuchsia": "/logos/fuchsia.png",
+  "gloria-jeans-coffees": "/logos/gloria-jeans-coffees.png",
+  "howdy": "/logos/howdy.webp",
+  "kababjees": "/logos/kababjees.webp",
+  "karachi-beach-hut": "/logos/karachi-beach-hut.png",
+  "karachi-beach-huts": "/logos/karachi-beach-huts.png",
+  "kitchen-cuisine": "/logos/kitchen-cuisine.png",
+  "liberty-books": "/logos/liberty-books.png",
+  "nandos": "/logos/nandos.png",
+  "nisa-sultan": "/logos/nisa-sultan.webp",
+  "padelverse": "/logos/padelverse.png",
+  "paolas-cosa-nostra": "/logos/paolas-cosa-nostra.png",
+  "pizza-bake": "/logos/pizza-bake.png",
+  "pizza-max": "/logos/pizza-max.png",
+  "rinas-kitchenette": "/logos/rinas-kitchenette.png",
+  "saltn-pepper-restaurant": "/logos/saltn-pepper-restaurant.webp",
+  "shaukat-khanum-laboratories": "/logos/shaukat-khanum-laboratories.webp",
+  "siroc": "/logos/siroc.png",
+  "smash-x": "/logos/smash-x.ico",
+  "soho-cafe-and-grill": "/logos/soho-cafe-and-grill.png",
+  "speed-sports": "/logos/speed-sports.png",
+  "sumo": "/logos/sumo.png",
+  "the-monal": "/logos/the-monal.png",
+  "toni-and-guy-south-pakistan": "/logos/toni-and-guy-south-pakistan.png",
+  "yum-chinese-and-thai": "/logos/yum-chinese-and-thai.png"
+};

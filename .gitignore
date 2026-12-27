@@ -53,3 +53,6 @@ next-env.d.ts
 *.pfx
 id_rsa*
 credentials*.json
+
+# merchant logos build time par official sites se download hote hain
+/public/logos/

@@ -24,6 +24,11 @@ fi
 # Share preview ke liye og-image.png build par generate hoti hai (fail-soft).
 node scripts/generate-og-png.mjs
 
+# Merchant logos official websites se download karke self-host karo
+# (remote logo CSP block kar deti thi — broken icon dikhta tha). Fail-soft:
+# jo logo na mile us merchant ko monogram avatar milta hai.
+node scripts/fetch-merchant-logos.mjs || echo "logo fetch fail — monogram fallback chalega"
+
 export NEXT_PUBLIC_BASE_PATH="${BASE_PATH:-/bachatcard}"
 export NEXT_PUBLIC_STATIC_EXPORT="1"
 STATIC_EXPORT=1 npx next build
