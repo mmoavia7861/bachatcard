@@ -6,6 +6,7 @@ import { ArrowRight, BadgeCheck, CalendarClock, CreditCard, MapPin } from "lucid
 import type { Deal } from "@/lib/data";
 import { usePrefs } from "@/lib/prefs";
 import ReportButton from "@/components/ReportButton";
+import MerchantAvatar from "@/components/MerchantAvatar";
 
 export default function DealCard({ deal, headingLevel = 3 }: { deal: Deal; headingLevel?: 2 | 3 }) {
   const Heading = headingLevel === 2 ? "h2" : "h3";
@@ -58,12 +59,15 @@ export default function DealCard({ deal, headingLevel = 3 }: { deal: Deal; headi
             Aap ke card par {deal.discount}% off
           </p>
         )}
-        <Heading className="font-display text-[22px] font-bold leading-tight text-ink">
-          <Link href={`/merchants/${deal.merchantSlug}`} className="transition hover:text-emerald">
-            {deal.merchant}
-          </Link>
-        </Heading>
-        <p className="mt-1 text-sm font-semibold text-emerald">
+        <div className="flex items-center gap-3">
+          <MerchantAvatar slug={deal.merchantSlug} name={deal.merchant} tone={deal.tone} />
+          <Heading className="min-w-0 font-display text-[22px] font-bold leading-tight text-ink">
+            <Link href={`/merchants/${deal.merchantSlug}`} className="transition hover:text-emerald">
+              {deal.merchant}
+            </Link>
+          </Heading>
+        </div>
+        <p className="mt-2 text-sm font-semibold text-emerald">
           <Link href={`/banks/${deal.bankSlug}`} className="transition hover:underline">
             {deal.bank}
           </Link>{" "}

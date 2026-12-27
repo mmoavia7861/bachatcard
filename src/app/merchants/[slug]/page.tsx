@@ -7,6 +7,7 @@ import { notFound } from "next/navigation";
 import { BadgeCheck, CalendarClock, Crown, MapPin, ShoppingBasket } from "lucide-react";
 import MyBestCardBanner from "@/components/order/MyBestCardBanner";
 import OfferGrid from "@/components/OfferGrid";
+import MerchantAvatar from "@/components/MerchantAvatar";
 import ReportButton from "@/components/ReportButton";
 import Reveal from "@/components/Reveal";
 import { hasMenu } from "@/lib/menus";
@@ -118,13 +119,16 @@ export default async function MerchantPage({
           </AnswerBlock>
         )}
         <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-          <p data-reveal className="flex flex-wrap items-center gap-2 text-sm font-semibold text-ink/70">
-            <MapPin size={16} className="text-gold-deep" aria-hidden="true" />
-            {cityNames.join(" • ")}
-            <span className="rounded-full bg-mint px-3 py-1 text-[12px] font-black uppercase tracking-wide text-emerald">
-              {category.name}
-            </span>
-          </p>
+          <div data-reveal className="flex flex-wrap items-center gap-4">
+            <MerchantAvatar slug={merchant.slug} name={merchant.name} tone={category.tone} size="lg" />
+            <p className="flex flex-wrap items-center gap-2 text-sm font-semibold text-ink/70">
+              <MapPin size={16} className="text-gold-deep" aria-hidden="true" />
+              {cityNames.join(" • ")}
+              <span className="rounded-full bg-mint px-3 py-1 text-[12px] font-black uppercase tracking-wide text-emerald">
+                {category.name}
+              </span>
+            </p>
+          </div>
 
           {best && (
             <div
