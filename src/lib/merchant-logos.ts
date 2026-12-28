@@ -4,7 +4,7 @@
    asal logo download karke public/logos/ mein self-host karta hai
    (remote logo site ki CSP block kar deti thi). Domain guess nahi
    kiya gaya — har aik merchant ki asal official website se verify
-   hai (27 Dec 2026).
+   hai (27-28 Dec 2026).
    Logo sirf pehchan ke liye hai, merchant ki endorsement ka dawa nahi.
    Jis merchant ka logo yahan nahi, usay designed monogram avatar milta
    hai (MerchantAvatar) — khaali jagah ya jhooti photo kabhi nahi.
@@ -75,6 +75,26 @@ export const merchantLogos: Record<string, MerchantLogo> = {
   "toni-and-guy-south-pakistan": { domain: "toniandguy.pk" },
   "tuscany-courtyard": { domain: "tuscanycourtyard.com" },
   "yum-chinese-and-thai": { domain: "yumpakistan.pk" },
+  "almas-collection-jewelers": { domain: "almasjewelers.com" },
+  "ghalib-restaurant": { domain: "ghalib.com.pk" },
+  "the-cracking-kernel-cafe-and-deli": { domain: "thecrackingkernel.com" },
+  "nine-tree-luxury-hotel-and-suites": { domain: "ninetreehotel.com.pk" },
+  "junis": { domain: "junis.com.pk" },
+  "tai-pan": { domain: "pchotels.com" },
+  "sugreve": { domain: "sugreve.com" },
+  "steak-by-cfu": { domain: "cfu.com.pk" },
+  "mocca": { domain: "moccacoffees.com" },
+  "evergreen": { domain: "evergreenfoods.pk" },
+  "snacky": { domain: "snackyy.pk" },
+  "crosta": { domain: "crosta.pk" },
+  "mizaaj-restaurant": { domain: "mizaajrestaurant.com" },
+  "ala-rahi": { domain: "alarahi.com.pk" },
+  "coros": { domain: "coros.pk" },
+  "dom-lumy": { domain: "domlumy.com" },
+  "loafology-bakery-and-cafe": { domain: "loafology.com" },
+  "cocochan": { domain: "cocochan.com.pk" },
+  "lafanzo": { domain: "lafanzo.com" },
+  "legends-arena": { domain: "legendsarena.pk" },
 };
 
 export const logoForMerchant = (slug: string): MerchantLogo | undefined =>
