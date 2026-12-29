@@ -95,6 +95,19 @@ export const merchantLogos: Record<string, MerchantLogo> = {
   "cocochan": { domain: "cocochan.com.pk" },
   "lafanzo": { domain: "lafanzo.com" },
   "legends-arena": { domain: "legendsarena.pk" },
+  "united-king": { domain: "unitedking.com" },
+  "costa-coffee-pakistan": { domain: "costacoffee.pk" },
+  "costa-coffee": { domain: "costacoffee.pk" },
+  "od": { domain: "odpakistan.com" },
+  "china-town": { domain: "chinatown.pk" },
+  "tim-hortons": { domain: "timhortons.com.pk" },
+  "second-cup": { domain: "secondcup.pk" },
+  "readings": { domain: "readings.com.pk" },
+  "lal-qila": { domain: "lalqila.com" },
+  "spice-bazaar": { domain: "spicebazaar.pk" },
+  "garmin-pk": { domain: "garmin.pk" },
+  "novu": { domain: "novu.pk" },
+  "trip-com": { domain: "trip.com" },
 };
 
 export const logoForMerchant = (slug: string): MerchantLogo | undefined =>
