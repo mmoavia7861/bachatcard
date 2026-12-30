@@ -108,6 +108,19 @@ export const merchantLogos: Record<string, MerchantLogo> = {
   "garmin-pk": { domain: "garmin.pk" },
   "novu": { domain: "novu.pk" },
   "trip-com": { domain: "trip.com" },
+  "the-carnivore": { domain: "thecarnivore.com.pk" },
+  "booking-com": { domain: "booking.com" },
+  "baranh-exotic-cuisine-of-old-lahore": { domain: "baranh.pk" },
+  "london-courtyard": { domain: "londoncourtyard.pk" },
+  "esquires-coffee": { domain: "esquirescoffee.pk" },
+  "hotel-mehran": { domain: "hotelmehran.com" },
+  "super-space": { domain: "superspace.pk" },
+  "tandoori-restaurant": { domain: "tandoorirestaurants.pk" },
+  "monal": { domain: "themonal.com" },
+  "jade-cafe": { domain: "chinatown.pk" },
+  "toni-and-guy-south": { domain: "toniandguy.pk" },
+  "dr-essa-laboratory-and-diagnostic-centre": { domain: "dressalab.com" },
+  "nayab-labs-and-diagnostic-centre": { domain: "nayablabs.com" },
 };
 
 export const logoForMerchant = (slug: string): MerchantLogo | undefined =>
