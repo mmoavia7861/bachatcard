@@ -107,6 +107,12 @@ export default async function CityPage({
           Har deal cap, valid din aur last-checked date ke saath hai.
         </AnswerBlock>
         <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+          <p data-reveal className="mb-10 rounded-2xl bg-mint px-4 py-3.5 text-sm font-medium leading-relaxed text-ink/70">
+            Kisi jagah ka <strong className="text-ink">branch address, timing aur map</strong> dekhna
+            ho to deal par jagah ke naam par click karein — merchant page par branch maloomat aur
+            map link milta hai. Jahan official timing nahi mili wahan saaf likha hota hai ke timing
+            merchant se confirm karein.
+          </p>
           {byCategory.length ? (
             byCategory.map(({ category, offers }) => (
               <div key={category.slug} className="mb-14">

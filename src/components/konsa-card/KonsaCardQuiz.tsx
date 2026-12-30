@@ -13,8 +13,8 @@
  * Average aur max discount is ke baad farq wazeh karte hain.
  * Barabari (tie) par: zyada deals, phir zyada max discount, phir zyada average.
  *
- * Fees, eligibility ya annual charges kahin nahi likhe gaye — woh data
- * hamare paas hai hi nahi, invent nahi karte.
+ * Fees sirf wahan likhi hain jahan bank ki official website / SOC se
+ * mili hain (src/lib/card-fees.ts); warna "bank se confirm karein".
  */
 
 import { useMemo, useRef, useState } from "react";
@@ -30,6 +30,7 @@ import {
   Trophy,
 } from "lucide-react";
 import { allOffers, type OfferView } from "@/lib/data";
+import { cardFees, feeLabel } from "@/lib/card-fees";
 import { usePrefs } from "@/lib/prefs";
 import type { CityOption } from "@/components/mere-cards/MereCardsClient";
 
@@ -343,8 +344,8 @@ export default function KonsaCardQuiz({
         </button>
         <p className="mt-3 flex items-start gap-2 text-sm font-medium leading-relaxed text-ink/70">
           <Info size={16} className="mt-0.5 shrink-0 text-gold-deep" aria-hidden="true" />
-          Card ki fees aur eligibility bank se confirm karein — hum sirf deals ka data dikhate
-          hain. Koi card number nahi maanga jata.
+          Jahan bank ki official fee mili hai wahan result mein fee likhi hogi, warna bank se
+          confirm karein. Koi card number nahi maanga jata.
         </p>
       </div>
 
@@ -484,6 +485,12 @@ export default function KonsaCardQuiz({
                                 "."
                               )}
                             </p>
+                            <p className="mt-1.5 text-sm font-bold text-pine">
+                              {feeLabel(cardFees[rec.cardSlug])}
+                              {cardFees[rec.cardSlug]?.eligibility ? (
+                                <span className="font-semibold text-ink/60"> — eligibility: {cardFees[rec.cardSlug]?.eligibility}</span>
+                              ) : null}
+                            </p>
                             <div className="mt-4 flex flex-wrap gap-2.5">
                               <button
                                 type="button"
@@ -533,8 +540,8 @@ export default function KonsaCardQuiz({
                   <MapPin size={16} className="mt-0.5 shrink-0 text-emerald" aria-hidden="true" />
                   <span>
                     Yeh tartib sirf listed deals ke data par hai — deals ki ginati, average
-                    discount aur sab se zyada discount mila kar. Card ki fees aur eligibility bank
-                    se confirm karein — hum sirf deals ka data dikhate hain. Card add karne ke
+                    discount aur sab se zyada discount mila kar. Fee sirf wahan likhi hai jahan bank
+                    ki official website se mili hai — baqi par bank se confirm karein. Card add karne ke
                     baad us ki deals{" "}
                     <Link href="/mere-cards" className="font-black text-emerald underline underline-offset-4">
                       Mere Cards

@@ -6,6 +6,7 @@ import { ArrowRight, CreditCard } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import { PageHero, SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { banks, cardDisplayName, cardsByBank, offersByCard } from "@/lib/data";
+import { cardFees, feeLabel } from "@/lib/card-fees";
 
 export const metadata: Metadata = pageMetadata({
   title: "Bank Cards in Pakistan — Har Card Ki Deals | BachatCard.pk",
@@ -72,6 +73,9 @@ export default function CardsPage() {
                         <span className="mt-0.5 block text-[13px] font-bold text-ink/70">
                           {card.type} • {count} {count === 1 ? "deal" : "deals"} listed
                         </span>
+                        <span className="mt-0.5 block text-[13px] font-semibold text-ink/60">
+                          {feeLabel(cardFees[card.slug])}
+                        </span>
                       </span>
                       <ArrowRight size={16} className="shrink-0 text-gold-deep" aria-hidden="true" />
                     </Link>
@@ -85,7 +89,7 @@ export default function CardsPage() {
           faqs={[
             {
               q: "Discounts ke liye konsa card best hai?",
-              a: "Ye aap ke kharchay aur sheher par hai. Konsa Card Loon quiz mein 4 sawalon ka jawab dein — hum asal listed deals gin kar top cards tartib se dikhayein ge, fees ya eligibility ka dawa kiye baghair.",
+              a: "Ye aap ke kharchay aur sheher par hai. Konsa Card Loon quiz mein 4 sawalon ka jawab dein — hum asal listed deals gin kar top cards tartib se dikhayein ge. Jahan bank ki official fee mili hai wahan fee bhi likhi hoti hai, warna bank se confirm karein.",
             },
             {
               q: "Kya har card par deals hain?",

@@ -4,7 +4,7 @@ import { breadcrumbLd, itemListLd } from "@/lib/seo";
 import { AnswerBlock, FaqSection, JsonLd, RelatedLinks } from "@/components/Seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CreditCard } from "lucide-react";
+import { CreditCard, ExternalLink } from "lucide-react";
 import OfferGrid from "@/components/OfferGrid";
 import Reveal from "@/components/Reveal";
 import { PageHero, SiteFooter, SiteHeader } from "@/components/SiteChrome";
@@ -17,6 +17,8 @@ import {
   categories,
   offersByCard,
 } from "@/lib/data";
+import { cardFees, feeLabel } from "@/lib/card-fees";
+import { formatDate } from "@/lib/data";
 
 export function generateStaticParams() {
   return cards.map((c) => ({ slug: c.slug }));
@@ -68,6 +70,7 @@ export default async function CardPage({
     .filter((g) => g.offers.length)
     .sort((a, b) => b.offers.length - a.offers.length);
   const relatedCards = cardsByBank(bank.slug).filter((c) => c.slug !== card.slug);
+  const fee = cardFees[card.slug];
 
   return (
     <>
@@ -106,11 +109,32 @@ export default async function CardPage({
               <strong>{avg}%</strong> hai
             </>
           ) : null}
-          . Har deal cap, valid din aur last-checked date ke saath hai; card ki fees aur eligibility
-          bank se confirm karein — hum sirf deals ka data dikhate hain.
+          . Har deal cap, valid din aur last-checked date ke saath hai. {feeLabel(fee)}
+          {fee?.eligibility ? <> — eligibility: {fee.eligibility}</> : null}.
         </AnswerBlock>
 
         <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+
+          <div data-reveal className="mb-10 rounded-3xl border border-sage bg-paper p-6 sm:p-8">
+            <h2 className="font-display text-2xl font-black tracking-tight text-ink">Fee aur eligibility</h2>
+            <dl className="mt-4 grid gap-4 sm:grid-cols-3">
+              <div>
+                <dt className="text-[12px] font-black uppercase tracking-[0.14em] text-gold-deep">Saalana fee</dt>
+                <dd className="mt-1 font-bold text-ink">{fee && fee.annualFee !== null ? (fee.annualFee === 0 ? "Muft" : `Rs. ${fee.annualFee.toLocaleString("en-PK")}`) : "Bank se confirm karein"}{fee?.feeNote ? <span className="block text-sm font-semibold text-ink/60">{fee.feeNote}</span> : null}</dd>
+              </div>
+              <div>
+                <dt className="text-[12px] font-black uppercase tracking-[0.14em] text-gold-deep">Joining / issuance fee</dt>
+                <dd className="mt-1 font-bold text-ink">{fee && fee.joiningFee != null ? (fee.joiningFee === 0 ? "Muft" : `Rs. ${fee.joiningFee.toLocaleString("en-PK")}`) : "Bank se confirm karein"}</dd>
+              </div>
+              <div>
+                <dt className="text-[12px] font-black uppercase tracking-[0.14em] text-gold-deep">Eligibility</dt>
+                <dd className="mt-1 font-bold text-ink">{fee?.eligibility ?? "Bank se confirm karein"}</dd>
+              </div>
+            </dl>
+            <p className="mt-4 text-[13px] font-semibold text-ink/55">
+              {fee && fee.sourceUrl ? <>Fee aur eligibility bank ki official website / Schedule of Charges se liye gaye hain ({formatDate(fee.checked)} ko check kiye) — <a href={fee.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-black text-emerald hover:underline">official source <ExternalLink size={12} aria-hidden="true" /></a>. Bank fee badal sakta hai, apply karne se pehle confirm karein.</> : "Is card ki fee bank ki official website par wazeh nahi mili, is liye hum andaza nahi lagate — apply karne se pehle bank se confirm karein."}
+            </p>
+          </div>
           {byCategory.length > 1 && (
             <div data-reveal className="mb-10 flex flex-wrap gap-2.5" aria-label="Categories">
               {byCategory.map(({ category, offers }) => (
@@ -199,7 +223,7 @@ export default async function CardPage({
             },
             {
               q: `${name} ki fees kitni hai?`,
-              a: "Fees aur eligibility hum invent nahi karte — ye bank se confirm karein. BachatCard sirf deals ka data dikhata hai: kitni deals, kitna discount, kis jagah, kis cap ke saath.",
+              a: fee && fee.annualFee !== null ? `${feeLabel(fee)} — bank ki official website / Schedule of Charges se, ${formatDate(fee.checked)} ko check ki gayi.${fee.eligibility ? ` Eligibility: ${fee.eligibility}.` : ""} Bank fee badal sakta hai, apply karne se pehle confirm karein.` : "Is card ki fee bank ki official website par wazeh nahi mili, is liye hum andaza nahi lagate — fees aur eligibility bank se confirm karein.",
             },
           ]}
           heading={`${name} — aam sawal`}

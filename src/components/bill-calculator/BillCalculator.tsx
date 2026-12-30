@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import MerchantAvatar from "@/components/MerchantAvatar";
 import { usePrefs } from "@/lib/prefs";
+import { cardFees, feeLabel } from "@/lib/card-fees";
 import {
   allOffers,
   cards,
@@ -511,6 +512,7 @@ function ResultRow({
           </span>
           <span>Din: {o.days}</span>
           {o.expiry && <span>Expiry: {formatDate(o.expiry)}</span>}
+          <span>{feeLabel(cardFees[o.cardSlug])}</span>
         </p>
         {notToday && r.dayStatus.kind === "not-today" && (
           <p className="mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-clay/10 px-2.5 py-1 text-[12px] font-black text-clay">

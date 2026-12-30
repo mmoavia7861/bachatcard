@@ -4,13 +4,14 @@ import { breadcrumbLd, itemListLd } from "@/lib/seo";
 import { AnswerBlock, FaqSection, JsonLd, RelatedLinks } from "@/components/Seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BadgeCheck, Calculator, CalendarClock, Crown, MapPin, ShoppingBasket } from "lucide-react";
+import { BadgeCheck, Calculator, CalendarClock, Clock, Crown, ExternalLink, MapPin, Navigation, ShoppingBasket } from "lucide-react";
 import MyBestCardBanner from "@/components/order/MyBestCardBanner";
 import OfferGrid from "@/components/OfferGrid";
 import MerchantAvatar from "@/components/MerchantAvatar";
 import ReportButton from "@/components/ReportButton";
 import Reveal from "@/components/Reveal";
 import { hasMenu } from "@/lib/menus";
+import { branchMapUrl, mapSearchUrl, merchantBranches } from "@/lib/merchant-branches";
 import { PageHero, SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import {
   categoryBySlug,
@@ -64,6 +65,10 @@ export default async function MerchantPage({
   const cityNames = merchant.cities.includes("*")
     ? ["Pura Pakistan"]
     : merchant.cities.map((s) => cityBySlug(s)?.name ?? s);
+
+  const branchInfo = merchantBranches[merchant.slug];
+  const isOnline = merchant.categorySlug === "online";
+  const mapCities = merchant.cities.includes("*") ? [] : cityNames.slice(0, 6);
 
   const merchantFaqs = best
     ? [
@@ -215,6 +220,65 @@ export default async function MerchantPage({
               </Link>
             </div>
           )}
+
+
+          <div data-reveal className="mt-10 rounded-3xl border border-sage bg-paper p-6 sm:p-8">
+            <h2 className="flex items-center gap-2 font-display text-2xl font-black tracking-tight text-ink">
+              <MapPin size={22} className="text-gold-deep" aria-hidden="true" />
+              Branch, address aur timing
+            </h2>
+            {isOnline ? (
+              <p className="mt-3 leading-relaxed text-ink/65">
+                {merchant.name} online hai — is ki branch par jaane ki zaroorat nahi, deal online
+                order par lagti hai. Shartein deal par likhi hain.
+              </p>
+            ) : branchInfo && branchInfo.branches.length ? (
+              <>
+                <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                  {branchInfo.branches.map((b) => (
+                    <li key={`${b.name}-${b.address}`} className="rounded-2xl border border-sage bg-cream/60 p-4">
+                      <p className="font-bold text-ink">{b.name}{b.city ? ` — ${b.city}` : ""}</p>
+                      <p className="mt-1 text-sm leading-relaxed text-ink/65">{b.address}</p>
+                      <p className="mt-1.5 flex items-center gap-1.5 text-sm font-semibold text-ink/70">
+                        <Clock size={14} className="text-gold-deep" aria-hidden="true" />
+                        {b.hours ?? "Timing merchant se confirm karein"}
+                      </p>
+                      <a href={branchMapUrl(b, merchant.name)} target="_blank" rel="noopener noreferrer" className="mt-2.5 inline-flex items-center gap-1.5 text-sm font-black text-emerald transition hover:underline">
+                        <Navigation size={14} aria-hidden="true" /> Map par dekhein
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                {branchInfo.note && <p className="mt-3 text-sm text-ink/60">{branchInfo.note}</p>}
+                <p className="mt-3 text-[13px] font-semibold text-ink/55">
+                  Address aur timing merchant ki official website se liye gaye hain ({formatDate(branchInfo.checked)} ko check kiye) —{" "}
+                  <a href={branchInfo.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-black text-emerald hover:underline">
+                    official source <ExternalLink size={12} aria-hidden="true" />
+                  </a>
+                  . Jaane se pehle timing confirm kar lena behtar hai.
+                </p>
+              </>
+            ) : (
+              <>
+                <p className="mt-3 leading-relaxed text-ink/65">
+                  {merchant.name} ka official address aur timing hamein merchant ki website par nahi
+                  mila, is liye hum andaza nahi lagate — <strong className="text-ink">timing merchant
+                  se confirm karein</strong>. Neeche map par qareebi branch dhoond sakte hain.
+                </p>
+                <div className="mt-4 flex flex-wrap gap-2.5">
+                  {mapCities.length ? mapCities.map((c) => (
+                    <a key={c} href={mapSearchUrl(merchant.name, c)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-full border border-sage px-4 py-2.5 text-sm font-bold text-emerald transition hover:border-emerald">
+                      <Navigation size={14} aria-hidden="true" /> {c} mein map par dekhein
+                    </a>
+                  )) : (
+                    <a href={mapSearchUrl(merchant.name)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-full border border-sage px-4 py-2.5 text-sm font-bold text-emerald transition hover:border-emerald">
+                      <Navigation size={14} aria-hidden="true" /> Map par qareebi branch dekhein
+                    </a>
+                  )}
+                </div>
+              </>
+            )}
+          </div>
 
           <h2 data-reveal className="mb-6 mt-14 font-display text-3xl font-black tracking-tight text-ink">
             {merchant.name} ki saari card offers{" "}
