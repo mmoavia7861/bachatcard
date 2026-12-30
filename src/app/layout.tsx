@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     template: "%s",
   },
   description:
-    "Pakistan ke 25 banks aur wallets ke card discounts aik hi jagah — 1379 restaurants, shops aur jaghon par, 26 cities mein. Apne cards select karein, har deal ki cap aur last-checked date saaf likhi hui, aur bill par sab se zyada bachat wala card foran pata karein. 100% free, koi card number nahi.",
+    "Pakistan ke 25 banks aur wallets ke card discounts aik hi jagah — 1436 restaurants, shops aur jaghon par, 26 cities mein. Apne cards select karein, har deal ki cap aur last-checked date saaf likhi hui, aur bill par sab se zyada bachat wala card foran pata karein. 100% free, koi card number nahi.",
   keywords: [
     "bank card discounts Pakistan",
     "card discounts Pakistan",
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "BachatCard.pk — Bank Card Discounts in Pakistan | Har Card Par Bachat",
     description:
-      "25 banks aur wallets, 1379 jaghein, 26 cities, 2623 verified deals. Har bank card deal cap aur last-checked date ke saath — free, bina card number diye.",
+      "25 banks aur wallets, 1436 jaghein, 26 cities, 2815 verified deals. Har bank card deal cap aur last-checked date ke saath — free, bina card number diye.",
     url: "https://bachatcard.pk",
     type: "website",
     locale: "en_PK",
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "BachatCard.pk — Bank Card Discounts in Pakistan",
     description:
-      "2623 verified bank card deals — 25 banks aur wallets, 1379 jaghein, 26 cities. Cap aur last-checked date har deal par.",
+      "2815 verified bank card deals — 25 banks aur wallets, 1436 jaghein, 26 cities. Cap aur last-checked date har deal par.",
     images: [OG_IMAGE],
   },
   robots: { index: true, follow: true },
