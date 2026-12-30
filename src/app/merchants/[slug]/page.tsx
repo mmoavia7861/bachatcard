@@ -4,7 +4,7 @@ import { breadcrumbLd, itemListLd } from "@/lib/seo";
 import { AnswerBlock, FaqSection, JsonLd, RelatedLinks } from "@/components/Seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BadgeCheck, CalendarClock, Crown, MapPin, ShoppingBasket } from "lucide-react";
+import { BadgeCheck, Calculator, CalendarClock, Crown, MapPin, ShoppingBasket } from "lucide-react";
 import MyBestCardBanner from "@/components/order/MyBestCardBanner";
 import OfferGrid from "@/components/OfferGrid";
 import MerchantAvatar from "@/components/MerchantAvatar";
@@ -163,12 +163,15 @@ export default async function MerchantPage({
                     </Link>
                   )}
                   <Link
+                    href={`/bill-calculator?merchant=${slug}`}
+                    className="inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3.5 font-black text-[#3a2a00] shadow-lg shadow-gold/25 transition hover:bg-[#ffc61a]"
+                  >
+                    <Calculator size={18} aria-hidden="true" />
+                    Bill calculate karein
+                  </Link>
+                  <Link
                     href={`/banks/${best.bank.slug}`}
-                    className={
-                      hasMenu(slug)
-                        ? "rounded-full border-2 border-cream/40 px-7 py-3.5 font-black text-cream transition hover:border-gold hover:text-gold"
-                        : "rounded-full bg-gold px-7 py-3.5 font-black text-[#3a2a00] transition hover:bg-[#ffc61a]"
-                    }
+                    className="rounded-full border-2 border-cream/40 px-7 py-3.5 font-black text-cream transition hover:border-gold hover:text-gold"
                   >
                     {best.bank.short} ki saari deals
                   </Link>

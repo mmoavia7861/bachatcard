@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Crown } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Crown } from "lucide-react";
 
 const CARDS = [
   { bank: "Bank Alfalah", card: "Premier Visa Infinite", pct: 50, cap: 25000 },
@@ -89,6 +90,13 @@ export default function Calculator() {
         {fmt(bill - best.saving)} pay karne hain.{" "}
         <span className="text-cream/55">(Misal ke tor par; asal deals har jagah alag hoti hain.)</span>
       </p>
+      <Link
+        href="/bill-calculator"
+        className="mt-5 inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 font-black text-[#3a2a00] transition hover:bg-[#ffc61a]"
+      >
+        Asal deals par bill ginain — Bill Calculator
+        <ArrowRight size={17} aria-hidden="true" />
+      </Link>
     </div>
   );
 }

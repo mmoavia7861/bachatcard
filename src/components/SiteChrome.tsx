@@ -33,6 +33,7 @@ export function SiteHeader() {
           <Link href="/banks" className="transition hover:text-emerald">Banks</Link>
           <Link href="/cities" className="transition hover:text-emerald">Cities</Link>
           <Link href="/konsa-card" className="transition hover:text-emerald">Konsa Card Loon?</Link>
+          <Link href="/bill-calculator" className="transition hover:text-emerald">Bill Calculator</Link>
           <Link href="/alerts" className="transition hover:text-emerald">Deal Alerts</Link>
           <Link href="/guides" className="transition hover:text-emerald">Guides</Link>
         </nav>
@@ -55,6 +56,7 @@ export function SiteHeader() {
         <Link href="/deals" className="whitespace-nowrap">Deals</Link>
         <Link href="/mere-cards" className="whitespace-nowrap">Mere Cards</Link>
         <Link href="/konsa-card" className="whitespace-nowrap">Konsa Card Loon?</Link>
+        <Link href="/bill-calculator" className="whitespace-nowrap">Bill Calculator</Link>
         <Link href="/banks" className="whitespace-nowrap">Banks</Link>
         <Link href="/cities" className="whitespace-nowrap">Cities</Link>
         <Link href="/alerts" className="whitespace-nowrap">Deal Alerts</Link>
@@ -86,6 +88,7 @@ export function SiteFooter() {
             <li><Link href="/deals" className="transition hover:text-gold">Saari deals</Link></li>
             <li><Link href="/mere-cards" className="transition hover:text-gold">Mere Cards — meri deals</Link></li>
             <li><Link href="/konsa-card" className="transition hover:text-gold">Konsa card loon?</Link></li>
+            <li><Link href="/bill-calculator" className="transition hover:text-gold">Bill Calculator — bachat ginain</Link></li>
             <li><Link href="/alerts" className="transition hover:text-gold">Deal alerts</Link></li>
             <li><Link href="/banks" className="transition hover:text-gold">Bank ke hisaab se</Link></li>
             <li><Link href="/cards" className="transition hover:text-gold">Card ke hisaab se</Link></li>

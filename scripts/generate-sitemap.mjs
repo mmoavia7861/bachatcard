@@ -30,6 +30,7 @@ const urls = [
   ["/deals/", "0.95", "daily"],
   ["/mere-cards/", "0.9", "weekly"],
   ["/konsa-card/", "0.9", "weekly"],
+  ["/bill-calculator/", "0.9", "weekly"],
   ["/alerts/", "0.7", "monthly"],
   ["/banks/", "0.9", "weekly"],
   ["/cards/", "0.9", "weekly"],
