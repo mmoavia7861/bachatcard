@@ -154,6 +154,20 @@ export const merchantLogos: Record<string, MerchantLogo> = {
   "vibora-padel": { domain: "viborapadel.pk" },
   "koryo": { domain: "koryo.com.pk" },
   "aangan-by-lcy": { domain: "londoncourtyard.pk" },
+  "bombay-dry-fruits": { domain: "bombaydryfruits.com" },
+  "cafe-zouk": { domain: "cafezouk.com" },
+  "chop-chop-wok": { domain: "chopchopwok.pk" },
+  "citi-lab": { domain: "citilab.com.pk" },
+  "del-frio": { domain: "delfrio.com.pk" },
+  "desi-table": { domain: "desitable.pk" },
+  "hard-rock-hotel-and-lodges": { domain: "hardrockhotels.pk" },
+  "house-of-flowers": { domain: "houseofflowers.pk" },
+  "islamabad-diagnostic-centre": { domain: "idc.net.pk" },
+  "mandarin-kitchen": { domain: "mandarin.pk" },
+  "salt-n-pepper-village": { domain: "village.saltnpepper.com.pk" },
+  "tao-pan": { domain: "taopan.pk" },
+  "the-deli": { domain: "thedeli.pk" },
+  "wildflour-by-nk": { domain: "wildflourbynk.blinkco.io" },
 };
 
 export const logoForMerchant = (slug: string): MerchantLogo | undefined =>
