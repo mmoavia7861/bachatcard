@@ -31,7 +31,7 @@ export async function generateMetadata({
   const list = offersByBank(slug);
   const best = list[0];
   return pageMetadata({
-    title: `${bank.name} Card Discounts (Dec 2026): ${list.length} Deals${best ? `, ${best.discount}% Tak Off` : ""} | BachatCard.pk`,
+    title: `${bank.name} Card Discounts (Jan 2027): ${list.length} Deals${best ? `, ${best.discount}% Tak Off` : ""} | BachatCard.pk`,
     description: `${bank.name} ke debit aur credit cards par listed deals — khana, shopping, travel aur health. Har offer par cap, din aur expiry date saaf likhi hui. ${bank.blurb}`,
     keywords: [
       `${bank.name} card discounts`,

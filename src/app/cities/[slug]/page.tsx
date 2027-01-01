@@ -32,7 +32,7 @@ export async function generateMetadata({
   return pageMetadata({
     title:
       local.length > 0
-        ? `Card Discounts in ${city.name} (Dec 2026): ${local.length} Deals | BachatCard.pk`
+        ? `Card Discounts in ${city.name} (Jan 2027): ${local.length} Deals | BachatCard.pk`
         : `Card Discounts in ${city.name} — Pura Pakistan Deals | BachatCard.pk`,
     description: `${city.name} mein bank card discounts — ${local.length} deals is sheher ki jaghon par, aur ${nationwide.length} deals jo pure Pakistan mein milti hain (alag ginati, barhai nahi gayi). Har deal par discount, cap, din aur last-checked date saaf likhi hui.`,
     keywords: [
