@@ -192,6 +192,13 @@ export const merchantLogos: Record<string, MerchantLogo> = {
   "ihg-hotels-and-resorts": { domain: "ihg.com" },
   "da-beach-view-club": { domain: "dhakarachi.org" },
   "1969-and-time-goes-on": { domain: "1969restaurant.com" },
+  "cafe-nu": { domain: "cafenuofficial.com" },
+  "roasters": { domain: "roasters.pk" },
+  "springs-cafe": { domain: "springs.com.pk" },
+  "yq-meet-and-assist": { domain: "yqnowgroup.com" },
+  "xanders": { domain: "xanders.pk" },
+  "kababjees-fried-chicken": { domain: "kababjeesfriedchicken.com" },
+  "adidas-by-closet-pakistan": { domain: "closet.com.pk" },
 };
 
 export const logoForMerchant = (slug: string): MerchantLogo | undefined =>

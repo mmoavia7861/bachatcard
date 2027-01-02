@@ -7,6 +7,7 @@
 export const merchantLogoFiles: Record<string, string> = {
   "1969-and-time-goes-on": "/logos/1969-and-time-goes-on.png",
   "aangan-by-lcy": "/logos/aangan-by-lcy.png",
+  "adidas-by-closet-pakistan": "/logos/adidas-by-closet-pakistan.ico",
   "al-nasar-lab": "/logos/al-nasar-lab.png",
   "almas-collection-jewelers": "/logos/almas-collection-jewelers.png",
   "almas-collection-jewellers": "/logos/almas-collection-jewellers.png",
@@ -20,6 +21,7 @@ export const merchantLogoFiles: Record<string, string> = {
   "brim": "/logos/brim.png",
   "buzz-76-ramada-multan": "/logos/buzz-76-ramada-multan.png",
   "cafe-aylanto": "/logos/cafe-aylanto.png",
+  "cafe-nu": "/logos/cafe-nu.png",
   "cafe-saints-ramada-multan": "/logos/cafe-saints-ramada-multan.png",
   "cafe-zouk": "/logos/cafe-zouk.png",
   "caffe-praha": "/logos/caffe-praha.png",
@@ -110,6 +112,7 @@ export const merchantLogoFiles: Record<string, string> = {
   "rangoli": "/logos/rangoli.png",
   "readings": "/logos/readings.png",
   "rinas-kitchenette": "/logos/rinas-kitchenette.png",
+  "roasters": "/logos/roasters.jpg",
   "royal-swiss-lahore": "/logos/royal-swiss-lahore.png",
   "sajjad-restaurant": "/logos/sajjad-restaurant.png",
   "saleem-memorial-hospital": "/logos/saleem-memorial-hospital.png",
@@ -123,6 +126,7 @@ export const merchantLogoFiles: Record<string, string> = {
   "soho-cafe-and-grill": "/logos/soho-cafe-and-grill.png",
   "speed-sports": "/logos/speed-sports.png",
   "spice-bazaar": "/logos/spice-bazaar.webp",
+  "springs-cafe": "/logos/springs-cafe.png",
   "steak-away": "/logos/steak-away.png",
   "steak-by-cfu": "/logos/steak-by-cfu.ico",
   "sugreve": "/logos/sugreve.png",
@@ -144,6 +148,7 @@ export const merchantLogoFiles: Record<string, string> = {
   "united-king": "/logos/united-king.png",
   "vibora-padel": "/logos/vibora-padel.ico",
   "wildflour-by-nk": "/logos/wildflour-by-nk.png",
+  "yq-meet-and-assist": "/logos/yq-meet-and-assist.ico",
   "yum-chinese-and-thai": "/logos/yum-chinese-and-thai.png",
   "zmc": "/logos/zmc.png"
 };

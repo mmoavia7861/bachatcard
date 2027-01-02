@@ -219,7 +219,7 @@ export default async function CardPage({
             },
             {
               q: `${name} par kul kitni deals hain?`,
-              a: `${name} par ${list.length} deals listed hain, average discount ${avg}% hai. Ye deals ${bank.name} ki official website ya official deals portal se check ki gayi hain (1 Jan 2027 tak).`,
+              a: `${name} par ${list.length} deals listed hain, average discount ${avg}% hai. Ye deals ${bank.name} ki official website ya official deals portal se check ki gayi hain (2 Jan 2027 tak).`,
             },
             {
               q: `${name} ki fees kitni hai?`,
